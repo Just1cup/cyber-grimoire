@@ -52,7 +52,7 @@ tshark -r captura.pcap -Y "tls.handshake.type == 1" \
 - **Suricata:** IDS/IPS por assinatura; grava alertas e metadados em `eve.json`. Exemplo de regra para consultas DNS anormalmente longas:
 
 ```text
-alert dns $HOME_NET any -> any any (msg:"GRIMORIO DNS consulta muito longa - possivel tunelamento"; \
+alert dns $HOME_NET any -> any any (msg:"CYBERGRIMOIRE DNS consulta muito longa - possivel tunelamento"; \
   dns.query; bsize:>100; classtype:policy-violation; sid:9000001; rev:1;)
 ```
 

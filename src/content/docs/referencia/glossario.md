@@ -1,6 +1,6 @@
 ---
 title: Glossário
-description: Siglas e termos usados no Grimório do SOC.
+description: Siglas e termos usados no Cyber Grimoire.
 sidebar:
   order: 1
 ---

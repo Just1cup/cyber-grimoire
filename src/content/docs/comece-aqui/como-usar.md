@@ -1,13 +1,13 @@
 ---
 title: Como usar este manual
-description: Para quem é o Grimório do SOC, como está organizado e como estudar com ele.
+description: Para quem é o Cyber Grimoire, como está organizado e como estudar com ele.
 sidebar:
   order: 1
 ---
 
-O **Grimório do SOC** é um manual de formação para quem trabalha (ou quer trabalhar) num Security Operations Center e quer sair do nível de **triagem (N1)** para o de **investigação e engenharia de detecção (N2)**.
+O **Cyber Grimoire** é um manual de formação para quem trabalha (ou quer trabalhar) num Security Operations Center e quer sair do nível de **triagem (N1)** para o de **investigação e engenharia de detecção (N2)**.
 
-Ele não substitui a documentação oficial: cada página aponta para as fontes primárias (NIST, MITRE, CISA, FIRST, OWASP e a documentação dos fornecedores). Use o grimório como mapa e as fontes como território.
+Ele não substitui a documentação oficial: cada página aponta para as fontes primárias (NIST, MITRE, CISA, FIRST, OWASP e a documentação dos fornecedores). Use o Cyber Grimoire como mapa e as fontes como território.
 
 **Última revisão:** 12/12/2026.
 
@@ -34,6 +34,15 @@ Ele não substitui a documentação oficial: cada página aponta para as fontes 
 :::caution[Uso ético]
 Todo o conteúdo tem foco defensivo. Técnicas de ataque aparecem para que você saiba reconhecê-las nos logs. Execute simulações apenas em laboratórios próprios ou em ambientes com autorização formal por escrito.
 :::
+
+## Feito pela comunidade, para a comunidade
+
+O Cyber Grimoire é uma biblioteca aberta e está sempre aceitando novas informações, correções e contribuições. Viu algo errado, desatualizado ou incompleto? Sabe algo que deveria estar aqui?
+
+- Use o link **Editar página**, no fim de cada página, para propor a mudança direto no GitHub.
+- Ou abra uma [issue no repositório](https://github.com/Just1cup/cyber-grimoire/issues) contando o que mudar e qual a fonte.
+
+Os combinados (citar fonte, testar o que publica, foco defensivo, nada de dados sensíveis) estão no [README do projeto](https://github.com/Just1cup/cyber-grimoire#-contribuições-são-sempre-bem-vindas).
 
 ## Sobre a revisão do conteúdo
 

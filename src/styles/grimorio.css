@@ -1,5 +1,5 @@
 /* ===========================================================
-   Grimório do SOC — identidade "céu de fim de tarde" (city-pop/mangá)
+   Cyber Grimoire — identidade "céu de fim de tarde" (city-pop/mangá)
    Paleta, tipografia e padrões vindos do design de referência.
    =========================================================== */
 
@@ -420,4 +420,17 @@ site-search dialog {
 }
 .expressive-code .copy button::after {
 	background-color: var(--ink) !important;
+}
+
+/* Link "Editar página" e ícone do GitHub no cabeçalho */
+.sl-markdown-content ~ footer a,
+footer .meta a {
+	color: var(--gold);
+	font-weight: 800;
+}
+.social-icons a {
+	color: var(--paper);
+}
+.social-icons a:hover {
+	color: var(--gold);
 }

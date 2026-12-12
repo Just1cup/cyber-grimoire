@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-O Grimório do SOC nasceu de um rascunho que passou por revisão técnica antes da publicação. Esta página registra o que foi corrigido, para transparência e como exercício: reconhecer informação errada também é competência de analista.
+O Cyber Grimoire nasceu de um rascunho que passou por revisão técnica antes da publicação. Esta página registra o que foi corrigido, para transparência e como exercício: reconhecer informação errada também é competência de analista.
 
 ## Revisão de 12/12/2026
 

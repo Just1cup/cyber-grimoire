@@ -1,6 +1,6 @@
 ---
 title: Referências
-description: Fontes primárias e documentação oficial usadas no Grimório do SOC.
+description: Fontes primárias e documentação oficial usadas no Cyber Grimoire.
 sidebar:
   order: 2
 ---

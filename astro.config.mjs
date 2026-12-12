@@ -4,13 +4,17 @@ import starlight from '@astrojs/starlight';
 import { secoes } from './src/secoes.mjs';
 
 export default defineConfig({
-	site: 'https://grimorio-do-soc.vercel.app',
+	site: 'https://cyber-grimoire.vercel.app',
 	integrations: [
 		starlight({
-			title: 'Grimório do SOC',
+			title: 'Cyber Grimoire',
 			description:
 				'Manual aberto de formação para analistas SOC: da triagem N1 à investigação N2.',
 			logo: { src: './src/assets/logo.svg' },
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Just1cup/cyber-grimoire' },
+			],
+			editLink: { baseUrl: 'https://github.com/Just1cup/cyber-grimoire/edit/main/' },
 			defaultLocale: 'root',
 			locales: { root: { label: 'Português', lang: 'pt-BR' } },
 			customCss: [

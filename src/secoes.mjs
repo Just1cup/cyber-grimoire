@@ -1,4 +1,4 @@
-// Seções do grimório: alimentam a barra lateral (astro.config.mjs) e a etiqueta/kanji do título de cada página.
+// Seções do Cyber Grimoire: alimentam a barra lateral (astro.config.mjs) e a etiqueta/kanji do título de cada página.
 export const secoes = [
 	{ dir: 'comece-aqui', label: 'Comece aqui', kanji: '始', cor: 'var(--gold)' },
 	{ dir: 'fundamentos', label: 'Fundamentos', kanji: '基', cor: 'var(--cyan)' },

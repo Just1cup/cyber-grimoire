@@ -104,7 +104,7 @@ status: experimental
 description: Detecta powershell.exe ou pwsh.exe executado com parâmetro de comando codificado em Base64.
 references:
   - https://attack.mitre.org/techniques/T1059/001/
-author: Grimório do SOC
+author: Cyber Grimoire
 date: 2026-12-12
 tags:
   - attack.execution
@@ -145,7 +145,7 @@ rule SOC_PowerShell_Comando_Codificado
 {
     meta:
         description = "Arquivo contendo chamada de PowerShell com comando codificado"
-        author = "Grimório do SOC"
+        author = "Cyber Grimoire"
         date = "2026-12-12"
     strings:
         $ps   = "powershell" ascii wide nocase
