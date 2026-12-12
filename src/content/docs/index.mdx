@@ -1,22 +1,14 @@
 ---
-title: Manual de formação para analistas SOC
-description: Manual aberto de formação para analistas SOC, da triagem N1 à investigação N2.
+title: Biblioteca aberta de cibersegurança
+description: Biblioteca aberta de cibersegurança, feita pela comunidade, para a comunidade.
 template: splash
 hero:
-  title: Cyber <em>Grimoire</em>
-  tagline: Manual aberto de formação para analistas SOC, da triagem N1 à investigação N2. Fundamentos, detecção, threat hunting, DFIR, nuvem e carreira, com exemplos de consulta revisados e referências oficiais.
-  actions:
-    - text: Comece por aqui
-      link: /comece-aqui/como-usar/
-      icon: right-arrow
-    - text: Matriz N1 vs N2
-      link: /comece-aqui/n1-vs-n2/
-      variant: minimal
+  tagline: Um acervo vivo para estudar, consultar e compartilhar conhecimento de segurança. Fundamentos, detecção, threat hunting, DFIR, nuvem e automação, com exemplos revisados e referências oficiais.
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard, Icon } from '@astrojs/starlight/components';
 
-## O que tem no Cyber Grimoire
+## O que tem no acervo
 
 <CardGrid>
 	<Card title="Fundamentos" icon="laptop">
@@ -29,21 +21,32 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 		CVE, CWE, CVSS, EPSS e KEV. MITRE ATT&CK e D3FEND, threat intel, hunting e casos reais documentados.
 	</Card>
 	<Card title="Investigação" icon="document">
-		Ciclo de resposta a incidentes (NIST SP 800-61r3), DFIR, análise de malware, vieses cognitivos e relatórios.
+		Resposta a incidentes (NIST SP 800-61r3), DFIR, análise de malware, vieses cognitivos e relatórios.
 	</Card>
 	<Card title="Nuvem e automação" icon="rocket">
-		Logs de auditoria em AWS, Azure, GCP, M365 e Kubernetes. Python, PowerShell, Bash e regex no dia a dia do SOC.
+		Logs de auditoria em AWS, Azure, GCP, M365 e Kubernetes. Python, PowerShell, Bash e regex no dia a dia.
 	</Card>
-	<Card title="Carreira" icon="star">
-		Roadmap de 30 a 365 dias, autoavaliação com perguntas e respostas, laboratórios e certificações.
+	<Card title="Carreira e prática" icon="star">
+		Laboratórios, autoavaliação com perguntas e respostas, certificações e fontes para estudo contínuo.
 	</Card>
 </CardGrid>
 
 ## Por onde começar
 
 <CardGrid>
-	<LinkCard title="Como usar este manual" href="/comece-aqui/como-usar/" />
-	<LinkCard title="Autoavaliação de prontidão" href="/carreira/autoavaliacao/" />
+	<LinkCard title="Como usar o Cyber Grimoire" href="/comece-aqui/como-usar/" />
 	<LinkCard title="Linguagens de consulta" href="/deteccao/linguagens-de-consulta/" />
-	<LinkCard title="Roadmap de desenvolvimento" href="/carreira/roadmap/" />
+	<LinkCard title="Active Directory e identidade" href="/fundamentos/active-directory/" />
+	<LinkCard title="Casos reais documentados" href="/ameacas/casos-reais/" />
 </CardGrid>
+
+## Feito pela comunidade
+
+<div class="convite">
+	<p>
+		<strong>O Cyber Grimoire é escrito por quem estuda e trabalha com segurança.</strong> Contribuições são sempre
+		bem-vindas: correções, conteúdo novo, experiências de campo, exemplos melhores. Cada pull request é estudado e
+		revisado antes de qualquer merge, para que o acervo continue confiável.
+	</p>
+	<a class="botao" href="https://github.com/Just1cup/cyber-grimoire"><Icon name="github" size="1.1rem" /> Contribuir no GitHub</a>
+</div>

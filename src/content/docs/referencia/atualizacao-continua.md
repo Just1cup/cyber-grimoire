@@ -1,11 +1,11 @@
 ---
 title: Metodologia de atualização contínua
-description: Como manter este manual (e o seu conhecimento) atualizados.
+description: Como manter o acervo (e o seu conhecimento) atualizados.
 sidebar:
   order: 3
 ---
 
-Segurança muda rápido: nomes de produtos mudam, técnicas novas surgem, frameworks são revisados. Um manual sem processo de atualização fica desatualizado em meses.
+Segurança muda rápido: nomes de produtos mudam, técnicas novas surgem, frameworks são revisados. Um acervo sem processo de atualização fica desatualizado em meses.
 
 ## Rotina mensal
 
@@ -27,4 +27,4 @@ Segurança muda rápido: nomes de produtos mudam, técnicas novas surgem, framew
 
 ## Versionamento
 
-O manual é mantido em repositório Git. Mudanças relevantes entram no histórico de commits e, quando corrigem informação incorreta, nas [notas de revisão](/referencia/notas-de-revisao/).
+O acervo é mantido em repositório Git e aberto a contribuições, sempre revisadas antes do merge. Mudanças relevantes entram no histórico de commits e, quando corrigem informação incorreta, nas [notas de revisão](/referencia/notas-de-revisao/).

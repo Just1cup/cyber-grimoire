@@ -1,407 +1,542 @@
 /* ===========================================================
-   Cyber Grimoire — identidade "céu de fim de tarde" (city-pop/mangá)
-   Paleta, tipografia e padrões vindos do design de referência.
+   Cyber Grimoire — identidade "manhwa"
+   Noite de webtoon, janelas de sistema com brilho, quadros verticais
+   com calhas, balões de diálogo e selo 智護.
    =========================================================== */
 
 :root,
 :root[data-theme='dark'],
 :root[data-theme='light'] {
-	--mag: #ff4f9a;
-	--cyan: #52e5ff;
-	--gold: #ffd75e;
-	--mint: #5dffb0;
-	--vio: #9b7bff;
-	--org: #ff9a5c;
-	--ink: #0e0b2e;
-	--paper: #fff6ee;
-	--sombra: #3a0f5e;
+	--noite: #060914;
+	--tinta: #0b1024;
+	--painel: #0f1733;
+	--sys: #4cc9ff;
+	--sys-forte: #9fe6ff;
+	--violeta: #8b6cff;
+	--rubi: #ff3b5c;
+	--ouro: #ffcf5a;
+	--menta: #3dffb5;
+	--papel: #eef3ff;
+	--texto: #c3cde8;
 
-	--sl-font: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
-	--sl-font-heading: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+	--sl-font: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', sans-serif;
+	--sl-font-heading: 'Chakra Petch', var(--sl-font);
+	--fonte-hangul: 'Black Han Sans', var(--sl-font);
 
-	--sl-color-accent-low: #3a0f5e;
-	--sl-color-accent: var(--mag);
-	--sl-color-accent-high: var(--gold);
-	--sl-color-text-accent: var(--gold);
+	--sl-color-accent-low: #10284a;
+	--sl-color-accent: var(--sys);
+	--sl-color-accent-high: var(--sys-forte);
+	--sl-color-text-accent: var(--sys);
 	--sl-color-white: #ffffff;
-	--sl-color-gray-1: var(--paper);
-	--sl-color-gray-2: #ece1f5;
-	--sl-color-gray-3: #c3b2e0;
-	--sl-color-gray-4: #7a68a8;
-	--sl-color-gray-5: #3b2b72;
-	--sl-color-gray-6: #1c1458;
-	--sl-color-black: var(--ink);
-	--sl-color-bg-nav: #0e0b2ef2;
-	--sl-color-bg-sidebar: #0e0b2ed9;
-	--sl-color-hairline: #ffffff26;
-	--sl-color-hairline-light: #ffffff33;
-	--sl-color-hairline-shade: #ffffff1a;
+	--sl-color-gray-1: var(--papel);
+	--sl-color-gray-2: var(--texto);
+	--sl-color-gray-3: #8d9bc4;
+	--sl-color-gray-4: #4c5a86;
+	--sl-color-gray-5: #222c52;
+	--sl-color-gray-6: #121a38;
+	--sl-color-black: var(--noite);
+	--sl-color-bg-nav: #060914e8;
+	--sl-color-bg-sidebar: #070b1ce8;
+	--sl-color-hairline: #4cc9ff26;
+	--sl-color-hairline-light: #4cc9ff33;
+	--sl-color-hairline-shade: #00000066;
+	--sl-text-body: 1rem;
+	--sl-line-height: 1.75;
 
 	color-scheme: dark;
 }
 
-/* --- Céu --------------------------------------------------- */
+/* --- Fundo: noite + retícula (screentone) ------------------ */
 body {
-	color: var(--paper);
-	background: linear-gradient(#0a1030 0, #1c1458 20%, #3d1d78 50%, #a83a86 82%, #ff8f7a 100%) fixed;
-}
-
-/* Nas páginas de leitura, um véu de tinta sob o texto garante contraste até no trecho alaranjado do céu. */
-[data-has-sidebar] .main-frame {
-	background: #0e0b2eb3;
+	color: var(--texto);
+	background:
+		radial-gradient(circle, #ffffff09 1px, transparent 1.3px) 0 0 / 14px 14px,
+		radial-gradient(ellipse at 85% -10%, #3b2a9a55 0, transparent 50%),
+		radial-gradient(ellipse at -10% 40%, #0e3a6a44 0, transparent 45%),
+		var(--noite);
+	background-attachment: fixed;
 }
 
 ::selection {
-	background: var(--mag);
-	color: #fff;
+	background: var(--sys);
+	color: var(--noite);
 }
 
 :focus-visible {
-	outline: 3px solid var(--gold);
+	outline: 2px solid var(--ouro);
 	outline-offset: 2px;
 }
 
 /* --- Cabeçalho --------------------------------------------- */
 .page > header.header {
-	border-bottom: 3px solid var(--mag);
+	border-bottom: 1px solid #4cc9ff55;
+	box-shadow:
+		0 1px 0 #000,
+		0 8px 30px #000c;
+	backdrop-filter: blur(8px);
 }
-/* Sem ícones sociais nem seletor de tema, o divisor do canto direito fica órfão. */
+
+.site-title {
+	gap: 0.7rem;
+	font: 700 1.15rem var(--sl-font-heading);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #fff;
+}
+.site-title img {
+	height: 2.1rem;
+	width: auto;
+	filter: drop-shadow(0 0 10px #ff3b5c55);
+}
+
+site-search button[data-open-modal] {
+	border: 1px solid #4cc9ff66;
+	border-radius: 0;
+	background: #0b1024;
+	box-shadow: inset 0 0 14px #4cc9ff1f;
+}
+site-search kbd {
+	background: #4cc9ff22 !important;
+	color: var(--sys-forte) !important;
+	border-radius: 0 !important;
+}
 .social-icons::after {
 	display: none;
 }
 
-.site-title {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--paper);
-	text-shadow: 2px 2px 0 var(--sombra);
-}
-
-site-search button[data-open-modal] {
-	border: 2px solid var(--cyan);
-	border-radius: 0;
-	background: var(--ink);
-	transform: skewX(-8deg);
-	font-weight: 700;
-}
-site-search kbd {
-	background: var(--cyan) !important;
-	color: var(--ink) !important;
-	border-radius: 0 !important;
-}
-
-/* --- Barra lateral ----------------------------------------- */
+/* --- Barra lateral: menu de jogo --------------------------- */
 .sidebar-pane {
-	border-inline-end: 2px solid #ffffff1f;
+	border-inline-end: 1px solid #4cc9ff22;
 }
-
 .sidebar-content summary .large,
 .sidebar-content .group-label .large {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	font-size: 0.95rem;
-	color: var(--gold);
-	letter-spacing: 0.01em;
+	font: 700 0.78rem var(--sl-font-heading);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ouro);
 }
-
 .sidebar-content a {
-	font-weight: 700;
 	border-radius: 0;
+	color: var(--texto);
 }
 .sidebar-content a:hover {
-	color: var(--cyan);
+	color: var(--sys-forte);
 }
 .sidebar-content a[aria-current='page'] {
-	background: var(--gold);
-	color: var(--ink) !important;
-	font-weight: 800;
-	transform: skewX(-10deg);
+	color: #fff !important;
+	font-weight: 700;
+	background: linear-gradient(90deg, #4cc9ff38, transparent);
+	box-shadow: inset 3px 0 0 var(--sys);
 }
 
 .right-sidebar {
-	border-inline-start: 2px solid #ffffff1f;
+	border-inline-start: 1px solid #4cc9ff22;
 }
 .right-sidebar h2 {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--gold);
+	font: 700 0.8rem var(--sl-font-heading);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ouro);
+}
+starlight-toc a {
+	color: var(--sl-color-gray-3);
 }
 starlight-toc a[aria-current='true'] {
-	color: var(--cyan);
-	font-weight: 800;
-}
-
-/* --- Tipografia do conteúdo -------------------------------- */
-.sl-markdown-content h2,
-.sl-markdown-content h3,
-.sl-markdown-content h4 {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--paper);
-}
-.sl-markdown-content h2 {
-	font-size: clamp(1.6rem, 3.6vw, 2.2rem);
-	text-shadow: 3px 3px 0 var(--sombra);
-}
-.sl-markdown-content h3 {
-	font-size: 1.25rem;
-	color: var(--cyan);
-}
-
-.sl-markdown-content strong {
-	color: #fff;
-	font-weight: 800;
-}
-
-.sl-markdown-content a:not(.sl-link-card, .card a) {
-	color: var(--gold);
-	text-decoration-style: dotted;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 3px;
-}
-.sl-markdown-content a:hover {
-	color: var(--cyan);
-}
-
-.sl-markdown-content :not(pre) > code {
-	background: #ffffff22;
-	color: #ffe9a0;
-	border: none;
-	border-radius: 0;
-	padding: 0.05em 0.35em;
-}
-
-.sl-markdown-content blockquote {
-	border-inline-start: 6px solid var(--vio);
-	background: #9b7bff1f;
-	padding: 0.6rem 1rem;
+	color: var(--sys-forte);
 	font-weight: 700;
 }
 
-/* --- Tabelas: cabeçalho dourado ---------------------------- */
+/* --- Texto ------------------------------------------------- */
+.sl-markdown-content {
+	font-size: 1rem;
+}
+.sl-markdown-content strong {
+	color: #fff;
+}
+.sl-markdown-content a:not(.sl-link-card, .card a) {
+	color: var(--sys);
+	text-decoration-color: #4cc9ff66;
+	text-underline-offset: 3px;
+}
+.sl-markdown-content a:not(.sl-link-card):hover {
+	color: var(--ouro);
+}
+.sl-markdown-content :not(pre) > code {
+	background: #4cc9ff14;
+	color: var(--sys-forte);
+	border: 1px solid #4cc9ff2e;
+	border-radius: 0;
+	padding: 0.05em 0.35em;
+}
+.sl-markdown-content h3 {
+	font: 700 1.15rem var(--sl-font-heading);
+	letter-spacing: 0.02em;
+	color: var(--sys-forte);
+}
+.sl-markdown-content blockquote {
+	border-inline-start: 3px solid var(--violeta);
+	background: #8b6cff14;
+	padding: 0.7rem 1rem;
+	color: var(--papel);
+	font-style: italic;
+}
+
+/* --- Quadros do webtoon (cada seção h2) -------------------- */
+.sl-markdown-content {
+	counter-reset: episodio;
+}
+.sl-markdown-content .painel {
+	counter-increment: episodio;
+	position: relative;
+	margin-top: 2.8rem;
+	padding: 2.1rem 1.6rem 1.5rem;
+	background: linear-gradient(180deg, #111a3ef2, #0a1029f2);
+	border: 1px solid #4cc9ff2e;
+	box-shadow:
+		0 0 0 1px #000,
+		0 16px 34px #000b,
+		inset 0 0 50px #4cc9ff0a;
+}
+/* Cantoneiras de "janela de sistema" */
+.sl-markdown-content .painel::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	pointer-events: none;
+	--k: var(--sys);
+	background:
+		linear-gradient(var(--k), var(--k)) top left / 22px 2px,
+		linear-gradient(var(--k), var(--k)) top left / 2px 22px,
+		linear-gradient(var(--k), var(--k)) top right / 22px 2px,
+		linear-gradient(var(--k), var(--k)) top right / 2px 22px,
+		linear-gradient(var(--k), var(--k)) bottom left / 22px 2px,
+		linear-gradient(var(--k), var(--k)) bottom left / 2px 22px,
+		linear-gradient(var(--k), var(--k)) bottom right / 22px 2px,
+		linear-gradient(var(--k), var(--k)) bottom right / 2px 22px;
+	background-repeat: no-repeat;
+	filter: drop-shadow(0 0 4px #4cc9ffaa);
+}
+/* Número do episódio */
+.sl-markdown-content .painel::before {
+	content: 'EP.' counter(episodio, decimal-leading-zero);
+	position: absolute;
+	top: -0.75rem;
+	left: 1.2rem;
+	padding: 0.1rem 0.6rem;
+	font: 700 0.72rem var(--sl-font-heading);
+	letter-spacing: 0.14em;
+	color: var(--noite);
+	background: var(--sys);
+	box-shadow: 0 0 14px #4cc9ff88;
+}
+.sl-markdown-content .painel:nth-of-type(3n + 2) {
+	--k: var(--violeta);
+}
+.sl-markdown-content .painel > :first-child {
+	margin-top: 0;
+}
+.sl-markdown-content h2 {
+	font: 700 clamp(1.35rem, 2.6vw, 1.7rem) / 1.25 var(--sl-font-heading);
+	letter-spacing: 0.02em;
+	color: #fff;
+	text-shadow: 0 0 18px #4cc9ff55;
+}
+.sl-markdown-content .painel h2 {
+	padding-bottom: 0.6rem;
+	background: linear-gradient(90deg, var(--sys), transparent 70%) bottom left / 100% 1px no-repeat;
+}
+
+/* --- Tabelas: janela de status ----------------------------- */
 .sl-markdown-content table {
 	display: block;
 	overflow-x: auto;
 	border-collapse: collapse;
 	font-size: 0.9rem;
+	border: 1px solid #4cc9ff2e;
 }
 .sl-markdown-content th {
-	background: var(--gold);
-	color: var(--ink);
-	font-weight: 800;
+	background: #4cc9ff1a;
+	color: var(--sys-forte);
+	font: 700 0.78rem var(--sl-font-heading);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 	border: none;
+	border-bottom: 1px solid #4cc9ff55;
 }
 .sl-markdown-content th,
 .sl-markdown-content td {
-	padding: 0.45rem 0.75rem !important;
+	padding: 0.5rem 0.8rem !important;
 }
 .sl-markdown-content td {
 	border: none;
-	border-bottom: 1px solid #ffffff33;
+	border-bottom: 1px solid #ffffff12;
 }
-.sl-markdown-content tr:nth-child(2n) {
-	background: #ffffff08;
+.sl-markdown-content tbody tr:hover {
+	background: #4cc9ff0d;
 }
 
-/* --- Blocos de código -------------------------------------- */
+/* --- Código ------------------------------------------------ */
 .sl-markdown-content .expressive-code .frame {
-	border-left: 6px solid var(--mint);
+	box-shadow: 0 0 0 1px #000;
+}
+.sl-markdown-content .expressive-code .frame pre {
+	border-inline-start: 3px solid var(--sys);
+}
+.expressive-code .copy button {
+	background: #4cc9ff26 !important;
+	border-radius: 0 !important;
 }
 
 /* --- Avisos ------------------------------------------------ */
+/* Dica, cuidado e perigo viram notificações do "sistema". */
 .starlight-aside {
-	border: none;
+	--c: var(--sys);
+	position: relative;
+	border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
 	border-radius: 0;
-	border-inline-start: 6px solid var(--c);
-	background: color-mix(in srgb, var(--c) 14%, transparent);
-	padding: 0.8rem 1rem;
+	background: linear-gradient(160deg, color-mix(in srgb, var(--c) 14%, #0a1029), #0a1029);
+	box-shadow:
+		0 0 0 1px #000,
+		0 0 22px color-mix(in srgb, var(--c) 22%, transparent);
+	padding: 1.3rem 1.1rem 0.9rem;
+	margin-top: 1.8rem;
+}
+.starlight-aside::before {
+	position: absolute;
+	top: -0.7rem;
+	left: 0.9rem;
+	padding: 0 0.5rem;
+	font: 400 0.8rem var(--fonte-hangul);
+	letter-spacing: 0.1em;
+	color: var(--c);
+	background: var(--noite);
 }
 .starlight-aside--tip {
-	--c: var(--mint);
+	--c: var(--menta);
+}
+.starlight-aside--tip::before {
+	content: '[ 알림 ]';
 }
 .starlight-aside--caution {
-	--c: var(--org);
+	--c: var(--ouro);
+}
+.starlight-aside--caution::before {
+	content: '[ 경고 ]';
 }
 .starlight-aside--danger {
-	--c: var(--mag);
+	--c: var(--rubi);
+}
+.starlight-aside--danger::before {
+	content: '[ 위험 ]';
 }
 .starlight-aside__title {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
+	font: 700 1rem var(--sl-font-heading);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 	color: var(--c);
 }
 
-/* :::note vira o balão de fala do "sensei" */
+/* :::note vira balão de diálogo de manhwa, com o "선배" (veterano) falando */
 .starlight-aside--note {
-	position: relative;
-	background: #fff;
-	color: var(--ink);
-	border: 3px solid var(--ink);
-	border-radius: 22px;
-	box-shadow: 5px 5px 0 var(--mag);
-	padding: 1rem 1.2rem 0.9rem;
-	margin-top: 1.8rem;
+	background: #fbfcff;
+	color: #10142a;
+	border: 2.5px solid #000;
+	border-radius: 28px;
+	box-shadow:
+		0 0 0 3px #fbfcff,
+		0 0 0 5px #000,
+		0 10px 24px #000a;
+	padding: 1.2rem 1.4rem 1rem;
+	margin: 2.2rem 0 1.8rem;
 }
 .starlight-aside--note::before {
-	content: '先生';
-	position: absolute;
-	top: -0.9rem;
-	left: 1.1rem;
-	background: var(--mag);
+	content: '선배';
+	top: -1.05rem;
+	left: 1.4rem;
+	padding: 0.05rem 0.7rem;
+	font-size: 0.85rem;
 	color: #fff;
-	font: 800 0.75rem 'M PLUS Rounded 1c', sans-serif;
-	padding: 0.05rem 0.65rem;
-	transform: skewX(-12deg);
+	background: var(--rubi);
+	border: 2px solid #000;
 }
 .starlight-aside--note::after {
 	content: '';
 	position: absolute;
-	left: 2.1rem;
-	bottom: -1.05rem;
-	border: 9px solid transparent;
-	border-top: 13px solid var(--ink);
+	left: 2.4rem;
+	bottom: -1.35rem;
+	width: 1.4rem;
+	height: 1.4rem;
+	background: #fbfcff;
+	border-right: 2.5px solid #000;
+	border-bottom: 2.5px solid #000;
+	transform: skewY(40deg) rotate(30deg);
 }
 .starlight-aside--note .starlight-aside__title {
-	color: #9a1f66;
+	color: #b3122e;
 }
 .starlight-aside--note .starlight-aside__content,
 .starlight-aside--note .starlight-aside__content strong {
-	color: var(--ink);
+	color: #10142a;
 }
 .starlight-aside--note .starlight-aside__content code {
-	background: #0e0b2e14;
-	color: #9a1f66;
+	background: #10142a12;
+	color: #b3122e;
+	border-color: #10142a22;
 }
 .starlight-aside--note a {
-	color: #9a1f66 !important;
+	color: #b3122e !important;
 }
 
-/* --- Sanfonas (autoavaliação) ------------------------------ */
+/* --- Sanfonas (autoavaliação): missões --------------------- */
 .sl-markdown-content details {
-	--c: var(--gold);
-	background: #0e0b2ecc;
-	border: none;
-	border-inline-start: 7px solid var(--c);
+	background: #0a1029;
+	border: 1px solid #4cc9ff33;
 	border-radius: 0;
 	padding: 0;
 }
-.sl-markdown-content details:nth-of-type(3n + 2) {
-	--c: var(--cyan);
-}
-.sl-markdown-content details:nth-of-type(3n) {
-	--c: var(--mag);
+.sl-markdown-content details[open] {
+	border-color: var(--sys);
+	box-shadow: 0 0 20px #4cc9ff22;
 }
 .sl-markdown-content details summary {
 	cursor: pointer;
-	list-style: none;
-	padding: 0.85rem 1.1rem;
-	font-weight: 800;
-	color: var(--paper);
+	padding: 0.8rem 1rem;
+	font-weight: 700;
+	color: var(--papel);
 }
-.sl-markdown-content details summary::-webkit-details-marker {
-	display: none;
-}
-.sl-markdown-content details summary::before {
-	content: '▶ ';
-	color: var(--c);
-	font-size: 0.8em;
-}
-.sl-markdown-content details[open] > summary::before {
-	content: '▼ ';
+.sl-markdown-content details summary:hover {
+	color: var(--sys-forte);
 }
 .sl-markdown-content details > :not(summary) {
-	padding: 0 1.1rem;
+	padding: 0 1rem;
 }
 .sl-markdown-content details > :last-child {
 	padding-bottom: 1rem;
 }
 
-/* --- Cards da página inicial: estilo mangá ----------------- */
+/* --- Home: cards de status --------------------------------- */
+[data-has-hero] .sl-markdown-content h2 {
+	font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+[data-has-hero] .sl-markdown-content h2::before {
+	content: '◆ ';
+	color: var(--sys);
+}
+
 .card {
-	--c: var(--mag);
-	background: linear-gradient(170deg, #fff, #ffe3f0);
-	color: var(--ink);
-	border: 3px solid var(--ink) !important;
+	--c: var(--sys);
+	position: relative;
+	background: linear-gradient(170deg, #121b42, #0a1029);
+	border: 1px solid color-mix(in srgb, var(--c) 40%, transparent) !important;
 	border-radius: 0;
-	box-shadow: 6px 6px 0 var(--c);
-	transform: rotate(var(--r, 0deg));
+	box-shadow:
+		0 0 0 1px #000,
+		0 12px 26px #000a;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+	transform: translateY(-3px);
+	box-shadow:
+		0 0 0 1px #000,
+		0 0 26px color-mix(in srgb, var(--c) 35%, transparent);
 }
 .card .title {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--ink);
+	font: 700 1.1rem var(--sl-font-heading);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #fff;
 }
 .card .icon {
+	color: var(--noite);
 	background: var(--c);
-	color: var(--ink);
-	border: 2px solid var(--ink);
+	border: none;
 	border-radius: 0;
+	box-shadow: 0 0 16px color-mix(in srgb, var(--c) 60%, transparent);
 }
 .card .body {
-	color: #2a2150;
-	font-weight: 700;
+	color: var(--texto);
 }
-.card-grid > .card:nth-child(1) { --c: var(--mag); --r: -1deg; }
-.card-grid > .card:nth-child(2) { --c: var(--cyan); --r: 0.8deg; }
-.card-grid > .card:nth-child(3) { --c: var(--gold); --r: 0.6deg; }
-.card-grid > .card:nth-child(4) { --c: var(--mint); --r: -0.8deg; }
-.card-grid > .card:nth-child(5) { --c: var(--vio); --r: -0.5deg; }
-.card-grid > .card:nth-child(6) { --c: var(--org); --r: 1deg; }
+.card-grid > .card:nth-child(1) { --c: var(--sys); }
+.card-grid > .card:nth-child(2) { --c: var(--menta); }
+.card-grid > .card:nth-child(3) { --c: var(--rubi); }
+.card-grid > .card:nth-child(4) { --c: var(--violeta); }
+.card-grid > .card:nth-child(5) { --c: var(--sys-forte); }
+.card-grid > .card:nth-child(6) { --c: var(--ouro); }
 
 .sl-link-card {
-	--c: var(--cyan);
-	background: #0e0b2ecc;
-	border: 2px solid #ffffff33;
-	border-inline-start: 6px solid var(--c);
+	background: #0a1029;
+	border: 1px solid #4cc9ff33;
+	border-inline-start: 3px solid var(--sys);
 	border-radius: 0;
 	box-shadow: none;
 }
-.sl-link-card:nth-child(2) { --c: var(--gold); }
-.sl-link-card:nth-child(3) { --c: var(--mag); }
-.sl-link-card:nth-child(4) { --c: var(--mint); }
 .sl-link-card .title {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--paper);
+	font: 700 1rem var(--sl-font-heading);
+	letter-spacing: 0.04em;
+	color: #fff;
 }
 .sl-link-card:hover {
-	background: var(--c);
-	border-color: var(--c);
-}
-.sl-link-card:hover .title,
-.sl-link-card:hover .icon {
-	color: var(--ink);
+	border-color: var(--sys);
+	background: #4cc9ff14;
 }
 
-/* Títulos de seção da home com etiqueta inclinada */
-[data-has-hero] .sl-markdown-content h2 {
-	font-size: clamp(1.8rem, 4.6vw, 2.8rem);
-	transform: rotate(-1deg);
-	transform-origin: left;
+/* Bloco "feito pela comunidade" da home */
+.convite {
+	position: relative;
+	margin-top: 1.4rem !important;
+	padding: 1.6rem;
+	background: linear-gradient(135deg, #2a1350, #0f1a3d 60%);
+	border: 1px solid #ff3b5c66;
+	box-shadow:
+		0 0 0 1px #000,
+		inset 0 0 50px #ff3b5c1a;
+}
+.convite .botao {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.4rem;
+	padding: 0.6rem 1.2rem;
+	font: 700 0.9rem var(--sl-font-heading);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--noite) !important;
+	background: var(--sys);
+}
+.convite .botao:hover {
+	background: var(--ouro);
 }
 
-/* --- Paginação (anterior/próxima) -------------------------- */
+/* --- Paginação --------------------------------------------- */
 .pagination-links a {
-	background: linear-gradient(160deg, #150f4acc, #2a1469cc);
-	border: 2px solid #ffffff33;
+	background: #0a1029;
+	border: 1px solid #4cc9ff33;
 	border-radius: 0;
 	box-shadow: none;
-	clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
 }
 .pagination-links a:hover {
-	border-color: var(--gold);
+	border-color: var(--sys);
+	box-shadow: 0 0 18px #4cc9ff26;
 }
 .pagination-links .link-title {
-	font-family: var(--sl-font-heading);
-	font-weight: 400;
-	color: var(--gold);
+	font: 700 1.05rem var(--sl-font-heading);
+	color: #fff;
 }
 
-/* --- Modal de busca ---------------------------------------- */
+footer .meta a {
+	color: var(--sys);
+	font-weight: 700;
+}
+
+/* --- Busca ------------------------------------------------- */
 site-search dialog {
-	background: var(--ink);
-	border: 3px solid var(--mag) !important;
+	background: var(--tinta);
+	border: 1px solid var(--sys) !important;
 	border-radius: 0 !important;
+	box-shadow: 0 0 40px #4cc9ff33;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -410,27 +545,4 @@ site-search dialog {
 		transition: none !important;
 		scroll-behavior: auto !important;
 	}
-}
-
-/* Botão de copiar dos blocos de código */
-.expressive-code .copy button {
-	background: var(--gold) !important;
-	border-radius: 0 !important;
-	opacity: 0.85;
-}
-.expressive-code .copy button::after {
-	background-color: var(--ink) !important;
-}
-
-/* Link "Editar página" e ícone do GitHub no cabeçalho */
-.sl-markdown-content ~ footer a,
-footer .meta a {
-	color: var(--gold);
-	font-weight: 800;
-}
-.social-icons a {
-	color: var(--paper);
-}
-.social-icons a:hover {
-	color: var(--gold);
 }

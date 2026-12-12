@@ -1,0 +1,103 @@
+---
+// Rodapé padrão do Starlight + convite para contribuir em todas as páginas.
+import Padrao from '@astrojs/starlight/components/Footer.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { repositorio } from '../site.mjs';
+---
+
+<aside class="contribua" aria-label="Contribua com o Cyber Grimoire">
+	<span class="rotulo" lang="ko">[ 모집 ]</span>
+	<p class="titulo">Este conteúdo é mantido pela comunidade</p>
+	<p>
+		Viu algo errado, desatualizado ou incompleto? Sabe algo que deveria estar aqui? Contribuições
+		são sempre bem-vindas. Cada pull request é estudado e revisado antes de qualquer merge.
+	</p>
+	<div class="links">
+		<a href={repositorio}><Icon name="github" size="1rem" /> Repositório</a>
+		<a href={`${repositorio}/issues/new`}><Icon name="pencil" size="1rem" /> Sugerir mudança</a>
+		<a href={`${repositorio}#-contribuições-são-sempre-bem-vindas`}><Icon name="open-book" size="1rem" /> Como contribuir</a>
+	</div>
+</aside>
+
+<Padrao />
+
+<a class="fab" href={repositorio} aria-label="Contribuir no GitHub">
+	<Icon name="github" size="1.5rem" />
+</a>
+
+<style>
+	.contribua {
+		position: relative;
+		margin-top: 3rem;
+		padding: 1.4rem 1.4rem 1.2rem;
+		background: linear-gradient(160deg, #0f1a3d, #0a0f26);
+		border: 1px solid #4cc9ff55;
+		box-shadow:
+			0 0 0 1px #000,
+			inset 0 0 40px #4cc9ff14;
+	}
+	.rotulo {
+		font: 400 0.8rem 'Black Han Sans', sans-serif;
+		letter-spacing: 0.1em;
+		color: var(--sys);
+	}
+	.titulo {
+		margin: 0.3rem 0 0;
+		font: 700 1.15rem 'Chakra Petch', sans-serif;
+		color: #fff;
+	}
+	.contribua p:not(.titulo) {
+		margin: 0.5rem 0 0;
+		color: var(--texto);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 1rem;
+	}
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.35rem 0.8rem;
+		font: 700 0.8rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--papel);
+		border: 1px solid #4cc9ff66;
+		background: #4cc9ff10;
+	}
+	.links a:first-child {
+		color: var(--noite);
+		background: var(--sys);
+		border-color: var(--sys);
+	}
+	.links a:hover {
+		color: var(--noite);
+		background: var(--ouro);
+		border-color: var(--ouro);
+	}
+	.fab {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 30;
+		display: grid;
+		place-items: center;
+		width: 3.2rem;
+		height: 3.2rem;
+		border-radius: 50%;
+		color: var(--noite);
+		background: var(--sys);
+		box-shadow:
+			0 0 0 3px #000,
+			0 0 24px #4cc9ffaa;
+	}
+	@media (min-width: 50rem) {
+		.fab {
+			display: none;
+		}
+	}
+</style>

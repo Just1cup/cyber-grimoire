@@ -1,51 +1,52 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { secoes } from './src/secoes.mjs';
+import { repositorio, secoes } from './src/site.mjs';
+import { satteri } from '@astrojs/markdown-satteri';
+import { paineis } from './src/plugins/paineis.mjs';
 
 export default defineConfig({
 	site: 'https://cyber-grimoire.vercel.app',
+	markdown: { processor: satteri({ hastPlugins: [paineis] }) },
 	integrations: [
 		starlight({
 			title: 'Cyber Grimoire',
 			description:
-				'Manual aberto de formação para analistas SOC: da triagem N1 à investigação N2.',
-			logo: { src: './src/assets/logo.svg' },
-			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Just1cup/cyber-grimoire' },
-			],
-			editLink: { baseUrl: 'https://github.com/Just1cup/cyber-grimoire/edit/main/' },
+				'Biblioteca aberta de cibersegurança, feita pela comunidade, para a comunidade.',
+			logo: { src: './src/assets/logo.svg', alt: 'Selo 智護 do Cyber Grimoire' },
+			social: [{ icon: 'github', label: 'GitHub', href: repositorio }],
+			editLink: { baseUrl: `${repositorio}/edit/main/` },
 			defaultLocale: 'root',
 			locales: { root: { label: 'Português', lang: 'pt-BR' } },
 			customCss: [
-				'@fontsource/dela-gothic-one/400.css',
-				'@fontsource/m-plus-rounded-1c/400.css',
-				'@fontsource/m-plus-rounded-1c/700.css',
-				'@fontsource/m-plus-rounded-1c/800.css',
+				'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css',
+				'@fontsource/chakra-petch/600.css',
+				'@fontsource/chakra-petch/700.css',
+				'@fontsource/black-han-sans/400.css',
+				'@fontsource/noto-serif-kr/900.css',
 				'./src/styles/grimorio.css',
 			],
-			// A identidade visual é só escura (céu de fim de tarde); o seletor de tema sai.
 			components: {
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				Footer: './src/components/Footer.astro',
+				SocialIcons: './src/components/SocialIcons.astro',
+				// O visual existe só no tema escuro; o seletor de tema sai.
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/Vazio.astro',
 			},
 			expressiveCode: {
-				themes: ['synthwave-84'],
+				themes: ['tokyo-night'],
 				styleOverrides: {
 					borderRadius: '0',
-					borderColor: '#ffffff33',
-					codeBackground: '#07051c',
+					borderColor: '#4cc9ff40',
+					codeBackground: '#070b1c',
 					codeFontSize: '0.85rem',
 					frames: {
-						editorTabBarBackground: '#07051c',
-						terminalBackground: '#07051c',
-						terminalTitlebarBackground: '#0e0b2e',
+						editorTabBarBackground: '#070b1c',
+						terminalBackground: '#070b1c',
+						terminalTitlebarBackground: '#0b1024',
 						frameBoxShadowCssValue: 'none',
-						inlineButtonBackground: '#ffd75e',
-						inlineButtonForeground: '#0e0b2e',
-						inlineButtonBorder: '#ffd75e',
 					},
 				},
 			},

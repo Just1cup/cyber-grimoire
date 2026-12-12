@@ -1,0 +1,32 @@
+---
+// Botão de contribuição sempre visível no cabeçalho (desktop). No celular, o Footer mostra um botão flutuante.
+import { Icon } from '@astrojs/starlight/components';
+import { repositorio } from '../site.mjs';
+---
+
+<a class="contribuir" href={repositorio} rel="me">
+	<Icon name="github" size="1.1rem" />
+	<span>Contribuir no GitHub</span>
+</a>
+
+<style>
+	.contribuir {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.4rem 0.9rem;
+		font: 700 0.8rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+		color: var(--noite);
+		background: var(--sys);
+		box-shadow: 0 0 18px #4cc9ff66;
+		clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+	}
+	.contribuir:hover,
+	.contribuir:focus-visible {
+		background: var(--ouro);
+	}
+</style>
