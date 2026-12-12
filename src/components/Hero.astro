@@ -1,0 +1,116 @@
+---
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+---
+
+<div class="hero">
+	<div class="sol" aria-hidden="true"><span>魔</span></div>
+	<span class="tag">Manual aberto · trilha SOC N1 → N2</span>
+	<h1 id="_top" data-page-title set:html={title} />
+	{tagline && <p class="tagline" set:html={tagline} />}
+	{actions.length > 0 && (
+		<div class="acoes">
+			{actions.map(({ link, text, variant }) => (
+				<a href={link} class:list={['acao', { secundaria: variant === 'minimal' }]}>
+					{text}
+				</a>
+			))}
+		</div>
+	)}
+</div>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: min(78vh, 44rem);
+		display: grid;
+		align-content: end;
+		justify-items: start;
+		gap: 0.9rem;
+		padding: 4rem 0 2rem;
+	}
+	.sol {
+		position: absolute;
+		right: 3%;
+		top: 4%;
+		width: min(44vw, 22rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(#fff6c8 0 30%, #ffd75e 31% 50%, #ff4f9a55 51% 70%, transparent 71%);
+		animation: bob 7s ease-in-out infinite;
+		display: grid;
+		place-items: center;
+	}
+	.sol span {
+		font: 400 clamp(4.5rem, 14vw, 9.5rem) 'Dela Gothic One', sans-serif;
+		color: #3a0f5e;
+		opacity: 0.55;
+	}
+	@keyframes bob {
+		50% {
+			transform: translateY(-14px);
+		}
+	}
+	.tag {
+		position: relative;
+		background: var(--gold);
+		color: var(--ink);
+		font: 800 0.9rem 'M PLUS Rounded 1c', sans-serif;
+		padding: 0.2rem 0.9rem;
+		transform: skewX(-14deg);
+	}
+	h1 {
+		position: relative;
+		margin: 0;
+		font: 400 clamp(2.6rem, 9vw, 6rem) / 1 'Dela Gothic One', sans-serif;
+		color: var(--paper);
+		transform: rotate(-2deg);
+		transform-origin: left;
+		text-shadow: 0 4px 0 #3a0f5e, 0 0 30px #ff4f9a99;
+	}
+	h1 :global(em) {
+		font-style: normal;
+		color: var(--cyan);
+	}
+	.tagline {
+		position: relative;
+		max-width: 38rem;
+		margin: 0;
+		font-weight: 700;
+		color: var(--paper);
+		text-shadow: 0 2px 6px #000a;
+	}
+	.acoes {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+		margin-top: 0.5rem;
+	}
+	.acao {
+		background: var(--gold);
+		color: var(--ink);
+		font-weight: 800;
+		text-decoration: none;
+		padding: 0.5rem 1.4rem;
+		transform: skewX(-12deg);
+		box-shadow: 4px 4px 0 #3a0f5e;
+	}
+	.acao.secundaria {
+		background: transparent;
+		color: #fff;
+		border: 2px solid #fff6;
+		box-shadow: none;
+	}
+	.acao:hover,
+	.acao:focus-visible {
+		background: var(--cyan);
+		color: var(--ink);
+		border-color: var(--cyan);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sol {
+			animation: none;
+		}
+	}
+</style>

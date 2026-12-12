@@ -1,8 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-
-const grupo = (label, directory) => ({ label, items: [{ autogenerate: { directory } }] });
+import { secoes } from './src/secoes.mjs';
 
 export default defineConfig({
 	site: 'https://grimorio-do-soc.vercel.app',
@@ -14,18 +13,43 @@ export default defineConfig({
 			logo: { src: './src/assets/logo.svg' },
 			defaultLocale: 'root',
 			locales: { root: { label: 'Português', lang: 'pt-BR' } },
-			customCss: ['@fontsource/cinzel/600.css', './src/styles/grimorio.css'],
-			lastUpdated: false,
-			sidebar: [
-				grupo('Comece aqui', 'comece-aqui'),
-				grupo('Fundamentos', 'fundamentos'),
-				grupo('Ameaças e vulnerabilidades', 'ameacas'),
-				grupo('Ferramentas e detecção', 'deteccao'),
-				grupo('Investigação e resposta', 'investigacao'),
-				grupo('Nuvem e automação', 'nuvem-automacao'),
-				grupo('Carreira e prática', 'carreira'),
-				grupo('Referência', 'referencia'),
+			customCss: [
+				'@fontsource/dela-gothic-one/400.css',
+				'@fontsource/m-plus-rounded-1c/400.css',
+				'@fontsource/m-plus-rounded-1c/700.css',
+				'@fontsource/m-plus-rounded-1c/800.css',
+				'./src/styles/grimorio.css',
 			],
+			// A identidade visual é só escura (céu de fim de tarde); o seletor de tema sai.
+			components: {
+				Hero: './src/components/Hero.astro',
+				PageTitle: './src/components/PageTitle.astro',
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				ThemeSelect: './src/components/Vazio.astro',
+			},
+			expressiveCode: {
+				themes: ['synthwave-84'],
+				styleOverrides: {
+					borderRadius: '0',
+					borderColor: '#ffffff33',
+					codeBackground: '#07051c',
+					codeFontSize: '0.85rem',
+					frames: {
+						editorTabBarBackground: '#07051c',
+						terminalBackground: '#07051c',
+						terminalTitlebarBackground: '#0e0b2e',
+						frameBoxShadowCssValue: 'none',
+						inlineButtonBackground: '#ffd75e',
+						inlineButtonForeground: '#0e0b2e',
+						inlineButtonBorder: '#ffd75e',
+					},
+				},
+			},
+			lastUpdated: false,
+			sidebar: secoes.map(({ label, dir }) => ({
+				label,
+				items: [{ autogenerate: { directory: dir } }],
+			})),
 		}),
 	],
 });

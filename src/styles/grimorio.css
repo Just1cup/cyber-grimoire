@@ -1,67 +1,423 @@
-/* Tema "grimório": tinta violeta escura + ouro no escuro; pergaminho no claro. */
-:root {
-	--sl-font-heading: 'Cinzel', Georgia, 'Times New Roman', serif;
+/* ===========================================================
+   Grimório do SOC — identidade "céu de fim de tarde" (city-pop/mangá)
+   Paleta, tipografia e padrões vindos do design de referência.
+   =========================================================== */
 
-	--sl-color-accent-low: #3a2a10;
-	--sl-color-accent: #d4a64a;
-	--sl-color-accent-high: #f3dca6;
-	--sl-color-white: #ffffff;
-	--sl-color-gray-1: #ece7f2;
-	--sl-color-gray-2: #c6bed2;
-	--sl-color-gray-3: #8c819c;
-	--sl-color-gray-4: #524762;
-	--sl-color-gray-5: #322840;
-	--sl-color-gray-6: #1f1829;
-	--sl-color-black: #14101b;
-}
-
+:root,
+:root[data-theme='dark'],
 :root[data-theme='light'] {
-	--sl-color-accent-low: #f0e0bd;
-	--sl-color-accent: #8b5e14;
-	--sl-color-accent-high: #4a3008;
-	--sl-color-white: #1b1521;
-	--sl-color-gray-1: #2c2433;
-	--sl-color-gray-2: #43394c;
-	--sl-color-gray-3: #6f6479;
-	--sl-color-gray-4: #a39aa8;
-	--sl-color-gray-5: #d8cfc6;
-	--sl-color-gray-6: #eee6d8;
-	--sl-color-gray-7: #f6f0e4;
-	--sl-color-black: #fbf7ef;
+	--mag: #ff4f9a;
+	--cyan: #52e5ff;
+	--gold: #ffd75e;
+	--mint: #5dffb0;
+	--vio: #9b7bff;
+	--org: #ff9a5c;
+	--ink: #0e0b2e;
+	--paper: #fff6ee;
+	--sombra: #3a0f5e;
+
+	--sl-font: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+	--sl-font-heading: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+
+	--sl-color-accent-low: #3a0f5e;
+	--sl-color-accent: var(--mag);
+	--sl-color-accent-high: var(--gold);
+	--sl-color-text-accent: var(--gold);
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: var(--paper);
+	--sl-color-gray-2: #ece1f5;
+	--sl-color-gray-3: #c3b2e0;
+	--sl-color-gray-4: #7a68a8;
+	--sl-color-gray-5: #3b2b72;
+	--sl-color-gray-6: #1c1458;
+	--sl-color-black: var(--ink);
+	--sl-color-bg-nav: #0e0b2ef2;
+	--sl-color-bg-sidebar: #0e0b2ed9;
+	--sl-color-hairline: #ffffff26;
+	--sl-color-hairline-light: #ffffff33;
+	--sl-color-hairline-shade: #ffffff1a;
+
+	color-scheme: dark;
 }
 
-.site-title,
-.sl-markdown-content h1,
-.sl-markdown-content h2,
-h1#_top {
-	font-family: var(--sl-font-heading);
-	letter-spacing: 0.02em;
+/* --- Céu --------------------------------------------------- */
+body {
+	color: var(--paper);
+	background: linear-gradient(#0a1030 0, #1c1458 20%, #3d1d78 50%, #a83a86 82%, #ff8f7a 100%) fixed;
+}
+
+/* Nas páginas de leitura, um véu de tinta sob o texto garante contraste até no trecho alaranjado do céu. */
+[data-has-sidebar] .main-frame {
+	background: #0e0b2eb3;
+}
+
+::selection {
+	background: var(--mag);
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: 2px;
+}
+
+/* --- Cabeçalho --------------------------------------------- */
+.page > header.header {
+	border-bottom: 3px solid var(--mag);
+}
+/* Sem ícones sociais nem seletor de tema, o divisor do canto direito fica órfão. */
+.social-icons::after {
+	display: none;
 }
 
 .site-title {
-	color: var(--sl-color-accent-high);
-}
-:root[data-theme='light'] .site-title {
-	color: var(--sl-color-accent);
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--paper);
+	text-shadow: 2px 2px 0 var(--sombra);
 }
 
-/* Tabelas largas rolam dentro do próprio bloco, sem estourar a página no celular. */
+site-search button[data-open-modal] {
+	border: 2px solid var(--cyan);
+	border-radius: 0;
+	background: var(--ink);
+	transform: skewX(-8deg);
+	font-weight: 700;
+}
+site-search kbd {
+	background: var(--cyan) !important;
+	color: var(--ink) !important;
+	border-radius: 0 !important;
+}
+
+/* --- Barra lateral ----------------------------------------- */
+.sidebar-pane {
+	border-inline-end: 2px solid #ffffff1f;
+}
+
+.sidebar-content summary .large,
+.sidebar-content .group-label .large {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	font-size: 0.95rem;
+	color: var(--gold);
+	letter-spacing: 0.01em;
+}
+
+.sidebar-content a {
+	font-weight: 700;
+	border-radius: 0;
+}
+.sidebar-content a:hover {
+	color: var(--cyan);
+}
+.sidebar-content a[aria-current='page'] {
+	background: var(--gold);
+	color: var(--ink) !important;
+	font-weight: 800;
+	transform: skewX(-10deg);
+}
+
+.right-sidebar {
+	border-inline-start: 2px solid #ffffff1f;
+}
+.right-sidebar h2 {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--gold);
+}
+starlight-toc a[aria-current='true'] {
+	color: var(--cyan);
+	font-weight: 800;
+}
+
+/* --- Tipografia do conteúdo -------------------------------- */
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--paper);
+}
+.sl-markdown-content h2 {
+	font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+	text-shadow: 3px 3px 0 var(--sombra);
+}
+.sl-markdown-content h3 {
+	font-size: 1.25rem;
+	color: var(--cyan);
+}
+
+.sl-markdown-content strong {
+	color: #fff;
+	font-weight: 800;
+}
+
+.sl-markdown-content a:not(.sl-link-card, .card a) {
+	color: var(--gold);
+	text-decoration-style: dotted;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.sl-markdown-content a:hover {
+	color: var(--cyan);
+}
+
+.sl-markdown-content :not(pre) > code {
+	background: #ffffff22;
+	color: #ffe9a0;
+	border: none;
+	border-radius: 0;
+	padding: 0.05em 0.35em;
+}
+
+.sl-markdown-content blockquote {
+	border-inline-start: 6px solid var(--vio);
+	background: #9b7bff1f;
+	padding: 0.6rem 1rem;
+	font-weight: 700;
+}
+
+/* --- Tabelas: cabeçalho dourado ---------------------------- */
 .sl-markdown-content table {
 	display: block;
 	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+.sl-markdown-content th {
+	background: var(--gold);
+	color: var(--ink);
+	font-weight: 800;
+	border: none;
+}
+.sl-markdown-content th,
+.sl-markdown-content td {
+	padding: 0.45rem 0.75rem !important;
+}
+.sl-markdown-content td {
+	border: none;
+	border-bottom: 1px solid #ffffff33;
+}
+.sl-markdown-content tr:nth-child(2n) {
+	background: #ffffff08;
 }
 
-/* Respostas recolhíveis da autoavaliação. */
+/* --- Blocos de código -------------------------------------- */
+.sl-markdown-content .expressive-code .frame {
+	border-left: 6px solid var(--mint);
+}
+
+/* --- Avisos ------------------------------------------------ */
+.starlight-aside {
+	border: none;
+	border-radius: 0;
+	border-inline-start: 6px solid var(--c);
+	background: color-mix(in srgb, var(--c) 14%, transparent);
+	padding: 0.8rem 1rem;
+}
+.starlight-aside--tip {
+	--c: var(--mint);
+}
+.starlight-aside--caution {
+	--c: var(--org);
+}
+.starlight-aside--danger {
+	--c: var(--mag);
+}
+.starlight-aside__title {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--c);
+}
+
+/* :::note vira o balão de fala do "sensei" */
+.starlight-aside--note {
+	position: relative;
+	background: #fff;
+	color: var(--ink);
+	border: 3px solid var(--ink);
+	border-radius: 22px;
+	box-shadow: 5px 5px 0 var(--mag);
+	padding: 1rem 1.2rem 0.9rem;
+	margin-top: 1.8rem;
+}
+.starlight-aside--note::before {
+	content: '先生';
+	position: absolute;
+	top: -0.9rem;
+	left: 1.1rem;
+	background: var(--mag);
+	color: #fff;
+	font: 800 0.75rem 'M PLUS Rounded 1c', sans-serif;
+	padding: 0.05rem 0.65rem;
+	transform: skewX(-12deg);
+}
+.starlight-aside--note::after {
+	content: '';
+	position: absolute;
+	left: 2.1rem;
+	bottom: -1.05rem;
+	border: 9px solid transparent;
+	border-top: 13px solid var(--ink);
+}
+.starlight-aside--note .starlight-aside__title {
+	color: #9a1f66;
+}
+.starlight-aside--note .starlight-aside__content,
+.starlight-aside--note .starlight-aside__content strong {
+	color: var(--ink);
+}
+.starlight-aside--note .starlight-aside__content code {
+	background: #0e0b2e14;
+	color: #9a1f66;
+}
+.starlight-aside--note a {
+	color: #9a1f66 !important;
+}
+
+/* --- Sanfonas (autoavaliação) ------------------------------ */
 .sl-markdown-content details {
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	padding: 0.6rem 1rem;
+	--c: var(--gold);
+	background: #0e0b2ecc;
+	border: none;
+	border-inline-start: 7px solid var(--c);
+	border-radius: 0;
+	padding: 0;
+}
+.sl-markdown-content details:nth-of-type(3n + 2) {
+	--c: var(--cyan);
+}
+.sl-markdown-content details:nth-of-type(3n) {
+	--c: var(--mag);
 }
 .sl-markdown-content details summary {
 	cursor: pointer;
-	font-weight: 600;
-	color: var(--sl-color-accent-high);
+	list-style: none;
+	padding: 0.85rem 1.1rem;
+	font-weight: 800;
+	color: var(--paper);
 }
-:root[data-theme='light'] .sl-markdown-content details summary {
-	color: var(--sl-color-accent);
+.sl-markdown-content details summary::-webkit-details-marker {
+	display: none;
+}
+.sl-markdown-content details summary::before {
+	content: '▶ ';
+	color: var(--c);
+	font-size: 0.8em;
+}
+.sl-markdown-content details[open] > summary::before {
+	content: '▼ ';
+}
+.sl-markdown-content details > :not(summary) {
+	padding: 0 1.1rem;
+}
+.sl-markdown-content details > :last-child {
+	padding-bottom: 1rem;
+}
+
+/* --- Cards da página inicial: estilo mangá ----------------- */
+.card {
+	--c: var(--mag);
+	background: linear-gradient(170deg, #fff, #ffe3f0);
+	color: var(--ink);
+	border: 3px solid var(--ink) !important;
+	border-radius: 0;
+	box-shadow: 6px 6px 0 var(--c);
+	transform: rotate(var(--r, 0deg));
+}
+.card .title {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--ink);
+}
+.card .icon {
+	background: var(--c);
+	color: var(--ink);
+	border: 2px solid var(--ink);
+	border-radius: 0;
+}
+.card .body {
+	color: #2a2150;
+	font-weight: 700;
+}
+.card-grid > .card:nth-child(1) { --c: var(--mag); --r: -1deg; }
+.card-grid > .card:nth-child(2) { --c: var(--cyan); --r: 0.8deg; }
+.card-grid > .card:nth-child(3) { --c: var(--gold); --r: 0.6deg; }
+.card-grid > .card:nth-child(4) { --c: var(--mint); --r: -0.8deg; }
+.card-grid > .card:nth-child(5) { --c: var(--vio); --r: -0.5deg; }
+.card-grid > .card:nth-child(6) { --c: var(--org); --r: 1deg; }
+
+.sl-link-card {
+	--c: var(--cyan);
+	background: #0e0b2ecc;
+	border: 2px solid #ffffff33;
+	border-inline-start: 6px solid var(--c);
+	border-radius: 0;
+	box-shadow: none;
+}
+.sl-link-card:nth-child(2) { --c: var(--gold); }
+.sl-link-card:nth-child(3) { --c: var(--mag); }
+.sl-link-card:nth-child(4) { --c: var(--mint); }
+.sl-link-card .title {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--paper);
+}
+.sl-link-card:hover {
+	background: var(--c);
+	border-color: var(--c);
+}
+.sl-link-card:hover .title,
+.sl-link-card:hover .icon {
+	color: var(--ink);
+}
+
+/* Títulos de seção da home com etiqueta inclinada */
+[data-has-hero] .sl-markdown-content h2 {
+	font-size: clamp(1.8rem, 4.6vw, 2.8rem);
+	transform: rotate(-1deg);
+	transform-origin: left;
+}
+
+/* --- Paginação (anterior/próxima) -------------------------- */
+.pagination-links a {
+	background: linear-gradient(160deg, #150f4acc, #2a1469cc);
+	border: 2px solid #ffffff33;
+	border-radius: 0;
+	box-shadow: none;
+	clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.pagination-links a:hover {
+	border-color: var(--gold);
+}
+.pagination-links .link-title {
+	font-family: var(--sl-font-heading);
+	font-weight: 400;
+	color: var(--gold);
+}
+
+/* --- Modal de busca ---------------------------------------- */
+site-search dialog {
+	background: var(--ink);
+	border: 3px solid var(--mag) !important;
+	border-radius: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Botão de copiar dos blocos de código */
+.expressive-code .copy button {
+	background: var(--gold) !important;
+	border-radius: 0 !important;
+	opacity: 0.85;
+}
+.expressive-code .copy button::after {
+	background-color: var(--ink) !important;
 }
