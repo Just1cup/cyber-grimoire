@@ -1,0 +1,50 @@
+---
+title: Grimório do SOC
+description: Manual aberto de formação para analistas SOC, da triagem N1 à investigação N2.
+template: splash
+hero:
+  tagline: Manual aberto de formação para analistas SOC, da triagem N1 à investigação N2. Fundamentos, detecção, threat hunting, DFIR, nuvem e carreira, com exemplos de consulta revisados e referências oficiais.
+  image:
+    file: ../../assets/logo.svg
+  actions:
+    - text: Comece por aqui
+      link: /comece-aqui/como-usar/
+      icon: right-arrow
+    - text: Matriz N1 vs N2
+      link: /comece-aqui/n1-vs-n2/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## O que tem no grimório
+
+<CardGrid>
+	<Card title="Fundamentos" icon="laptop">
+		Redes e protocolos, Windows e Linux para quem defende, Active Directory, Kerberos, NTLM e Entra ID.
+	</Card>
+	<Card title="Detecção" icon="magnifier">
+		SIEM, EDR, XDR, NDR e SOAR. SPL, KQL (Kusto e Kibana), ES|QL, AQL, Sigma e YARA, com exemplos que rodam.
+	</Card>
+	<Card title="Ameaças" icon="warning">
+		CVE, CWE, CVSS, EPSS e KEV. MITRE ATT&CK e D3FEND, threat intel, hunting e casos reais documentados.
+	</Card>
+	<Card title="Investigação" icon="document">
+		Ciclo de resposta a incidentes (NIST SP 800-61r3), DFIR, análise de malware, vieses cognitivos e relatórios.
+	</Card>
+	<Card title="Nuvem e automação" icon="rocket">
+		Logs de auditoria em AWS, Azure, GCP, M365 e Kubernetes. Python, PowerShell, Bash e regex no dia a dia do SOC.
+	</Card>
+	<Card title="Carreira" icon="star">
+		Roadmap de 30 a 365 dias, autoavaliação com perguntas e respostas, laboratórios e certificações.
+	</Card>
+</CardGrid>
+
+## Por onde começar
+
+<CardGrid>
+	<LinkCard title="Como usar este manual" href="/comece-aqui/como-usar/" />
+	<LinkCard title="Autoavaliação de prontidão" href="/carreira/autoavaliacao/" />
+	<LinkCard title="Linguagens de consulta" href="/deteccao/linguagens-de-consulta/" />
+	<LinkCard title="Roadmap de desenvolvimento" href="/carreira/roadmap/" />
+</CardGrid>

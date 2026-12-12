@@ -1,0 +1,67 @@
+/* Tema "grimório": tinta violeta escura + ouro no escuro; pergaminho no claro. */
+:root {
+	--sl-font-heading: 'Cinzel', Georgia, 'Times New Roman', serif;
+
+	--sl-color-accent-low: #3a2a10;
+	--sl-color-accent: #d4a64a;
+	--sl-color-accent-high: #f3dca6;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ece7f2;
+	--sl-color-gray-2: #c6bed2;
+	--sl-color-gray-3: #8c819c;
+	--sl-color-gray-4: #524762;
+	--sl-color-gray-5: #322840;
+	--sl-color-gray-6: #1f1829;
+	--sl-color-black: #14101b;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f0e0bd;
+	--sl-color-accent: #8b5e14;
+	--sl-color-accent-high: #4a3008;
+	--sl-color-white: #1b1521;
+	--sl-color-gray-1: #2c2433;
+	--sl-color-gray-2: #43394c;
+	--sl-color-gray-3: #6f6479;
+	--sl-color-gray-4: #a39aa8;
+	--sl-color-gray-5: #d8cfc6;
+	--sl-color-gray-6: #eee6d8;
+	--sl-color-gray-7: #f6f0e4;
+	--sl-color-black: #fbf7ef;
+}
+
+.site-title,
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+h1#_top {
+	font-family: var(--sl-font-heading);
+	letter-spacing: 0.02em;
+}
+
+.site-title {
+	color: var(--sl-color-accent-high);
+}
+:root[data-theme='light'] .site-title {
+	color: var(--sl-color-accent);
+}
+
+/* Tabelas largas rolam dentro do próprio bloco, sem estourar a página no celular. */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+}
+
+/* Respostas recolhíveis da autoavaliação. */
+.sl-markdown-content details {
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	padding: 0.6rem 1rem;
+}
+.sl-markdown-content details summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--sl-color-accent-high);
+}
+:root[data-theme='light'] .sl-markdown-content details summary {
+	color: var(--sl-color-accent);
+}
