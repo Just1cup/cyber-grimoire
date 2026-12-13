@@ -1,10 +1,10 @@
 ---
 // Índice de cada seção (/fundamentos/, /deteccao/...): os verbetes como episódios.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { acervo, ep, type Secao } from '../../acervo';
+import { grimorio, ep, type Secao } from '../../grimorio';
 
 export async function getStaticPaths() {
-	const secoes = await acervo();
+	const secoes = await grimorio();
 	return secoes.map((secao) => ({ params: { secao: secao.dir }, props: { secao } }));
 }
 

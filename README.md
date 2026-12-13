@@ -11,7 +11,7 @@
 
 ---
 
-O Cyber Grimoire é um acervo vivo para **estudar, consultar e compartilhar conhecimento de segurança**: fundamentos de redes, Windows, Linux e identidade, vulnerabilidades, threat intel e hunting, SIEM/EDR e linguagens de consulta, resposta a incidentes, DFIR, nuvem, automação e carreira. Cada página é um verbete que qualquer pessoa pode corrigir e ampliar.
+O Cyber Grimoire é um grimório vivo para **estudar, consultar e compartilhar conhecimento de segurança**: fundamentos de redes, Windows, Linux e identidade, vulnerabilidades, threat intel e hunting, SIEM/EDR e linguagens de consulta, resposta a incidentes, DFIR, nuvem, automação e carreira. Cada página é um verbete que qualquer pessoa pode corrigir e ampliar.
 
 O selo **智護** reúne os caracteres de *sabedoria* (智) e *proteção* (護): a sabedoria que protege.
 

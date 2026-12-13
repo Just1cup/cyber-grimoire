@@ -1,4 +1,4 @@
-// Monta o acervo a partir do conteúdo: cada seção de site.mjs com os seus verbetes,
+// Monta o grimório a partir do conteúdo: cada seção de site.mjs com os seus verbetes,
 // na mesma ordem da barra lateral (sidebar.order). Páginas novas entram sozinhas.
 import { getCollection } from 'astro:content';
 import { secoes } from './site.mjs';
@@ -12,7 +12,7 @@ export interface Verbete {
 
 export type Secao = (typeof secoes)[number] & { href: string; verbetes: Verbete[] };
 
-export async function acervo(): Promise<Secao[]> {
+export async function grimorio(): Promise<Secao[]> {
 	const docs = await getCollection('docs');
 	return secoes.map((secao) => ({
 		...secao,

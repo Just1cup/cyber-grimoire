@@ -1,5 +1,5 @@
 name: "! Erro ou informação incorreta"
-description: Informação errada ou desatualizada no acervo, ou um bug no site (link quebrado, layout, busca).
+description: Informação errada ou desatualizada no grimório, ou um bug no site (link quebrado, layout, busca).
 title: "! "
 labels: ["erro"]
 body:

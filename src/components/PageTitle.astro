@@ -1,11 +1,11 @@
 ---
 // Capa de capítulo: cada página abre como o primeiro quadro de um episódio de webtoon.
 // Nos verbetes, a etiqueta leva de volta ao índice da seção e mostra a posição.
-import { acervo, ep } from '../acervo';
+import { grimorio, ep } from '../grimorio';
 import Hanja from './Hanja.astro';
 
 const { entry } = Astro.locals.starlightRoute;
-const secoes = await acervo();
+const secoes = await grimorio();
 const secao = secoes.find((s) => entry.id === s.dir || entry.id.startsWith(`${s.dir}/`));
 const ehIndice = secao && entry.id === secao.dir;
 const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === entry.id) : -1;

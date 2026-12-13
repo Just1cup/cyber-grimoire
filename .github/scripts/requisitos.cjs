@@ -46,7 +46,7 @@ function validarPR({ titulo, corpo, arquivos }) {
 	}
 	if (ehConteudo && !URL.test(s.get('fontes') || '')) {
 		problemas.push(
-			'Este PR altera conteúdo do acervo, então a seção **Fontes** precisa de pelo menos um link para uma fonte confiável (de preferência primária: documentação oficial, NIST, MITRE, CISA, relatório do caso).',
+			'Este PR altera conteúdo do grimório, então a seção **Fontes** precisa de pelo menos um link para uma fonte confiável (de preferência primária: documentação oficial, NIST, MITRE, CISA, relatório do caso).',
 		);
 	}
 	const pendentes = naoMarcados(s.get('checklist'));

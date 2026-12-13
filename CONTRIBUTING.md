@@ -1,6 +1,6 @@
 # Guia de contribuição
 
-Obrigado por querer contribuir com o Cyber Grimoire! Este acervo é feito pela comunidade, para a comunidade, e toda ajuda conta: de um erro de digitação a um verbete novo inteiro.
+Obrigado por querer contribuir com o Cyber Grimoire! Este grimório é feito pela comunidade, para a comunidade, e toda ajuda conta: de um erro de digitação a um verbete novo inteiro.
 
 ## Formas de contribuir
 
@@ -77,9 +77,9 @@ PRs só podem receber merge com as duas verificações aprovadas.
 - se as fontes existem e sustentam o que está escrito;
 - se consultas, regras e comandos funcionam;
 - se o conteúdo segue os combinados acima;
-- se o texto está claro e no lugar certo do acervo.
+- se o texto está claro e no lugar certo do grimório.
 
-Podemos pedir ajustes, sugerir outra página ou, em alguns casos, não aceitar a mudança. Sempre explicamos o motivo. Revisão não é desconfiança: é o que mantém o acervo confiável para todo mundo.
+Podemos pedir ajustes, sugerir outra página ou, em alguns casos, não aceitar a mudança. Sempre explicamos o motivo. Revisão não é desconfiança: é o que mantém o grimório confiável para todo mundo.
 
 ## Estrutura do projeto
 

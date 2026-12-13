@@ -1,6 +1,6 @@
 ---
 title: Como usar o Cyber Grimoire
-description: O que é este acervo, como ele está organizado e como estudar, consultar e contribuir.
+description: O que é este grimório, como ele está organizado e como estudar, consultar e contribuir.
 sidebar:
   order: 1
   label: Como usar o Cyber Grimoire
@@ -8,7 +8,7 @@ sidebar:
 
 O **Cyber Grimoire** é uma biblioteca aberta de conhecimento sobre cibersegurança. É um lugar para **estudar**, **consultar** e **compartilhar** o que se aprende na prática: conceitos, técnicas, consultas, casos reais, ferramentas e boas referências.
 
-Cada página funciona como um verbete vivo. Ela pode ser corrigida, ampliada e atualizada por qualquer pessoa da comunidade, e o acervo cresce com quem lê.
+Cada página funciona como um verbete vivo. Ela pode ser corrigida, ampliada e atualizada por qualquer pessoa da comunidade, e o grimório cresce com quem lê.
 
 **Última revisão:** 12/12/2026.
 
@@ -23,7 +23,7 @@ Para qualquer pessoa interessada em cibersegurança:
 
 Não há ordem obrigatória de leitura nem "nível" a alcançar: entre pelo assunto que você precisa hoje.
 
-## Como o acervo está organizado
+## Como o grimório está organizado
 
 | Seção | O que você encontra |
 |---|---|
@@ -85,4 +85,4 @@ Os combinados (citar fonte, testar o que publica, foco defensivo, nada de dados 
 
 ## Sobre a revisão do conteúdo
 
-O acervo nasceu de um rascunho que passou por revisão técnica antes da publicação. As correções feitas (IDs de evento, sintaxe de consultas, atribuição de casos, frameworks e certificações) estão listadas em [Notas de revisão](/referencia/notas-de-revisao/). Encontrou um erro? Ele deve ser corrigido: segurança se aprende melhor com fonte confiável.
+O grimório nasceu de um rascunho que passou por revisão técnica antes da publicação. As correções feitas (IDs de evento, sintaxe de consultas, atribuição de casos, frameworks e certificações) estão listadas em [Notas de revisão](/referencia/notas-de-revisao/). Encontrou um erro? Ele deve ser corrigido: segurança se aprende melhor com fonte confiável.

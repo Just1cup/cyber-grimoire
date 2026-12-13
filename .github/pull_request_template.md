@@ -9,7 +9,7 @@ Exemplo: "!~ Corrige o LogonType 9 na tabela de eventos". Escopo opcional: "~ [d
 Esta descrição é verificada automaticamente. Para o PR entrar na fila de revisão:
 - use um símbolo válido no título;
 - preencha "O que muda";
-- se alterar conteúdo do acervo (src/content/docs), coloque pelo menos um link em "Fontes";
+- se alterar conteúdo do grimório (src/content/docs), coloque pelo menos um link em "Fontes";
 - marque todos os itens do checklist ([x]).
 Enquanto faltar algo, o PR fica com o rótulo "aguardando-ajustes". Basta editar a descrição para verificar de novo.
 -->

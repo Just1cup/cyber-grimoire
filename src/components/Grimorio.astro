@@ -1,13 +1,13 @@
 ---
-// "O que tem no acervo": um card por seção. O card inteiro leva ao índice da seção;
+// "O que tem no grimório": um card por seção. O card inteiro leva ao índice da seção;
 // cada verbete listado leva direto à página dele.
-import { acervo, ep } from '../acervo';
+import { grimorio, ep } from '../grimorio';
 import Hanja from './Hanja.astro';
 
-const secoes = await acervo();
+const secoes = await grimorio();
 ---
 
-<div class="acervo not-content">
+<div class="grimorio not-content">
 	{
 		secoes.map((s, i) => (
 			<article class="secao" style={`--c: ${s.cor}`}>
@@ -39,7 +39,7 @@ const secoes = await acervo();
 </div>
 
 <style>
-	.acervo {
+	.grimorio {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
 		gap: 1.25rem;

@@ -1,0 +1,67 @@
+npm notice run cyber-grimoire@0.0.1 build
+npm notice run astro build --force
+22:32:01 [WARN] [content] data store cleared (force)
+22:32:02 [content] Syncing content
+22:32:02 [content] Synced content
+22:32:02 [types] Generated 702ms
+22:32:02 [build] output: "static"
+22:32:02 [build] mode: "static"
+22:32:02 [build] directory: /home/titas/Desktop/ferramentas/cyber-grimoire/dist/
+22:32:02 [build] Collecting build info...
+22:32:02 [build] ✓ Completed in 790ms.
+22:32:02 [build] Building static entrypoints...
+22:32:02 [vite] ✓ built in 378ms
+22:32:02 [vite] ✓ built in 32ms
+22:32:02 [build] Rearranging server assets...
+
+ generating static routes 
+22:32:02   ├─ /404.html (+20ms) 
+22:32:02   ├─ /comece-aqui/index.html (+9ms) 
+22:32:02   ├─ /fundamentos/index.html (+4ms) 
+22:32:02   ├─ /ameacas/index.html (+4ms) 
+22:32:02   ├─ /deteccao/index.html (+4ms) 
+22:32:02   ├─ /investigacao/index.html (+4ms) 
+22:32:02   ├─ /nuvem-automacao/index.html (+5ms) 
+22:32:02   ├─ /carreira/index.html (+4ms) 
+22:32:02   ├─ /referencia/index.html (+4ms) 
+22:32:02   ├─ /ameacas/casos-reais/index.html (+3ms) 
+22:32:02   ├─ /ameacas/threat-intel-e-hunting/index.html (+3ms) 
+22:32:02   ├─ /ameacas/vulnerabilidades/index.html (+2ms) 
+22:32:02   ├─ /carreira/autoavaliacao/index.html (+2ms) 
+22:32:02   ├─ /carreira/estudo-continuo/index.html (+3ms) 
+22:32:02   ├─ /carreira/laboratorios/index.html (+2ms) 
+22:32:02   ├─ /carreira/roadmap/index.html (+2ms) 
+22:32:02   ├─ /comece-aqui/como-usar/index.html (+2ms) 
+22:32:02   ├─ /comece-aqui/n1-vs-n2/index.html (+3ms) 
+22:32:02   ├─ /deteccao/engenharia-de-deteccao/index.html (+2ms) 
+22:32:02   ├─ /deteccao/linguagens-de-consulta/index.html (+3ms) 
+22:32:02   ├─ /deteccao/panorama/index.html (+2ms) 
+22:32:02   ├─ /deteccao/plataformas/index.html (+2ms) 
+22:32:02   ├─ /fundamentos/active-directory/index.html (+2ms) 
+22:32:02   ├─ /fundamentos/linux/index.html (+2ms) 
+22:32:02   ├─ /fundamentos/redes-e-protocolos/index.html (+2ms) 
+22:32:02   ├─ /fundamentos/windows/index.html (+1ms) 
+22:32:02   ├─ /index.html (+11ms) 
+22:32:02   ├─ /investigacao/malware-e-dfir/index.html (+2ms) 
+22:32:02   ├─ /investigacao/metodologia/index.html (+2ms) 
+22:32:02   ├─ /investigacao/raciocinio-e-vieses/index.html (+2ms) 
+22:32:02   ├─ /investigacao/relatorios/index.html (+2ms) 
+22:32:02   ├─ /nuvem-automacao/automacao/index.html (+2ms) 
+22:32:02   ├─ /nuvem-automacao/nuvem/index.html (+2ms) 
+22:32:02   ├─ /referencia/atualizacao-continua/index.html (+1ms) 
+22:32:02   ├─ /referencia/glossario/index.html (+2ms) 
+22:32:02   ├─ /referencia/notas-de-revisao/index.html (+1ms) 
+22:32:02   ├─ /referencia/referencias/index.html (+1ms) 
+22:32:02 ✓ Completed in 155ms.
+
+ generating optimized images 
+22:32:02   ▶ /_astro/selo-vertical.DOQ7VM-x_Z1kYYod.svg (reused cache entry) (+1ms) (1/1)
+22:32:02 ✓ Completed in 1ms.
+
+22:32:02 [build] ✓ Completed in 611ms.
+22:32:02 [starlight:pagefind] Building search index with Pagefind...
+22:32:02 [starlight:pagefind] Found 37 HTML files.
+22:32:02 [starlight:pagefind] Finished building search index in 62ms.
+22:32:02 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:32:02 [build] 37 page(s) built in 1.48s
+22:32:02 [build] Complete!

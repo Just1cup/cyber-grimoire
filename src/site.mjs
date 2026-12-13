@@ -6,7 +6,7 @@ export const repositorio = 'https://github.com/Just1cup/cyber-grimoire';
 // O hanja e a cor aparecem na capa das páginas e nos cards da home.
 export const secoes = [
 	{ dir: 'comece-aqui', label: 'Comece aqui', kanji: '始', cor: 'var(--ouro)',
-		descricao: 'Como o acervo funciona, como estudar com ele e o mapa de competências da área.' },
+		descricao: 'Como o grimório funciona, como estudar com ele e o mapa de competências da área.' },
 	{ dir: 'fundamentos', label: 'Fundamentos', kanji: '基', cor: 'var(--sys)',
 		descricao: 'Redes e protocolos, Windows e Linux para quem defende, Active Directory, Kerberos, NTLM e Entra ID.' },
 	{ dir: 'ameacas', label: 'Ameaças e vulnerabilidades', kanji: '脅', cor: 'var(--rubi)',
