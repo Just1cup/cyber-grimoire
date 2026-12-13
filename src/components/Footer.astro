@@ -3,6 +3,14 @@
 import Padrao from '@astrojs/starlight/components/Footer.astro';
 import { Icon } from '@astrojs/starlight/components';
 import { repositorio } from '../site.mjs';
+
+const sobre = [
+	{ rotulo: 'Quem somos', href: '/sobre/quem-somos/' },
+	{ rotulo: 'Uso de IA', href: '/sobre/uso-de-ia/' },
+	{ rotulo: 'Código de conduta', href: '/sobre/codigo-de-conduta/' },
+	{ rotulo: 'Termos de uso', href: '/sobre/termos-de-uso/' },
+	{ rotulo: 'Privacidade', href: '/sobre/privacidade/' },
+];
 ---
 
 <aside class="contribua" aria-label="Contribua com o Cyber Grimoire">
@@ -21,11 +29,67 @@ import { repositorio } from '../site.mjs';
 
 <Padrao />
 
+<nav class="institucional" aria-label="Sobre o projeto">
+	<p class="selo"><span lang="ko">[ 인간 ]</span> Conteúdo humano, revisado por pessoas.</p>
+	<ul>
+		{sobre.map((l) => (
+			<li>
+				<a href={l.href}>{l.rotulo}</a>
+			</li>
+		))}
+	</ul>
+	<p class="licenca">
+		Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a> · código sob <a href="https://github.com/Just1cup/cyber-grimoire/blob/main/LICENSE">MIT</a>
+	</p>
+</nav>
+
 <a class="fab" href={repositorio} aria-label="Contribuir no GitHub">
 	<Icon name="github" size="1.5rem" />
 </a>
 
 <style>
+	.institucional {
+		margin-top: 2rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid #4cc9ff2e;
+		font-size: 0.85rem;
+		color: var(--texto);
+	}
+	.institucional p {
+		margin: 0;
+	}
+	.selo {
+		font: 700 0.8rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--menta);
+	}
+	.selo span {
+		font-family: 'Black Han Sans', sans-serif;
+		font-weight: 400;
+		margin-inline-end: 0.3rem;
+	}
+	.institucional ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.2rem;
+		margin: 0.7rem 0;
+		padding: 0;
+		list-style: none;
+	}
+	.institucional a {
+		color: var(--papel);
+		text-decoration: none;
+	}
+	.institucional a:hover,
+	.institucional a:focus-visible {
+		color: var(--sys);
+		text-decoration: underline;
+	}
+	.licenca {
+		font-size: 0.78rem;
+		opacity: 0.8;
+	}
 	.contribua {
 		position: relative;
 		margin-top: 3rem;

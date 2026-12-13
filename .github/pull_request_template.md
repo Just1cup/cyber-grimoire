@@ -27,6 +27,7 @@ Enquanto faltar algo, o PR fica com o rótulo "aguardando-ajustes". Basta editar
 - [ ] Citei fontes confiáveis, de preferência primárias (ou a mudança não é de conteúdo).
 - [ ] Testei as consultas, regras e comandos que adicionei ou alterei (ou não há nenhum).
 - [ ] O conteúdo tem foco defensivo e não traz dados sensíveis.
+- [ ] Revisei pessoalmente tudo o que estou enviando. Se usei IA, foi só como apoio, conforme a [política de uso de IA](https://cyber-grimoire.vercel.app/sobre/uso-de-ia/).
 - [ ] Se corrigi uma informação errada, registrei em `referencia/notas-de-revisao.md` (ou não se aplica).
 
 > Todo pull request é estudado e revisado antes do merge. Obrigado por contribuir!

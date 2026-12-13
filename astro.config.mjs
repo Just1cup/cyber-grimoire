@@ -51,10 +51,14 @@ export default defineConfig({
 			},
 			lastUpdated: false,
 			// Cada grupo abre com o índice da seção (src/pages/[secao]) e segue com os verbetes.
-			sidebar: secoes.map(({ label, dir }) => ({
-				label,
-				items: [{ label: 'Índice da seção', link: `/${dir}/` }, { autogenerate: { directory: dir } }],
-			})),
+			sidebar: [
+				...secoes.map(({ label, dir }) => ({
+					label,
+					items: [{ label: 'Índice da seção', link: `/${dir}/` }, { autogenerate: { directory: dir } }],
+				})),
+				// Páginas institucionais: quem somos, uso de IA, conduta, termos e privacidade.
+				{ label: 'Sobre o projeto', collapsed: true, items: [{ autogenerate: { directory: 'sobre' } }] },
+			],
 		}),
 	],
 });

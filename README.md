@@ -30,6 +30,10 @@ Este projeto só faz sentido se for vivo. Segurança muda todo dia, e ninguém s
 
 Antes disso, uma **verificação automática** confere se o PR ou a issue segue os combinados: título com símbolo de identificação, descrição preenchida, **fontes com link** para mudanças de conteúdo, checklist marcado, site compilando e nenhum link quebrado ou segredo vazado. Quem cumpre recebe o rótulo `pronto-para-revisão` e entra na fila; quem não cumpre recebe `aguardando-ajustes` e um comentário dizendo o que falta. Detalhes no [guia de contribuição](CONTRIBUTING.md#verificação-automática).
 
+### ✍️ Conteúdo humano
+
+Todo conteúdo do Cyber Grimoire é humano: pensado, verificado e aprovado por pessoas. Não somos contra IA. Ela pode acelerar o trabalho, melhorar a escrita e ajudar você a estudar. Mas **qualquer contribuição reconhecida como feita 100% por IA e sem revisão humana é sumariamente reprovada**. Veja a [política de uso de IA](https://cyber-grimoire.vercel.app/sobre/uso-de-ia/).
+
 ### Como contribuir
 
 1. **Achou um problema ou tem uma ideia?** Abra uma [issue](https://github.com/Just1cup/cyber-grimoire/issues) descrevendo o que mudar e, se possível, a fonte.
@@ -59,3 +63,20 @@ npm run build     # gera dist/ com o índice de busca
 ```
 
 O site é feito com [Astro Starlight](https://starlight.astro.build). Cada página é um arquivo Markdown em `src/content/docs/<seção>/`. A ordem na barra lateral vem do campo `sidebar.order` no frontmatter, e as seções (nome, cor e hanja) ficam em `src/site.mjs`.
+
+## Sobre o projeto
+
+Criado e mantido por **Paulo "Just1cup" Henrique** ([@Just1cup](https://github.com/Just1cup)) e pela comunidade.
+
+- [Quem somos](https://cyber-grimoire.vercel.app/sobre/quem-somos/)
+- [Política de uso de IA](https://cyber-grimoire.vercel.app/sobre/uso-de-ia/)
+- [Código de conduta](https://cyber-grimoire.vercel.app/sobre/codigo-de-conduta/)
+- [Termos de uso e licença](https://cyber-grimoire.vercel.app/sobre/termos-de-uso/)
+- [Política de privacidade (LGPD)](https://cyber-grimoire.vercel.app/sobre/privacidade/)
+
+Contato para assuntos privados: paul.educacao@gmail.com
+
+## Licença
+
+- **Conteúdo** (`src/content/docs`): [CC BY-SA 4.0](LICENSE-CONTEUDO). Pode reutilizar e adaptar, citando o Cyber Grimoire e mantendo a mesma licença.
+- **Código do site:** [MIT](LICENSE).

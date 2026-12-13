@@ -17,6 +17,9 @@ Obrigado por querer contribuir com o Cyber Grimoire! Este grimório é feito pel
 5. **Separe fato de opinião.** Quando for experiência pessoal ou inferência, deixe isso claro.
 6. **Escreva para quem está aprendendo.** Português claro, siglas explicadas na primeira menção (ou no glossário), exemplos concretos.
 7. **Corrigiu uma informação errada?** Registre também em `src/content/docs/referencia/notas-de-revisao.md`.
+8. **Conteúdo humano.** IA pode ajudar a acelerar o trabalho, melhorar a escrita e tirar dúvidas, mas você precisa ler, entender, verificar e assumir tudo o que envia. **Contribuição reconhecida como feita 100% por IA e sem revisão humana é sumariamente reprovada.** Detalhes na [política de uso de IA](https://cyber-grimoire.vercel.app/sobre/uso-de-ia/).
+
+Ao contribuir, você concorda em licenciar o que enviar sob as licenças do projeto (CC BY-SA 4.0 para conteúdo, MIT para código) e com o [código de conduta](https://cyber-grimoire.vercel.app/sobre/codigo-de-conduta/).
 
 ## Símbolos de identificação
 

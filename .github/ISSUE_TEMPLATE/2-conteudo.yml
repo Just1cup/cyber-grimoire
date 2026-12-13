@@ -38,3 +38,5 @@ body:
           required: true
         - label: Não incluí dados sensíveis (IOCs internos, logs de clientes, credenciais, informação sob TLP restrito).
           required: true
+        - label: Escrevi e revisei esta issue pessoalmente. Se usei IA, foi só como apoio (política de uso de IA).
+          required: true
