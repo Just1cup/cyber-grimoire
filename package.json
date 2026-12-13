@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
-    "hanja": "node scripts/gerar-hanja.mjs"
+    "hanja": "node scripts/gerar-hanja.mjs",
+    "capa": "node scripts/gerar-capa.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

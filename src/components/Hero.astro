@@ -1,6 +1,10 @@
 ---
 // Capa da home no estilo capa de webtoon: noite, lua, linhas de velocidade e o selo 智護.
+// As ilustrações (lua, céu e cidade) são geradas por scripts/gerar-capa.mjs.
 import { Image } from 'astro:assets';
+import lua from '../assets/capa/lua.svg';
+import ceu from '../assets/capa/ceu.svg';
+import cidade from '../assets/capa/cidade.svg';
 import { Icon } from '@astrojs/starlight/components';
 import selo from '../assets/selo-vertical.svg';
 import { repositorio } from '../site.mjs';
@@ -11,8 +15,10 @@ const { tagline } = data.hero || {};
 
 <div class="hero">
 	<div class="ceu" aria-hidden="true">
-		<div class="lua"></div>
-		<div class="linhas"></div>
+		<div class="foco">
+			<img class="linhas" src={ceu.src} alt="" />
+			<img class="lua" src={lua.src} alt="" />
+		</div>
 	</div>
 
 	<div class="texto">
@@ -36,12 +42,7 @@ const { tagline } = data.hero || {};
 		<span class="legenda">智護 · a sabedoria que protege</span>
 	</div>
 
-	<svg class="cidade" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-		<path
-			d="M0 120V78h40V60h30v18h25V40h35v38h20V66h30v-30h18v-14h10v14h18v42h30V52h40v26h25V30h22V18h8v12h22v48h30V58h28v20h35V44h30v34h20V62h45V24h16V10h6v14h16v54h30V50h38v28h22V36h34v42h26V64h40V28h20v-8h10v8h20v50h28V56h36v22h30V42h28v36h24V60h44v18h30V34h26v44h34V66h36v12h30V48h34v30h40v42z"
-			fill="#03050d"
-		></path>
-	</svg>
+	<img class="cidade" src={cidade.src} alt="" aria-hidden="true" />
 </div>
 
 <style>
@@ -52,7 +53,7 @@ const { tagline } = data.hero || {};
 		align-items: center;
 		gap: 2rem;
 		min-height: min(80vh, 42rem);
-		padding: 3.5rem 0 6.5rem;
+		padding: 3.5rem 0 8.5rem;
 		isolation: isolate;
 	}
 	.ceu {
@@ -64,22 +65,30 @@ const { tagline } = data.hero || {};
 			radial-gradient(ellipse at 75% 20%, #5b3bd655 0, transparent 55%),
 			linear-gradient(180deg, #050816 0%, #0d1236 55%, #1a1048 85%, #2a1350 100%);
 	}
-	.lua {
+	/* Ponto de fuga das linhas de velocidade: o centro da lua. */
+	.foco {
+		--disco: min(34vw, 20rem);
 		position: absolute;
-		right: 12%;
-		top: 10%;
-		width: min(38vw, 22rem);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: radial-gradient(circle at 40% 40%, #fdfbff 0, #dfe7ff 45%, #9fb4ff 70%, transparent 71%);
-		box-shadow: 0 0 120px 30px #6f8cff44;
-		opacity: 0.9;
+		right: calc(12% + var(--disco) / 2);
+		top: calc(8% + var(--disco) / 2);
+		width: 0;
+		height: 0;
+	}
+	.foco img {
+		position: absolute;
+		left: 0;
+		top: 0;
+		max-width: none;
+		translate: -50% -50%;
+	}
+	.lua {
+		width: calc(var(--disco) * 2);
+		translate: -55% -43.5% !important;
+		filter: drop-shadow(0 0 60px #6f8cff33);
 	}
 	.linhas {
-		position: absolute;
-		inset: 0;
-		background: repeating-conic-gradient(from 0deg at 75% 35%, #ffffff10 0deg 0.9deg, transparent 0.9deg 4deg);
-		mask: radial-gradient(circle at 75% 35%, transparent 18%, #000 35%, transparent 80%);
+		width: 170vmax;
+		opacity: 0.95;
 	}
 	.texto {
 		display: grid;
@@ -180,8 +189,12 @@ const { tagline } = data.hero || {};
 		left: calc(50% - 50vw);
 		bottom: 0;
 		width: 100vw;
-		height: 5.5rem;
+		max-width: none;
+		height: clamp(6.5rem, 10.7vw, 12rem);
+		object-fit: cover;
+		object-position: 50% 100%;
 		z-index: -1;
+		pointer-events: none;
 	}
 	@media (max-width: 50rem) {
 		.hero {
@@ -195,10 +208,10 @@ const { tagline } = data.hero || {};
 		.selo img {
 			width: 6rem;
 		}
-		.lua {
-			width: 12rem;
-			right: -4rem;
-			top: 4%;
+		.foco {
+			--disco: 12rem;
+			right: 1rem;
+			top: calc(4% + 4rem);
 		}
 		.legenda {
 			text-shadow: 0 0 6px #000, 0 0 12px #000;
