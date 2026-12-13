@@ -268,7 +268,7 @@ Todo processo de linha de comando tem três canais: **entrada padrão** (_stdin_
 | `>>` | Acrescenta ao fim do arquivo | `date >> registro.txt` |
 | `\|` | **Pipe** ("cano"): a saída de um comando vira a entrada do próximo | `ps -ef \| grep ssh` |
 
-O pipe é a ideia mais poderosa da linha de comando. Em `ps -ef | grep ssh`, o `ps` lista todos os processos e o `grep` filtra só as linhas que contêm "ssh". Combinando programas pequenos, você monta análises que nenhum deles faz sozinho. O capítulo [Programação para analistas](/nuvem-automacao/programacao/) volta a esse tema.
+O pipe é a ideia mais poderosa da linha de comando. Em `ps -ef | grep ssh`, o `ps` lista todos os processos e o `grep` filtra só as linhas que contêm "ssh". Combinando programas pequenos, você monta análises que nenhum deles faz sozinho. O capítulo [Programação para analistas](/computacao/programacao/) volta a esse tema.
 
 Todo comando também termina com um **código de saída**: `0` significa sucesso, e qualquer outro número indica erro. No Bash ele fica na variável `$?`; no PowerShell, em `$LASTEXITCODE`.
 

@@ -86,14 +86,14 @@ O mapa vira dado: cada capítulo declara `nivel` e `prerequisitos` no frontmatte
 | Parte | Diretório | Capítulos |
 |---|---|---|
 | I. Comece aqui | `comece-aqui` | Como usar · Trilha de estudo · Hanabi Pay, o ambiente do livro · Pensar como investigador |
-| II. Computação | `computacao` | Como um computador funciona · Sistemas operacionais · Dados, codificação e hashes |
+| II. Computação | `computacao` | Como um computador funciona · Sistemas operacionais · Dados, codificação e hashes · Programação para analistas |
 | III. Redes | `redes` | Redes do zero · Modelos de camadas e protocolos · A jornada de uma requisição · Pacotes e análise de tráfego · Segurança de rede e infraestrutura da internet |
 | IV. Sistemas e identidade | `fundamentos` | Identidade e autenticação · Criptografia aplicada · Windows · Linux · Active Directory |
 | V. Logs e telemetria | `logs` | Logs, eventos e telemetria · Do log ao alerta |
 | VI. Ameaças e vulnerabilidades | `ameacas` | Como ataques acontecem · Vulnerabilidades · Threat intel e hunting · Casos reais |
 | VII. Ferramentas e detecção | `deteccao` | Panorama · Plataformas · Linguagens de consulta · Engenharia de detecção |
 | VIII. Investigação e resposta | `investigacao` | Metodologia · Raciocínio e vieses · Malware e DFIR · Relatórios |
-| IX. Programação, nuvem e automação | `nuvem-automacao` | Programação para analistas · Automação · Nuvem |
+| IX. Nuvem e automação | `nuvem-automacao` | Automação · Nuvem (Programação para analistas foi para a Parte II, como `computacao/programacao`, porque consultas e regex dependem dela) |
 | X. Carreira e prática | `carreira` | Roadmap · N1 x N2 · Autoavaliação · Laboratórios · Estudo contínuo |
 | XI. Referência | `referencia` | Glossário · Referências · Atualização contínua · Notas de revisão |
 
@@ -155,14 +155,14 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Esquema `nivel`/`prerequisitos`, capa com nível e pré-requisitos, trilha gerada, validação de ordem
 - [x] Parte I — Comece aqui (como-usar, trilha, hanabi-pay, pensar-como-investigador)
 - [x] nivel/prerequisitos/order aplicados aos capítulos existentes (scratchpad fm.py); redes-e-protocolos ainda em fundamentos (order 0) até ser dividido
-- [x] Parte II — Computação (computador, sistemas operacionais, dados/codificação/hashes)
+- [x] Parte II — Computação (computador, sistemas operacionais, dados/codificação/hashes, programação para analistas)
 - [x] Parte III — Redes (redes do zero, modelos e protocolos, jornada, pacotes e tráfego, segurança de rede); redes-e-protocolos removido com redirect
 - [x] Parte IV — Sistemas e identidade (identidade e autenticação, criptografia, Windows, Linux, AD reescritos; conteúdo de TLS/PKI/MFA do capítulo antigo de redes realocado)
 - [x] Parte V — Logs e telemetria (logs-e-telemetria com o log de firewall dissecado; do-log-ao-alerta com HP-01 em linha do tempo)
 - [x] Parte VI — Ameaças e vulnerabilidades (como-ataques-acontecem novo; vulnerabilidades, threat intel e casos reais reescritos; Colonial Pipeline adicionado)
-- [ ] Parte VII — Ferramentas e detecção
+- [x] Parte VII — Ferramentas e detecção (panorama com o SOC e o HP-02 visto por cada ferramenta; plataformas; consultas linha a linha com HP-02 em SPL, KQL e ES|QL e regex do zero; engenharia de detecção com a regra de encaminhamento do HP-01)
 - [ ] Parte VIII — Investigação e resposta
-- [ ] Parte IX — Programação, nuvem e automação
+- [ ] Parte IX — Nuvem e automação
 - [ ] Parte X — Carreira e prática
 - [ ] Parte XI — Referência (glossário ampliado)
 - [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste

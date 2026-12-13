@@ -34,14 +34,14 @@ A [Trilha de estudo](/comece-aqui/trilha/) mostra o livro inteiro num mapa, com 
 | Parte | O que você encontra |
 |---|---|
 | I. Comece aqui | Este guia, a trilha de estudo, a empresa fictícia que acompanha o livro e o jeito de pensar de quem investiga |
-| II. Computação | Bits e bytes, processos, memória, arquivos, sistemas operacionais e representação de dados |
+| II. Computação | Bits e bytes, processos, memória, arquivos, sistemas operacionais, representação de dados e programação do zero |
 | III. Redes | Endereços, portas, protocolos e camadas, o caminho de uma requisição, pacotes e segurança de rede |
 | IV. Sistemas e identidade | Autenticação, criptografia, Windows, Linux e Active Directory |
 | V. Logs e telemetria | O que é um log, como interpretá-lo e como eventos viram alertas |
 | VI. Ameaças e vulnerabilidades | Como ataques acontecem, vulnerabilidades, inteligência de ameaças, caça a ameaças e casos reais |
 | VII. Ferramentas e detecção | SIEM, EDR, XDR, NDR, linguagens de consulta e engenharia de detecção |
 | VIII. Investigação e resposta | Método de investigação, raciocínio crítico, malware, forense e relatórios |
-| IX. Programação, nuvem e automação | Programação do zero, scripts de automação e segurança em nuvem |
+| IX. Nuvem e automação | Scripts de automação, integração entre ferramentas e segurança em nuvem |
 | X. Carreira e prática | Plano de estudo, níveis de um SOC, autoavaliação, laboratórios e estudo contínuo |
 | XI. Referência | Glossário, fontes oficiais e histórico de correções |
 

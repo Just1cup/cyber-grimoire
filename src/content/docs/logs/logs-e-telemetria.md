@@ -120,7 +120,7 @@ Os três dizem a mesma coisa. A diferença aparece quando você precisa responde
 
 Entre o log bruto e a consulta do analista, há três etapas:
 
-1. **Parsing** (análise sintática): extrair os campos do texto. Para a linha do SSH `Failed password for invalid user admin from 203.0.113.77 port 52144`, o parser extrai `usuario=admin`, `ip=203.0.113.77`, `porta=52144`, `resultado=falha`. Normalmente com expressões regulares ([Programação para analistas](/nuvem-automacao/programacao/)) ou com parsers prontos do SIEM.
+1. **Parsing** (análise sintática): extrair os campos do texto. Para a linha do SSH `Failed password for invalid user admin from 203.0.113.77 port 52144`, o parser extrai `usuario=admin`, `ip=203.0.113.77`, `porta=52144`, `resultado=falha`. Normalmente com expressões regulares ([Programação para analistas](/computacao/programacao/)) ou com parsers prontos do SIEM.
 2. **Normalização:** dar o **mesmo nome** ao mesmo conceito, em todas as fontes. O firewall chama o IP de origem de `src`, o Windows de `IpAddress`, o SSH não chama de nada (está no meio da frase). Normalizado, todos viram, por exemplo, `source.ip`. Esquemas comuns de normalização são o **ECS** (_Elastic Common Schema_), o **ASIM** (do Microsoft Sentinel) e o **OCSF** (padrão aberto).
 3. **Enriquecimento:** acrescentar contexto que o log original não tem: de quem é o computador `10.20.10.42` (a Marina, do financeiro), em que país está o IP `203.0.113.77`, a qual empresa ele pertence, se aparece numa lista de indicadores maliciosos.
 

@@ -21,7 +21,7 @@ export const secoes = [
 		descricao: 'As ferramentas de um SOC (SIEM, EDR, XDR, NDR), as linguagens para buscar nos logs e como criar regras que geram alertas.' },
 	{ dir: 'investigacao', label: 'Investigação e resposta', kanji: '調', cor: 'var(--violeta)',
 		descricao: 'O que fazer quando um alerta vira incidente: método de investigação, raciocínio crítico, análise de malware, forense e relatórios.' },
-	{ dir: 'nuvem-automacao', label: 'Programação, nuvem e automação', kanji: '雲', cor: 'var(--sys-forte)',
+	{ dir: 'nuvem-automacao', label: 'Nuvem e automação', kanji: '雲', cor: 'var(--sys-forte)',
 		descricao: 'Programação do zero para analistas, scripts que automatizam o trabalho e onde ficam os registros na AWS, no Azure, no Google Cloud e no Microsoft 365.' },
 	{ dir: 'carreira', label: 'Carreira e prática', kanji: '道', cor: 'var(--ouro)',
 		descricao: 'Plano de estudo, os níveis de um SOC, autoavaliação, laboratórios para praticar e onde continuar aprendendo.' },
@@ -32,7 +32,7 @@ export const secoes = [
 // Atalhos da "Consulta rápida" da home: o que mais se procura no dia a dia.
 export const consultaRapida = [
 	{ rotulo: 'Event IDs e LogonType', href: '/fundamentos/windows/#eventos-de-segurança-que-todo-analista-precisa-reconhecer' },
-	{ rotulo: 'Sysmon', href: '/fundamentos/windows/#sysmon' },
+	{ rotulo: 'Sysmon', href: '/fundamentos/windows/#sysmon-mais-olhos-no-windows' },
 	{ rotulo: 'Portas e protocolos', href: '/redes/modelos-e-protocolos/#resumo-protocolos-portas-e-camadas' },
 	{ rotulo: 'Filtros do Wireshark', href: '/redes/pacotes-e-trafego/#degrau-6-filtros-básicos' },
 	{ rotulo: 'Kerberos', href: '/fundamentos/active-directory/#kerberos' },
