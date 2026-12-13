@@ -135,6 +135,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 | TI e segurança | `10.20.30.0/24` (VLAN 30) — `HNB-IT-07` `.7` (Rafael Lima), `SIEM01` `.50` (Elastic) |
 | Wi-Fi visitantes | `10.20.99.0/24` (isolada) |
 | DMZ | `172.16.50.0/24` — `WEB01` `.20` (site público) |
+| Gateways | `FW01` tem `.1` em cada VLAN (`10.20.10.1`, `10.20.20.1`, `10.20.30.1`) |
 | Saída para a internet | NAT pelo firewall `FW01` com IP público `198.51.100.10`; site público em `198.51.100.20` |
 | Endereços externos nos exemplos | `203.0.113.0/24` e `192.0.2.0/24` (atacantes, servidores externos) |
 | DNS interno | `DC01` e `DC02` (resolvedores); externo via `1.1.1.1` só pelo DC |
@@ -150,9 +151,9 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 
 - [x] Auditoria e mapa de dependências
 - [x] Esquema `nivel`/`prerequisitos`, capa com nível e pré-requisitos, trilha gerada, validação de ordem
-- [ ] Parte I — Comece aqui: como-usar e trilha feitos; faltam hanabi-pay e pensar-como-investigador
+- [x] Parte I — Comece aqui (como-usar, trilha, hanabi-pay, pensar-como-investigador)
 - [x] nivel/prerequisitos/order aplicados aos capítulos existentes (scratchpad fm.py); redes-e-protocolos ainda em fundamentos (order 0) até ser dividido
-- [ ] Parte II — Computação
+- [x] Parte II — Computação (computador, sistemas operacionais, dados/codificação/hashes)
 - [ ] Parte III — Redes
 - [ ] Parte IV — Sistemas e identidade
 - [ ] Parte V — Logs e telemetria
