@@ -1,12 +1,34 @@
 ---
 title: Notas de revisão
-description: "A lista de correções técnicas feitas no texto original antes da publicação, para mostrar com transparência o que mudou e por quê."
+description: "O histórico de revisões do grimório: a revisão pedagógica que o reorganizou para quem parte do zero e as correções técnicas feitas em cada versão, para mostrar com transparência o que mudou e por quê."
 nivel: basico
 sidebar:
   order: 4
 ---
 
-O Cyber Grimoire nasceu de um rascunho que passou por revisão técnica antes da publicação. Esta página registra o que foi corrigido, para transparência e como exercício: reconhecer informação errada também é competência de analista.
+O Cyber Grimoire nasceu de um rascunho que passou por revisão técnica antes da publicação, e continua sendo revisado. Esta página registra o que mudou e o que foi corrigido, para transparência e como exercício: reconhecer informação errada também é competência de analista.
+
+## Revisão pedagógica de 13/12/2026
+
+Uma revisão completa reorganizou o grimório para quem parte do zero. O conteúdo técnico das versões anteriores foi preservado e redistribuído; o que mudou foi a ordem, a profundidade e a forma de explicar.
+
+### Estrutura
+
+- O livro passou de 8 para **11 partes**, ordenadas por dependência: Comece aqui, Computação, Redes, Sistemas e identidade, Logs e telemetria, Ameaças e vulnerabilidades, Ferramentas e detecção, Investigação e resposta, Nuvem e automação, Carreira e prática, Referência.
+- Cada capítulo ganhou um **nível de profundidade** (Fundamental, Básico, Intermediário, Avançado ou Especializado) e uma lista de **pré-requisitos**, verificada automaticamente: nenhum capítulo pode depender de outro que venha depois dele.
+- Novos capítulos: Hanabi Pay, Pensar como investigador, Como um computador funciona, Sistemas operacionais, Dados, codificação e hashes, Programação para analistas, Redes do zero, Modelos de camadas e protocolos, A jornada de uma requisição, Pacotes e análise de tráfego, Segurança de rede, Identidade e autenticação, Criptografia aplicada, Logs, eventos e telemetria, Do log ao alerta e Como ataques acontecem.
+- O antigo capítulo "Redes e protocolos" foi dividido entre os capítulos novos de redes, criptografia e identidade; o endereço antigo redireciona para Redes do zero.
+- Uma empresa fictícia única, a **Hanabi Pay**, passou a ligar os exemplos de todos os capítulos, com três casos (HP-01, HP-02 e HP-03) investigados em detalhe ao longo do livro.
+- Todo comando, consulta, expressão regular e regra passou a ser explicado parte por parte, com saída de exemplo, interpretação e limitações. Todo capítulo ganhou exercícios com respostas comentadas e uma lista de fontes.
+- O glossário passou de 78 para 139 termos.
+
+### Correções técnicas
+
+- **RDAP com `curl`:** o `rdap.org` responde com um redirecionamento (HTTP 302) para o registro regional. Sem a opção `-L`, o `curl` não segue o redirecionamento e o `jq` não recebe nada. Os exemplos foram corrigidos para `curl -sL`.
+- **Expressão regular de SSH:** o parser de exemplo usa o formato de data tradicional do syslog (`Dec 13 04:01:12`) e não reconhece o formato ISO 8601 que o Ubuntu 24.04 usa por padrão em `/var/log/auth.log`. A limitação foi testada e documentada junto do exemplo.
+- **Exemplo de relatório:** a linha do tempo de exemplo tinha datas sem relação com os demais casos; foi alinhada ao caso HP-02.
+- **Links da documentação do Splunk:** os endereços `docs.splunk.com` foram atualizados para `help.splunk.com`.
+- **Tabela de processos do Windows:** acrescentado o `RuntimeBroker.exe` (pai `svchost.exe`, em `System32`), usado no caso HP-02 como exemplo de disfarce.
 
 ## Revisão de 12/12/2026
 

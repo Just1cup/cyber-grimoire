@@ -6,6 +6,8 @@ sidebar:
   order: 3
 ---
 
+**Em poucas palavras:** este capítulo descreve como o grimório se mantém atualizado. É o mesmo método que [Estudo contínuo e certificações](/carreira/estudo-continuo/) recomenda para o seu próprio estudo, aplicado a um livro.
+
 Segurança muda rápido: nomes de produtos mudam, técnicas novas surgem, frameworks são revisados. Um grimório sem processo de atualização fica desatualizado em meses.
 
 ## Rotina mensal
@@ -25,6 +27,10 @@ Segurança muda rápido: nomes de produtos mudam, técnicas novas surgem, framew
 - Prefira a **fonte primária**: a documentação do fornecedor, o texto da norma, o aviso oficial.
 - Para atribuição de ataques, cite quem atribuiu e quando ("o governo dos EUA atribuiu, em abril de 2021...").
 - Desconfie de conteúdo sem fonte, inclusive de conteúdo gerado por IA: confira IDs de evento, sintaxe e nomes antes de publicar.
+
+## Verificações automáticas
+
+A cada mudança, scripts conferem que todo capítulo tem título, descrição e nível; que todo link interno aponta para uma página existente; que nenhum segredo (chave, token, senha) foi publicado por engano; e que todo pré-requisito aparece **antes** do capítulo que depende dele. Exemplos de comandos e de código foram executados antes da publicação sempre que o ambiente permitia; os que dependem de ferramentas comerciais seguem a documentação oficial, citada no fim de cada capítulo.
 
 ## Versionamento
 
