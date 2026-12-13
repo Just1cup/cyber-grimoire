@@ -1,14 +1,14 @@
 ---
 // Capa de capítulo: cada página abre como o primeiro quadro de um episódio de webtoon.
-// Nos verbetes, a etiqueta leva de volta ao índice da seção e mostra a posição.
-import { grimorio, ep } from '../grimorio';
+// Nos capítulos, a etiqueta leva de volta ao sumário da parte e mostra a posição.
+import { grimorio, qtdCapitulos } from '../grimorio';
 import Hanja from './Hanja.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const secoes = await grimorio();
 const secao = secoes.find((s) => entry.id === s.dir || entry.id.startsWith(`${s.dir}/`));
 const ehIndice = secao && entry.id === secao.dir;
-const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === entry.id) : -1;
+const posicao = secao && !ehIndice ? secao.capitulos.findIndex((v) => v.id === entry.id) : -1;
 ---
 
 <header class="capa" style={secao ? `--c: ${secao.cor}` : undefined}>
@@ -18,15 +18,15 @@ const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === en
 		secao && (
 			<div class="meta">
 				{ehIndice ? (
-					<span class="tag">◆ Seção · {secao.verbetes.length} verbetes</span>
+					<span class="tag">◆ Parte {secao.romano} · {qtdCapitulos(secao.capitulos.length)}</span>
 				) : (
-					<a class="tag" href={secao.href} title={`Ver todos os verbetes de ${secao.label}`}>
-						← {secao.label}
+					<a class="tag" href={secao.href} title={`Sumário da Parte ${secao.romano}: ${secao.label}`}>
+						← Parte {secao.romano} · {secao.label}
 					</a>
 				)}
 				{posicao >= 0 && (
 					<span class="pos">
-						{ep(posicao + 1)} · {posicao + 1} de {secao.verbetes.length}
+						Capítulo {posicao + 1} de {secao.capitulos.length}
 					</span>
 				)}
 			</div>

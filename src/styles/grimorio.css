@@ -154,12 +154,12 @@ starlight-toc a[aria-current='true'] {
 	color: #fff;
 }
 /* Links do texto corrido; componentes com .not-content têm estilo próprio */
-.sl-markdown-content a:not(.sl-link-card, .card a, .not-content a) {
+.sl-markdown-content a:not(.sl-link-card, .card a, .not-content a, .sigla) {
 	color: var(--sys);
 	text-decoration-color: #4cc9ff66;
 	text-underline-offset: 3px;
 }
-.sl-markdown-content a:not(.sl-link-card, .not-content a):hover {
+.sl-markdown-content a:not(.sl-link-card, .not-content a, .sigla):hover {
 	color: var(--ouro);
 }
 .sl-markdown-content :not(pre) > code {
@@ -182,12 +182,75 @@ starlight-toc a[aria-current='true'] {
 	font-style: italic;
 }
 
+/* --- Ícone de link dos títulos: respiro sem perder o alinhamento --- */
+.sl-markdown-content .sl-heading-wrapper {
+	--sl-anchor-icon-gap: 0.45em;
+}
+
+/* --- Siglas do glossário (src/plugins/siglas.mjs) ---------- */
+.sl-markdown-content a.sigla {
+	padding: 0 0.12em;
+	font-weight: 600;
+	color: var(--papel);
+	text-decoration: none;
+	background: color-mix(in srgb, var(--ouro) 11%, transparent);
+	border-bottom: 1px dashed color-mix(in srgb, var(--ouro) 75%, transparent);
+	cursor: help;
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.sl-markdown-content a.sigla:hover,
+.sl-markdown-content a.sigla:focus-visible {
+	color: #fff;
+	background: color-mix(in srgb, var(--ouro) 24%, transparent);
+	outline: none;
+}
+#dica-sigla {
+	position: fixed;
+	z-index: 100;
+	max-width: min(22rem, calc(100vw - 16px));
+	padding: 0.7rem 0.85rem 0.6rem;
+	background: #0b1024;
+	border: 1px solid var(--ouro);
+	box-shadow:
+		0 12px 28px #000d,
+		0 0 16px #ffcf5a30;
+	pointer-events: none;
+}
+#dica-sigla strong {
+	display: block;
+	font: 700 0.85rem 'Chakra Petch', sans-serif;
+	letter-spacing: 0.06em;
+	color: var(--ouro);
+}
+#dica-sigla p {
+	margin: 0.3rem 0 0.45rem;
+	font-size: 0.85rem;
+	line-height: 1.55;
+	color: var(--papel);
+}
+#dica-sigla span {
+	font: 700 0.68rem 'Chakra Petch', sans-serif;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--texto);
+}
+/* No glossário, a linha aberta por um link de sigla fica em destaque */
+.sl-markdown-content tr.termo {
+	scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+}
+.sl-markdown-content tr.termo:target {
+	background: color-mix(in srgb, var(--ouro) 16%, transparent);
+	outline: 1px solid var(--ouro);
+}
+
 /* --- Quadros do webtoon (cada seção h2) -------------------- */
 .sl-markdown-content {
-	counter-reset: episodio;
+	counter-reset: secao;
 }
 .sl-markdown-content .painel {
-	counter-increment: episodio;
+	counter-increment: secao;
 	position: relative;
 	margin-top: 2.8rem;
 	padding: 2.1rem 1.6rem 1.5rem;
@@ -217,9 +280,9 @@ starlight-toc a[aria-current='true'] {
 	background-repeat: no-repeat;
 	filter: drop-shadow(0 0 4px #4cc9ffaa);
 }
-/* Número do episódio */
+/* Número da seção do capítulo (§) */
 .sl-markdown-content .painel::before {
-	content: 'EP.' counter(episodio, decimal-leading-zero);
+	content: 'Seção ' counter(secao);
 	position: absolute;
 	top: -0.75rem;
 	left: 1.2rem;

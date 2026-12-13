@@ -1,6 +1,6 @@
 ---
 title: Automação no SOC
-description: Python, PowerShell, Bash, regex, APIs e Git aplicados ao dia a dia do analista, com exemplos prontos.
+description: "Pequenos scripts poupam horas de trabalho repetitivo. Exemplos prontos e explicados em Python, PowerShell e Bash, com expressões regulares, chamadas de API e Git, para automatizar tarefas comuns do analista."
 sidebar:
   order: 2
 ---

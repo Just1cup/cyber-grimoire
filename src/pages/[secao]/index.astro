@@ -1,15 +1,15 @@
 ---
-// Índice de cada seção (/fundamentos/, /deteccao/...): os verbetes como episódios.
+// Sumário de cada parte do livro (/fundamentos/, /deteccao/...): a lista de capítulos.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { grimorio, ep, type Secao } from '../../grimorio';
+import { grimorio, type Parte } from '../../grimorio';
 
 export async function getStaticPaths() {
 	const secoes = await grimorio();
 	return secoes.map((secao) => ({ params: { secao: secao.dir }, props: { secao } }));
 }
 
-const { secao } = Astro.props as { secao: Secao };
-const [primeiro] = secao.verbetes;
+const { secao } = Astro.props as { secao: Parte };
+const [primeiro] = secao.capitulos;
 ---
 
 <StarlightPage frontmatter={{ title: secao.label, description: secao.descricao }}>
@@ -17,16 +17,16 @@ const [primeiro] = secao.verbetes;
 		{
 			primeiro && (
 				<a class="comecar" href={primeiro.href}>
-					Começar pelo {ep(1)}: {primeiro.titulo} →
+					Começar pelo Capítulo 1: {primeiro.titulo} →
 				</a>
 			)
 		}
 		<ol class="episodios">
 			{
-				secao.verbetes.map((v, i) => (
+				secao.capitulos.map((v, i) => (
 					<li>
 						<a href={v.href}>
-							<span class="ep">{ep(i + 1)}</span>
+							<span class="ep">Capítulo {i + 1}</span>
 							<span class="texto">
 								<span class="titulo">{v.titulo}</span>
 								{v.descricao && <span class="desc">{v.descricao}</span>}

@@ -1,6 +1,6 @@
 ---
 title: Referências
-description: Fontes primárias e documentação oficial usadas no Cyber Grimoire.
+description: "As fontes oficiais usadas no Cyber Grimoire (documentação dos fornecedores, NIST, MITRE, CISA e outras), reunidas num só lugar para você ir direto à origem."
 sidebar:
   order: 2
 ---

@@ -1,6 +1,6 @@
 ---
 title: Linux para defensores
-description: Arquitetura, logs, auditd, proteções e persistência em servidores Linux.
+description: "Como um servidor Linux funciona por dentro, onde ficam os registros do que acontece nele (logs e auditd), quais proteções ele oferece e como atacantes tentam continuar escondidos depois de entrar."
 sidebar:
   order: 3
 ---

@@ -1,6 +1,6 @@
 ---
 title: Plataformas mais usadas
-description: Visão prática de Splunk, Elastic, Microsoft Sentinel e Defender XDR, QRadar, CrowdStrike, Zeek e Sysmon.
+description: "Uma visita guiada às ferramentas mais usadas no mercado (Splunk, Elastic, Microsoft Sentinel e Defender XDR, QRadar, CrowdStrike, Zeek e Sysmon): para que serve cada uma e o que você encontra nelas no dia a dia."
 sidebar:
   order: 2
 ---

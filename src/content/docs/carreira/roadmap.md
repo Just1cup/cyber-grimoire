@@ -1,6 +1,6 @@
 ---
 title: Roadmap de desenvolvimento
-description: Plano de 30, 60, 90, 180 e 365 dias para evoluir de analista N1 para N2, com prioridades P0 a P3.
+description: "Um plano de estudo em etapas (30, 60, 90, 180 e 365 dias) para crescer de analista N1, que faz a primeira triagem dos alertas, para N2, que aprofunda as investigações, com o que priorizar em cada fase."
 sidebar:
   order: 1
 ---

@@ -1,6 +1,6 @@
 ---
 title: Metodologia de atualização contínua
-description: Como manter o grimório (e o seu conhecimento) atualizados.
+description: "Segurança muda rápido. O método que usamos para manter o grimório atualizado, e que você pode usar para manter o seu conhecimento em dia."
 sidebar:
   order: 3
 ---

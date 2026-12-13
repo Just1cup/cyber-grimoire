@@ -2,7 +2,7 @@
 // num <section class="painel">, para que as páginas sejam lidas como os quadros
 // verticais de um webtoon.
 
-const ehH2 = (no) =>
+export const ehH2 = (no) =>
 	no.type === 'element' &&
 	(no.tagName === 'h2' ||
 		(no.tagName === 'div' && [].concat(no.properties?.className ?? []).includes('level-h2')));

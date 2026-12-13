@@ -1,7 +1,7 @@
 ---
-// "O que tem no grimório": um card por seção. O card inteiro leva ao índice da seção;
-// cada verbete listado leva direto à página dele.
-import { grimorio, ep } from '../grimorio';
+// "O que tem no grimório": um card por parte do livro. O card inteiro leva ao sumário da parte;
+// cada capítulo listado leva direto à página dele.
+import { grimorio, qtdCapitulos } from '../grimorio';
 import Hanja from './Hanja.astro';
 
 const secoes = await grimorio();
@@ -9,30 +9,30 @@ const secoes = await grimorio();
 
 <div class="grimorio not-content">
 	{
-		secoes.map((s, i) => (
+		secoes.map((s) => (
 			<article class="secao" style={`--c: ${s.cor}`}>
 				<Hanja char={s.kanji} class="hanja" />
 				<header>
-					<span class="num">{String(i + 1).padStart(2, '0')}</span>
+					<span class="num" title={`Parte ${s.romano}`}>{s.romano}</span>
 					<h3>
 						<a class="principal" href={s.href}>{s.label}</a>
 					</h3>
 					<span class="qtd">
-						{s.verbetes.length} {s.verbetes.length === 1 ? 'verbete' : 'verbetes'}
+						Parte {s.romano} · {qtdCapitulos(s.capitulos.length)}
 					</span>
 				</header>
 				<p class="desc">{s.descricao}</p>
 				<ol class="lista">
-					{s.verbetes.map((v, j) => (
+					{s.capitulos.map((v, j) => (
 						<li>
 							<a href={v.href}>
-								<span class="ep">{ep(j + 1)}</span>
+								<span class="ep">Cap. {j + 1}</span>
 								<span>{v.titulo}</span>
 							</a>
 						</li>
 					))}
 				</ol>
-				<span class="abrir" aria-hidden="true">Abrir seção →</span>
+				<span class="abrir" aria-hidden="true">Ler esta parte →</span>
 			</article>
 		))
 	}
@@ -99,8 +99,9 @@ const secoes = await grimorio();
 		grid-row: span 2;
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
+		min-width: 2.4rem;
 		height: 2.4rem;
+		padding: 0 0.35rem;
 		font: 700 0.95rem 'Chakra Petch', sans-serif;
 		color: var(--noite);
 		background: var(--c);
@@ -151,7 +152,7 @@ const secoes = await grimorio();
 		border-top: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
 	}
 	.lista a {
-		/* Acima do link principal, para levar direto ao verbete */
+		/* Acima do link principal, para levar direto ao capítulo */
 		position: relative;
 		z-index: 1;
 		display: flex;

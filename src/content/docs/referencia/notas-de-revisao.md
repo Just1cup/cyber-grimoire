@@ -1,6 +1,6 @@
 ---
 title: Notas de revisão
-description: Correções técnicas aplicadas ao rascunho original antes da publicação.
+description: "A lista de correções técnicas feitas no texto original antes da publicação, para mostrar com transparência o que mudou e por quê."
 sidebar:
   order: 4
 ---

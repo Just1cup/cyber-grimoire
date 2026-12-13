@@ -1,6 +1,6 @@
 ---
 title: Raciocínio analítico e vieses
-description: Análise de hipóteses concorrentes, modelos de intrusão, vieses cognitivos e pensamento crítico na investigação.
+description: "Investigar é pensar bem. Técnicas para testar várias explicações ao mesmo tempo, modelos que descrevem as etapas de uma invasão e os vieses que fazem bons analistas chegarem a conclusões erradas."
 sidebar:
   order: 3
 ---

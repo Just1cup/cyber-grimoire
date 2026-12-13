@@ -1,6 +1,6 @@
 ---
 title: Vulnerabilidades e classes de falhas
-description: CVE, CWE, CPE, CVSS, EPSS e KEV; CWE Top 25, OWASP Top 10 e como transformar uma CVE em detecção.
+description: "O que é uma vulnerabilidade e como ela é identificada (CVE), classificada (CWE) e priorizada. Por que a nota de gravidade (CVSS) não basta, como usar a chance de exploração (EPSS) e a lista de falhas já exploradas (KEV), e como transformar um alerta de falha numa detecção."
 sidebar:
   order: 1
 ---

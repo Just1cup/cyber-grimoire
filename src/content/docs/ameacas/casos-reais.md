@@ -1,6 +1,6 @@
 ---
 title: Casos reais documentados
-description: SolarWinds/SUNBURST, Log4Shell, ProxyLogon e o uso do Sliver por adversários, separando fato de inferência.
+description: "Quatro ataques reais contados passo a passo (o ataque à cadeia de software da SolarWinds, as falhas Log4Shell e ProxyLogon e o uso criminoso da ferramenta Sliver), para entender como invasões acontecem na prática e o que a defesa poderia ter visto, separando o que foi comprovado do que é suposição."
 sidebar:
   order: 3
 ---

@@ -4,10 +4,11 @@ import starlight from '@astrojs/starlight';
 import { repositorio, secoes } from './src/site.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { paineis } from './src/plugins/paineis.mjs';
+import { siglas } from './src/plugins/siglas.mjs';
 
 export default defineConfig({
 	site: 'https://cyber-grimoire.vercel.app',
-	markdown: { processor: satteri({ hastPlugins: [paineis] }) },
+	markdown: { processor: satteri({ hastPlugins: [siglas, paineis] }) },
 	integrations: [
 		starlight({
 			title: 'Cyber Grimoire',
@@ -50,11 +51,11 @@ export default defineConfig({
 				},
 			},
 			lastUpdated: false,
-			// Cada grupo abre com o índice da seção (src/pages/[secao]) e segue com os verbetes.
+			// Cada parte abre com o sumário (src/pages/[secao]) e segue com os capítulos.
 			sidebar: [
 				...secoes.map(({ label, dir }) => ({
 					label,
-					items: [{ label: 'Índice da seção', link: `/${dir}/` }, { autogenerate: { directory: dir } }],
+					items: [{ label: 'Sumário', link: `/${dir}/` }, { autogenerate: { directory: dir } }],
 				})),
 				// Páginas institucionais: quem somos, uso de IA, conduta, termos e privacidade.
 				{ label: 'Sobre o projeto', collapsed: true, items: [{ autogenerate: { directory: 'sobre' } }] },

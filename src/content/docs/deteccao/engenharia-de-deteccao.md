@@ -1,6 +1,6 @@
 ---
 title: Engenharia de detecção e tuning
-description: Como criar, testar, ajustar e medir detecções, e como tratá-las como código.
+description: "Uma detecção é a regra que faz o SIEM ou o EDR gerar um alerta quando algo suspeito acontece. Aqui você vê o ciclo completo: ter a ideia, escrever, testar, reduzir alarmes falsos, medir a qualidade e versionar as regras como código."
 sidebar:
   order: 4
 ---

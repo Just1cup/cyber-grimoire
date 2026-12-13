@@ -1,6 +1,6 @@
 ---
 title: Redes e protocolos
-description: Modelo TCP/IP, análise de pacotes, logs de rede, TLS e infraestrutura da internet para analistas SOC.
+description: "Como os dados viajam pela rede (o modelo TCP/IP), como ler pacotes e logs de rede, como funciona a criptografia do TLS e o que DNS, IP e outros pilares da internet revelam numa investigação."
 sidebar:
   order: 1
 ---

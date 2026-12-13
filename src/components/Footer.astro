@@ -3,6 +3,7 @@
 import Padrao from '@astrojs/starlight/components/Footer.astro';
 import { Icon } from '@astrojs/starlight/components';
 import { repositorio } from '../site.mjs';
+import DicaSiglas from './DicaSiglas.astro';
 
 const sobre = [
 	{ rotulo: 'Quem somos', href: '/sobre/quem-somos/' },
@@ -28,6 +29,7 @@ const sobre = [
 </aside>
 
 <Padrao />
+<DicaSiglas />
 
 <nav class="institucional" aria-label="Sobre o projeto">
 	<p class="selo"><span lang="ko">[ 인간 ]</span> Conteúdo humano, revisado por pessoas.</p>

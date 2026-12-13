@@ -1,6 +1,6 @@
 ---
 title: Autoavaliação de prontidão
-description: Escala de 0 a 5 por competência e perguntas com respostas para testar sua prontidão para o nível N2.
+description: "Um teste para medir o que você já sabe: dê uma nota de 0 a 5 para cada competência e responda perguntas práticas, com respostas comentadas, para descobrir onde focar o estudo."
 sidebar:
   order: 2
 ---

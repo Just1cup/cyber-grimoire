@@ -23,7 +23,7 @@ O grimório, porém, não é de uma pessoa só. Ele é escrito e revisado pela *
 
 1. **Fonte primária.** Documentação oficial, normas, relatórios de quem investigou o caso. Atribuições sempre dizem quem atribuiu e quando.
 2. **Foco defensivo.** Técnicas de ataque entram para que a defesa saiba reconhecê-las e detectá-las.
-3. **Conteúdo humano.** Cada verbete tem pessoas que o escreveram, verificaram e respondem por ele. Veja a [política de uso de IA](/sobre/uso-de-ia/).
+3. **Conteúdo humano.** Cada capítulo tem pessoas que o escreveram, verificaram e respondem por ele. Veja a [política de uso de IA](/sobre/uso-de-ia/).
 4. **Revisão antes de publicar.** Todo pull request é estudado e revisado antes de qualquer merge.
 5. **Aberto de verdade.** O texto é livre para estudar, reutilizar e adaptar, citando a fonte. Veja os [termos de uso e a licença](/sobre/termos-de-uso/).
 

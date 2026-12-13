@@ -1,6 +1,6 @@
 ---
 title: Linguagens de consulta
-description: SPL, KQL (Kusto), KQL (Kibana), ES|QL, EQL, AQL, Sigma, YARA e regex, com exemplos comentados.
+description: "Cada ferramenta de segurança tem sua linguagem para buscar nos logs. Este capítulo mostra, lado a lado e com exemplos comentados, as do Splunk (SPL), da Microsoft (KQL), do Elastic (KQL, ES|QL e EQL) e do QRadar (AQL), além dos formatos de regra Sigma e YARA e das expressões regulares."
 sidebar:
   order: 3
 ---

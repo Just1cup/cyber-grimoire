@@ -1,4 +1,4 @@
-// Checa os verbetes em src/content/docs antes do build:
+// Checa os capítulos em src/content/docs antes do build:
 // - frontmatter com title e description;
 // - links internos apontando para páginas que existem;
 // - nenhum segredo com cara de real (chaves privadas, tokens de nuvem/GitHub/Slack).
@@ -86,4 +86,4 @@ if (erros) {
 	console.log(`\n${erros} problema(s) encontrado(s) em ${RAIZ}.`);
 	process.exit(1);
 }
-console.log(`✓ ${arquivos.length} verbetes conferidos: frontmatter, links internos e segredos.`);
+console.log(`✓ ${arquivos.length} capítulos conferidos: frontmatter, links internos e segredos.`);

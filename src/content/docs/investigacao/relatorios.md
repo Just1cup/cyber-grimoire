@@ -1,6 +1,6 @@
 ---
 title: Comunicação e relatórios técnicos
-description: Estrutura de relatório de incidente, resumo executivo, linha do tempo e boas práticas de escrita.
+description: "Como escrever um relatório de incidente que qualquer pessoa entenda: estrutura, resumo para a diretoria, linha do tempo dos fatos e dicas de escrita clara."
 sidebar:
   order: 4
 ---

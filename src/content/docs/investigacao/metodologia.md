@@ -1,6 +1,6 @@
 ---
 title: Metodologia de investigação de incidentes
-description: Ciclo de resposta a incidentes segundo o NIST SP 800-61r3, hipóteses, escopo, evidências e causa raiz.
+description: "O passo a passo para investigar um incidente de segurança, com base no guia oficial do NIST (SP 800-61r3): da triagem do alerta às hipóteses, ao tamanho do estrago, à coleta de evidências e à causa raiz."
 sidebar:
   order: 1
 ---

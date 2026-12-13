@@ -1,11 +1,11 @@
 # Guia de contribuição
 
-Obrigado por querer contribuir com o Cyber Grimoire! Este grimório é feito pela comunidade, para a comunidade, e toda ajuda conta: de um erro de digitação a um verbete novo inteiro.
+Obrigado por querer contribuir com o Cyber Grimoire! Este grimório é feito pela comunidade, para a comunidade, e toda ajuda conta: de um erro de digitação a um capítulo novo inteiro.
 
 ## Formas de contribuir
 
 - **Issue:** para relatar um erro, sugerir um tema ou discutir uma mudança antes de escrever. [Abrir issue](https://github.com/Just1cup/cyber-grimoire/issues/new).
-- **Edição rápida:** o link "Editar página", no fim de cada verbete do site, abre o arquivo no GitHub. Edite, descreva a mudança e envie a proposta.
+- **Edição rápida:** o link "Editar página", no fim de cada capítulo do site, abre o arquivo no GitHub. Edite, descreva a mudança e envie a proposta.
 - **Pull request:** para mudanças maiores. Faça um fork, crie um branch, edite e abra o PR.
 
 ## Combinados
@@ -62,7 +62,7 @@ Antes da revisão humana, cada contribuição passa por uma verificação autom�
 | Verificação | O que é exigido |
 |---|---|
 | **Requisitos da contribuição** | Título com símbolo de identificação válido; seção "O que muda" preenchida; pelo menos um link em "Fontes" quando o PR altera conteúdo (`src/content/docs`); todos os itens do checklist marcados. |
-| **Build e conteúdo** | O site compila; todo verbete tem `title` e `description`; nenhum link interno quebrado; nenhum segredo com cara de real (chaves privadas, tokens de nuvem, GitHub ou Slack). |
+| **Build e conteúdo** | O site compila; todo capítulo tem `title` e `description`; nenhum link interno quebrado; nenhum segredo com cara de real (chaves privadas, tokens de nuvem, GitHub ou Slack). |
 
 **Issues:** são abertas pelos formulários **! Erro**, **~ Novo conteúdo** e **^ Atualização** (que exigem fontes com link; erros do site são exceção), **\* Melhoria no site** ou **? Dúvida**. O título precisa manter o símbolo.
 
@@ -86,7 +86,7 @@ Podemos pedir ajustes, sugerir outra página ou, em alguns casos, não aceitar a
 
 ## Estrutura do projeto
 
-- `src/content/docs/<seção>/*.md`: os verbetes (Markdown com frontmatter `title`, `description` e `sidebar.order`).
+- `src/content/docs/<seção>/*.md`: os capítulos (Markdown com frontmatter `title`, `description` e `sidebar.order`).
 - `src/site.mjs`: seções da barra lateral (nome, cor e hanja) e endereço do repositório.
 - `src/components/`: capa das páginas, home, cabeçalho e rodapé.
 - `src/styles/grimorio.css`: identidade visual.

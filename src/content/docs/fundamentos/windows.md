@@ -1,6 +1,6 @@
 ---
 title: Windows para defensores
-description: Arquitetura, eventos de segurança, Sysmon, proteções nativas e abusos comuns no Windows.
+description: "Como o Windows funciona por dentro, quais eventos de segurança ele registra e quais importam numa investigação, como o Sysmon amplia essa visão, quais proteções já vêm no sistema e como atacantes abusam de recursos legítimos."
 sidebar:
   order: 2
 ---

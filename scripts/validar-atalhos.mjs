@@ -1,5 +1,5 @@
 // Depois do build: confere se os atalhos da "Consulta rápida" (src/site.mjs) apontam
-// para páginas e âncoras que existem. Um título renomeado num verbete quebraria o atalho.
+// para páginas e âncoras que existem. Um título renomeado num capítulo quebraria o atalho.
 // Uso: npm run build && node scripts/validar-atalhos.mjs
 import { existsSync, readFileSync } from 'node:fs';
 import { consultaRapida } from '../src/site.mjs';

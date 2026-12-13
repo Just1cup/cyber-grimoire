@@ -1,6 +1,6 @@
 ---
 title: Segurança em nuvem e ambientes modernos
-description: Logs de auditoria e ameaças comuns em AWS, Azure, GCP, Microsoft 365, Kubernetes, CI/CD e SaaS.
+description: "Na nuvem, quase tudo é feito por API e fica registrado em logs de auditoria. Veja onde ficam esses registros na AWS, no Azure, no Google Cloud, no Microsoft 365 e no Kubernetes, e quais ataques são mais comuns em cada ambiente, incluindo pipelines de CI/CD e aplicações SaaS."
 sidebar:
   order: 1
 ---

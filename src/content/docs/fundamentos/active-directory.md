@@ -1,6 +1,6 @@
 ---
 title: Active Directory e identidade
-description: AD, Kerberos, NTLM, AD CS e Entra ID, com os abusos mais comuns e como detectá-los.
+description: "O Active Directory controla usuários, senhas e permissões na maioria das empresas que usam Windows, por isso é o alvo preferido dos atacantes. Veja como ele funciona (com Kerberos, NTLM, certificados e a versão em nuvem, o Entra ID), os abusos mais comuns e como detectá-los."
 sidebar:
   order: 4
 ---

@@ -1,6 +1,6 @@
 ---
 title: SIEM, EDR, XDR, NDR, SOAR e UEBA
-description: O que cada categoria de ferramenta faz, onde coleta dados e como elas se complementam.
+description: "SIEM, EDR, XDR, NDR, SOAR e UEBA: o que cada tipo de ferramenta de segurança faz, de onde tira os dados e como elas trabalham juntas para detectar e responder a ataques."
 sidebar:
   order: 1
 ---

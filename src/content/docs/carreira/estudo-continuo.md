@@ -1,6 +1,6 @@
 ---
 title: Estudo contínuo e certificações
-description: Boletins oficiais, blogs de pesquisa, comunidades, plataformas de treino e certificações relevantes para analistas SOC.
+description: "Onde continuar aprendendo depois daqui: boletins oficiais de segurança, blogs de pesquisa, comunidades, plataformas de treino com laboratórios e as certificações que mais pesam para quem trabalha num SOC."
 sidebar:
   order: 3
 ---

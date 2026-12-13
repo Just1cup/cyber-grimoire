@@ -8,7 +8,7 @@ sidebar:
 
 _Última atualização: 12 de dezembro de 2026._
 
-**Todo conteúdo do Cyber Grimoire é humano.** Cada verbete foi pensado, verificado e aprovado por pessoas, que conferiram as fontes, testaram as consultas e respondem pelo que está escrito.
+**Todo conteúdo do Cyber Grimoire é humano.** Cada capítulo foi pensado, verificado e aprovado por pessoas, que conferiram as fontes, testaram as consultas e respondem pelo que está escrito.
 
 Isso não quer dizer que somos contra inteligência artificial. **Não somos.** IA é uma ótima ferramenta para acelerar o trabalho, melhorar a escrita e tirar dúvidas, e o próprio projeto a usa assim, inclusive no desenvolvimento do site. A regra é sobre **responsabilidade**: quem contribui é uma pessoa, e essa pessoa precisa entender, verificar e assumir tudo o que envia.
 

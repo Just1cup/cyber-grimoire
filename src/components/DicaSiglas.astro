@@ -1,0 +1,60 @@
+---
+// Balão das siglas (marcadas por src/plugins/siglas.mjs). Fica fixo na tela, acima da sigla,
+// para não ser cortado por tabelas com rolagem nem pela borda da janela.
+// Sem JavaScript, a sigla continua sendo um link para o glossário.
+---
+
+<script>
+	const balao = document.createElement('div');
+	balao.id = 'dica-sigla';
+	balao.setAttribute('role', 'tooltip');
+	balao.hidden = true;
+	const termo = document.createElement('strong');
+	const texto = document.createElement('p');
+	const rodape = document.createElement('span');
+	rodape.textContent = 'Clique para abrir no glossário';
+	balao.append(termo, texto, rodape);
+	document.body.append(balao);
+
+	let atual: HTMLElement | null = null;
+
+	function mostrar(sigla: HTMLElement) {
+		atual = sigla;
+		termo.textContent = sigla.dataset.termo ?? sigla.textContent ?? '';
+		texto.textContent = sigla.dataset.dica ?? '';
+		balao.hidden = false;
+		sigla.setAttribute('aria-describedby', 'dica-sigla');
+		const r = sigla.getBoundingClientRect();
+		const margem = 8;
+		const largura = balao.offsetWidth;
+		const altura = balao.offsetHeight;
+		const esquerda = Math.min(Math.max(margem, r.left + r.width / 2 - largura / 2), innerWidth - largura - margem);
+		const acima = r.top - altura - margem;
+		balao.style.left = `${esquerda}px`;
+		balao.style.top = `${acima >= margem ? acima : r.bottom + margem}px`;
+	}
+
+	function esconder() {
+		atual?.removeAttribute('aria-describedby');
+		atual = null;
+		balao.hidden = true;
+	}
+
+	const siglaDe = (alvo: EventTarget | null) =>
+		alvo instanceof Element ? alvo.closest<HTMLElement>('a.sigla') : null;
+
+	document.addEventListener('pointerover', (e) => {
+		if (e.pointerType !== 'mouse') return;
+		const s = siglaDe(e.target);
+		if (s && s !== atual) mostrar(s);
+	});
+	document.addEventListener('pointerout', (e) => {
+		if (siglaDe(e.target) && !siglaDe(e.relatedTarget)) esconder();
+	});
+	document.addEventListener('focusin', (e) => {
+		const s = siglaDe(e.target);
+		s ? mostrar(s) : esconder();
+	});
+	document.addEventListener('keydown', (e) => e.key === 'Escape' && esconder());
+	addEventListener('scroll', esconder, { passive: true });
+</script>

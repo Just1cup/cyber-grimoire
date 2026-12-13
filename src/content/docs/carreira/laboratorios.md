@@ -1,6 +1,6 @@
 ---
 title: Laboratórios práticos
-description: Propostas de laboratório para praticar detecção e investigação com segurança, incluindo o cenário fictício Hanabi Pay.
+description: "Como montar um ambiente seguro para praticar detecção e investigação sem risco, com roteiros prontos e o cenário de uma empresa fictícia (Hanabi Pay) para treinar como num caso real."
 sidebar:
   order: 4
 ---
