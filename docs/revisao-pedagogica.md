@@ -144,7 +144,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 | Pessoas | Marina Costa (analista financeira, `marina.costa`), Rafael Lima (administrador de sistemas, `rafael.lima` e a conta administrativa `adm.rafael`), Júlia Andrade (analista SOC N1), Bruno Tanaka (analista SOC N2), Carla Mendes (CISO) |
 | Contas de serviço | `svc_backup` (backup, com SPN), `svc_sql` (SQL01) |
 | Linha do tempo HP-01 | 18/11/2026 (UTC): 15:41 e-mail com link `login-microsoftonline.example`; 15:46 Marina digita credenciais (AitM); 15:47 login do atacante com cookie de `203.0.113.45` (Amsterdã, NL), MFA cumprido; 17:50 regra de caixa de correio encaminhando "pagamento" para fora |
-| Linha do tempo HP-02 | 07/12/2026 23:58 UTC: `rafael.lima` em `HNB-IT-07` (`10.20.30.7`) pede tickets RC4 (0x17) para 37 SPNs em 2 min (4769 no DC01); 08/12 madrugada: quebra offline da senha da `svc_backup` (inferida); 08/12 03:10–03:40: `svc_backup` faz logon tipo 3 em 12 servidores a partir de `10.20.30.7`. Origem provável: phishing dias antes na estação do Rafael |
+| Linha do tempo HP-02 | 07/12/2026 23:58 UTC: `rafael.lima` em `HNB-IT-07` (`10.20.30.7`) pede tickets RC4 (0x17) para 37 SPNs em 2 min (4769 no DC01); 08/12 madrugada: quebra offline da senha da `svc_backup` (inferida); 08/12 03:10–03:40: `svc_backup` faz logon tipo 3 em 12 servidores a partir de `10.20.30.7`. Acesso inicial: 03/12 14:15 UTC, `.zip` de link em e-mail; 14:22 primeiro `RuntimeBroker.exe` falso em `AppData\Local\Temp` (C2 `192.0.2.200`, ~60 s). 08/12 03:25 e 03:31: serviços novos em 2 servidores. Caçada 08/12 12:10 UTC (9h10 BRT); contenção 13:05 UTC (10h05 BRT). `svc_scanner` (`10.20.20.70`) é RC4 legítimo, exceção documentada |
 | Casos | HP-01 Fatura urgente (BEC/AitM) · HP-02 Serviço barulhento (Kerberoasting) · HP-03 Bucket esquecido (nuvem) |
 
 ---
@@ -161,7 +161,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Parte V — Logs e telemetria (logs-e-telemetria com o log de firewall dissecado; do-log-ao-alerta com HP-01 em linha do tempo)
 - [x] Parte VI — Ameaças e vulnerabilidades (como-ataques-acontecem novo; vulnerabilidades, threat intel e casos reais reescritos; Colonial Pipeline adicionado)
 - [x] Parte VII — Ferramentas e detecção (panorama com o SOC e o HP-02 visto por cada ferramenta; plataformas; consultas linha a linha com HP-02 em SPL, KQL e ES|QL e regex do zero; engenharia de detecção com a regra de encaminhamento do HP-01)
-- [ ] Parte VIII — Investigação e resposta
+- [x] Parte VIII — Investigação e resposta (metodologia com HP-02 do alerta ao encerramento e obrigações ANPD/BCB; ACH completa e Diamond Model; DFIR do falso RuntimeBroker; relatório do HP-02)
 - [ ] Parte IX — Nuvem e automação
 - [ ] Parte X — Carreira e prática
 - [ ] Parte XI — Referência (glossário ampliado)

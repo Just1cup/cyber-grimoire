@@ -32,6 +32,7 @@ Todo Windows inicia os mesmos processos de sistema, sempre com o mesmo "pai", o 
 | `svchost.exe` | Hospeda serviços do Windows | `services.exe` | Muitas | `C:\Windows\System32` |
 | `winlogon.exe` | Tela de login de cada sessão | `smss.exe` (aparece sem pai) | 1 por sessão | `C:\Windows\System32` |
 | `explorer.exe` | A área de trabalho do usuário | `userinit.exe` (que encerra, então aparece sem pai) | 1 por usuário conectado | `C:\Windows` |
+| `RuntimeBroker.exe` | Controla as permissões dos aplicativos da Microsoft Store (câmera, localização...) | `svchost.exe` | Uma ou mais | `C:\Windows\System32` |
 
 **Como isso ajuda a investigar:**
 
