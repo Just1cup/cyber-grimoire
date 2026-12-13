@@ -3,20 +3,10 @@
 // retícula de mangá nas sombras e semente fixa, para o resultado ser sempre o mesmo.
 // Uso: node scripts/gerar-capa.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { semente, n, tinta } from './arte.mjs';
 
 const DESTINO = new URL('../src/assets/capa/', import.meta.url);
 mkdirSync(DESTINO, { recursive: true });
-
-function semente(s) {
-	return () => {
-		s |= 0;
-		s = (s + 0x6d2b79f5) | 0;
-		let t = Math.imul(s ^ (s >>> 15), 1 | s);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
-const n = (v) => +v.toFixed(1);
 
 // Curva fechada suave (Catmull-Rom convertida em Bézier) para manchas orgânicas.
 function suave(pts) {
@@ -38,9 +28,6 @@ function mancha(rnd, cx, cy, r, irregular = 0.28) {
 	}
 	return suave(pts);
 }
-
-const tinta = (id, escala, freq = 0.03, s = 7) =>
-	`<filter id="${id}" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="2" seed="${s}"/><feDisplacementMap in="SourceGraphic" scale="${escala}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 
 // Nuvem de anime: "puffs" sobrepostos de tamanhos variados, base reta, contorno de tinta só por fora
 // (traço grosso embaixo, preenchimento por cima) e luz da lua na borda superior.

@@ -603,6 +603,26 @@ site-search dialog {
 	box-shadow: 0 0 40px #4cc9ff33;
 }
 
+/* --- Figuras ilustradas (geradas por scripts/gerar-figuras.mjs) --- */
+.sl-markdown-content .figura {
+	margin-block: 2rem;
+}
+.sl-markdown-content .figura a {
+	display: block;
+}
+.sl-markdown-content .figura img {
+	display: block;
+	width: 100%;
+	height: auto;
+	box-shadow: 0 0 0 1px #4cc9ff33, 0 18px 40px #0008;
+}
+/* No celular entra a montagem vertical; sem passar de 40rem para não ficar enorme. */
+@media (max-width: 50rem) {
+	.sl-markdown-content .figura img {
+		max-width: 40rem;
+		margin-inline: auto;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	* {
 		animation: none !important;

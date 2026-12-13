@@ -32,14 +32,14 @@ Pense num restaurante:
 
 O cozinheiro não cozinha direto da despensa: primeiro traz os ingredientes para a bancada. Da mesma forma, para executar um programa o computador **copia** o programa do armazenamento para a memória, e só então o processador começa a seguir as instruções.
 
-```text
-   ┌─────────────┐   carrega   ┌──────────────┐   executa   ┌─────────────┐
-   │ Armazenamento│ ─────────► │   Memória     │ ◄────────► │ Processador │
-   │ (permanente) │            │ (temporária)  │            │   (CPU)     │
-   └─────────────┘            └──────────────┘             └─────────────┘
-                                     ▲  ▲
-                    teclado, tela ───┘  └─── placa de rede ◄──► outros computadores
-```
+<figure class="figura">
+<a href="/figuras/computador.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/computador-vertical.svg">
+<img src="/figuras/computador.svg" width="1010" height="840" loading="lazy" alt="Figura 1, as peças de um computador. O armazenamento (HD ou SSD), permanente e lento, guarda arquivos e programas mesmo desligado; na analogia, é a despensa. Uma seta 'carrega' leva o programa até a memória (RAM), temporária e rápida, que guarda o que está em uso e apaga ao desligar; é a bancada. Uma seta de duas pontas, 'executa', liga a memória ao processador (CPU), que segue as instruções bilhões de vezes por segundo; é o cozinheiro. Também ligados à memória por setas de duas pontas: entrada e saída (teclado, mouse, tela, USB), o garçom e o salão, e a placa de rede, que conversa com outros computadores e é porta de entrada de ataques; é o telefone. Um quadro resume o caminho de um programa: fica no armazenamento, é copiado para a memória e o processador executa as instruções. Desligou, a memória se apaga, por isso a perícia coleta a RAM antes.">
+</picture>
+</a>
+</figure>
 
 ### Por que a diferença entre memória e armazenamento importa para a segurança
 
