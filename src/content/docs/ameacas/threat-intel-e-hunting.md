@@ -1,8 +1,12 @@
 ---
 title: Threat intelligence e threat hunting
 description: Como a defesa estuda quem ataca. O MITRE ATT&CK e o D3FEND são catálogos gratuitos das técnicas de ataque e das defesas para cada uma; o STIX e o TAXII são padrões para trocar essas informações. Com isso, você aprende a caçar ameaças partindo de uma hipótese.
+nivel: intermediario
+prerequisitos:
+  - ameacas/como-ataques-acontecem
+  - logs/do-log-ao-alerta
 sidebar:
-  order: 2
+  order: 3
 ---
 
 **Em poucas palavras:** _threat intelligence_ (inteligência de ameaças, ou CTI) é estudar **quem ataca, como e com quais ferramentas**, para que a defesa se prepare antes do ataque chegar. _Threat hunting_ (caça a ameaças) é usar esse conhecimento para procurar ativamente, nos seus próprios logs, sinais de um invasor que os alertas automáticos ainda não pegaram.

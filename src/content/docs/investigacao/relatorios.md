@@ -1,6 +1,9 @@
 ---
 title: Comunicação e relatórios técnicos
 description: "Como escrever um relatório de incidente que qualquer pessoa entenda: estrutura, resumo para a diretoria, linha do tempo dos fatos e dicas de escrita clara."
+nivel: intermediario
+prerequisitos:
+  - investigacao/metodologia
 sidebar:
   order: 4
 ---

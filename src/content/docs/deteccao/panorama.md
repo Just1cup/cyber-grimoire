@@ -1,6 +1,9 @@
 ---
 title: SIEM, EDR, XDR, NDR, SOAR e UEBA
 description: "SIEM, EDR, XDR, NDR, SOAR e UEBA: o que cada tipo de ferramenta de segurança faz, de onde tira os dados e como elas trabalham juntas para detectar e responder a ataques."
+nivel: basico
+prerequisitos:
+  - logs/do-log-ao-alerta
 sidebar:
   order: 1
 ---

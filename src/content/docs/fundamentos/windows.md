@@ -1,8 +1,12 @@
 ---
 title: Windows para defensores
 description: "Como o Windows funciona por dentro, quais eventos de segurança ele registra e quais importam numa investigação, como o Sysmon amplia essa visão, quais proteções já vêm no sistema e como atacantes abusam de recursos legítimos."
+nivel: intermediario
+prerequisitos:
+  - computacao/sistemas-operacionais
+  - fundamentos/identidade-e-autenticacao
 sidebar:
-  order: 2
+  order: 3
 ---
 
 ## Arquitetura essencial

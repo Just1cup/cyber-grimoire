@@ -1,6 +1,7 @@
 ---
 title: Metodologia de atualização contínua
 description: "Segurança muda rápido. O método que usamos para manter o grimório atualizado, e que você pode usar para manter o seu conhecimento em dia."
+nivel: basico
 sidebar:
   order: 3
 ---

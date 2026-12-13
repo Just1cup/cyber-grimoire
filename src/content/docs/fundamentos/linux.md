@@ -1,8 +1,12 @@
 ---
 title: Linux para defensores
 description: "Como um servidor Linux funciona por dentro, onde ficam os registros do que acontece nele (logs e auditd), quais proteções ele oferece e como atacantes tentam continuar escondidos depois de entrar."
+nivel: intermediario
+prerequisitos:
+  - computacao/sistemas-operacionais
+  - fundamentos/identidade-e-autenticacao
 sidebar:
-  order: 3
+  order: 4
 ---
 
 ## Arquitetura essencial

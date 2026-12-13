@@ -1,0 +1,198 @@
+---
+// Trilha de estudo gerada a partir do frontmatter (nivel e prerequisitos) de cada capítulo.
+// Nada aqui é escrito à mão: ao criar ou mudar um capítulo, a trilha se atualiza sozinha.
+import { grimorio, NOME_NIVEL, OBJETIVO_NIVEL, type Nivel } from '../grimorio';
+
+const partes = await grimorio();
+const titulo = new Map(partes.flatMap((p) => p.capitulos.map((c) => [c.id, c] as const)));
+const niveis = Object.keys(NOME_NIVEL) as Nivel[];
+const contagem = Object.fromEntries(
+	niveis.map((n) => [n, partes.reduce((t, p) => t + p.capitulos.filter((c) => c.nivel === n).length, 0)]),
+);
+---
+
+<div class="trilha not-content">
+	<h2 id="niveis">Os níveis</h2>
+	<p class="intro">
+		Cada capítulo tem um nível, mostrado na capa. Os níveis indicam profundidade, não importância: um capítulo
+		fundamental de redes sustenta tudo o que vem depois.
+	</p>
+	<ol class="niveis">
+		{
+			niveis.map((n) => (
+				<li>
+					<span class={`nivel nivel-${n}`}>{NOME_NIVEL[n]}</span>
+					<span class="obj">{OBJETIVO_NIVEL[n]}</span>
+					<span class="qtd">{contagem[n]} cap.</span>
+				</li>
+			))
+		}
+	</ol>
+
+	<h2 id="mapa">O mapa do livro</h2>
+	<p class="intro">
+		A ordem das partes respeita os pré-requisitos: nenhum capítulo exige algo que só aparece depois dele. Para cada
+		capítulo, "depois de" mostra o que convém ter lido antes. Quem já tem experiência pode pular direto para o
+		capítulo que interessa e voltar aos pré-requisitos só quando precisar.
+	</p>
+	{
+		partes.map((parte) => (
+			<section class="parte" style={`--c: ${parte.cor}`}>
+				<h3>
+					<a href={parte.href}>
+						<span class="rom">Parte {parte.romano}</span> {parte.label}
+					</a>
+				</h3>
+				<ol>
+					{parte.capitulos.map((c, i) => (
+						<li>
+							<a class="cap" href={c.href}>
+								<span class="num">Cap. {i + 1}</span>
+								<span class="tit">{c.titulo}</span>
+							</a>
+							{c.nivel && <span class={`nivel nivel-${c.nivel}`}>{NOME_NIVEL[c.nivel]}</span>}
+							{c.prerequisitos.length > 0 && (
+								<span class="dep">
+									depois de{' '}
+									{c.prerequisitos.map((id, j) => (
+										<>
+											{j > 0 && ', '}
+											<a href={titulo.get(id)?.href}>{titulo.get(id)?.titulo ?? id}</a>
+										</>
+									))}
+								</span>
+							)}
+						</li>
+					))}
+				</ol>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.trilha h2 {
+		margin: 2.4rem 0 0.4rem;
+		font: 700 1.4rem 'Chakra Petch', sans-serif;
+		color: #fff;
+	}
+	.trilha h2:first-child {
+		margin-top: 0;
+	}
+	.intro {
+		margin: 0 0 1rem;
+		color: var(--texto);
+	}
+	.niveis {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.niveis li {
+		display: grid;
+		grid-template-columns: 9.5rem 1fr auto;
+		gap: 0.8rem;
+		align-items: center;
+		padding: 0.55rem 0.8rem;
+		background: #0b1024;
+		border: 1px solid #4cc9ff22;
+	}
+	.obj {
+		color: var(--papel);
+		font-size: 0.92rem;
+	}
+	.qtd {
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		color: var(--texto);
+	}
+	.nivel {
+		justify-self: start;
+		padding: 0.1rem 0.5rem;
+		font: 700 0.72rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--noite);
+		background: var(--nv, var(--sys));
+		white-space: nowrap;
+	}
+	.nivel-fundamental { --nv: var(--menta); }
+	.nivel-basico { --nv: var(--sys); }
+	.nivel-intermediario { --nv: var(--ouro); }
+	.nivel-avancado { --nv: var(--rubi); }
+	.nivel-especializado { --nv: var(--violeta); }
+	.parte {
+		margin-top: 1.2rem;
+		padding: 1rem 1.1rem 0.8rem;
+		border-inline-start: 3px solid var(--c);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--c) 8%, transparent), transparent 70%);
+	}
+	.parte h3 {
+		margin: 0 0 0.6rem;
+		font: 700 1.05rem 'Chakra Petch', sans-serif;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.parte h3 a {
+		color: #fff;
+		text-decoration: none;
+	}
+	.rom {
+		color: var(--c);
+		margin-inline-end: 0.3rem;
+	}
+	.parte ol {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.parte li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 0.7rem;
+	}
+	.cap {
+		display: inline-flex;
+		gap: 0.5rem;
+		color: var(--papel);
+		text-decoration: none;
+	}
+	.cap:hover .tit {
+		color: #fff;
+		text-decoration: underline;
+	}
+	.num {
+		font: 700 0.72rem 'Chakra Petch', sans-serif;
+		color: var(--c);
+		white-space: nowrap;
+	}
+	.dep {
+		flex-basis: 100%;
+		padding-inline-start: 3.4rem;
+		font-size: 0.8rem;
+		color: var(--texto);
+	}
+	.dep a {
+		color: var(--texto);
+		text-decoration: underline dotted;
+	}
+	.dep a:hover {
+		color: var(--sys);
+	}
+	@media (max-width: 40rem) {
+		.niveis li {
+			grid-template-columns: 1fr auto;
+		}
+		.obj {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+		.dep {
+			padding-inline-start: 0;
+		}
+	}
+</style>

@@ -1,8 +1,11 @@
 ---
 title: Vulnerabilidades e classes de falhas
 description: "O que é uma vulnerabilidade e como ela é identificada (CVE), classificada (CWE) e priorizada. Por que a nota de gravidade (CVSS) não basta, como usar a chance de exploração (EPSS) e a lista de falhas já exploradas (KEV), e como transformar um alerta de falha numa detecção."
+nivel: intermediario
+prerequisitos:
+  - ameacas/como-ataques-acontecem
 sidebar:
-  order: 1
+  order: 2
 ---
 
 ## O ecossistema de identificação e pontuação

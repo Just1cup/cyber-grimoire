@@ -1,10 +1,13 @@
 // Checa os capítulos em src/content/docs antes do build:
 // - frontmatter com title e description;
 // - links internos apontando para páginas que existem;
-// - nenhum segredo com cara de real (chaves privadas, tokens de nuvem/GitHub/Slack).
+// - nenhum segredo com cara de real (chaves privadas, tokens de nuvem/GitHub/Slack);
+// - nível válido em todo capítulo das partes do livro e pré-requisitos que existem
+//   e aparecem ANTES do capítulo na ordem de leitura (o livro não exige o que ainda não ensinou).
 // Uso: node scripts/validar-conteudo.mjs  (sai com código 1 se houver erro)
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { secoes } from '../src/site.mjs';
 
 const RAIZ = 'src/content/docs';
 
@@ -18,10 +21,28 @@ function listar(dir) {
 
 const arquivos = listar(RAIZ);
 
-// Rotas existentes: "fundamentos/windows", "" para a home etc.
-const rotas = new Set(
-	arquivos.map((f) => relative(RAIZ, f).replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '')),
-);
+// Rotas existentes: "fundamentos/windows", "" para a home, os sumários das partes ("redes") etc.
+const idDe = (f) => relative(RAIZ, f).replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
+const rotas = new Set([...arquivos.map(idDe), ...secoes.map((s) => s.dir)]);
+
+// Frontmatter mínimo de que a validação precisa.
+function lerFrontmatter(texto) {
+	const fm = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+	const ordem = Number(fm.match(/^\s+order:\s*(\d+)/m)?.[1] ?? Infinity);
+	const nivel = fm.match(/^nivel:\s*(\S+)/m)?.[1];
+	const bloco = fm.match(/^prerequisitos:\s*\n((?:\s+-\s*.+\n?)+)/m)?.[1] ?? '';
+	const prerequisitos = [...bloco.matchAll(/-\s*['"]?([^'"\n]+?)['"]?\s*$/gm)].map((m) => m[1]);
+	return { ordem, nivel, prerequisitos };
+}
+
+// Posição de cada capítulo no livro: parte (ordem em site.mjs) e depois sidebar.order.
+const NIVEIS = ['fundamental', 'basico', 'intermediario', 'avancado', 'especializado'];
+const ficha = new Map(arquivos.map((f) => [idDe(f), { arquivo: f, ...lerFrontmatter(readFileSync(f, 'utf8')) }]));
+const posicao = (id) => {
+	const parte = secoes.findIndex((s) => id.startsWith(`${s.dir}/`));
+	return parte < 0 ? null : [parte, ficha.get(id)?.ordem ?? Infinity];
+};
+const antes = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
 
 const SEGREDOS = [
 	[/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'chave privada'],
@@ -80,6 +101,19 @@ for (const arquivo of arquivos) {
 			}
 		}
 	});
+}
+
+// Nível e pré-requisitos
+for (const [id, { arquivo, nivel, prerequisitos }] of ficha) {
+	const minha = posicao(id);
+	if (!minha) continue; // páginas fora das partes (home, sobre)
+	if (!nivel) erro(arquivo, 1, `Falta o campo "nivel" no frontmatter (${NIVEIS.join(', ')}).`);
+	else if (!NIVEIS.includes(nivel)) erro(arquivo, 1, `Nível "${nivel}" inválido. Use: ${NIVEIS.join(', ')}.`);
+	for (const req of prerequisitos) {
+		const dele = posicao(req);
+		if (!ficha.has(req) || !dele) erro(arquivo, 1, `Pré-requisito inexistente: ${req}`);
+		else if (!antes(dele, minha)) erro(arquivo, 1, `Pré-requisito "${req}" aparece depois deste capítulo no livro. Mova um dos dois ou revise a dependência.`);
+	}
 }
 
 if (erros) {

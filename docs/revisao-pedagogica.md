@@ -1,0 +1,165 @@
+# Revisão pedagógica do Cyber Grimoire
+
+Documento de trabalho da revisão pedagógica, estrutural e técnica (dezembro de 2026). Registra a auditoria, o mapa de dependências, a nova estrutura, o padrão de capítulo, o ambiente fictício e o andamento.
+
+**Diretriz central:** não ensinar o leitor como se ele já fosse um profissional de cibersegurança, e sim construir o conhecimento necessário para que ele se torne um.
+
+---
+
+## 1. Auditoria do conteúdo anterior
+
+Público assumido: quem está começando, sem base em redes, sistemas operacionais, programação ou segurança.
+
+### Problemas transversais
+
+| Problema | Onde aparece | Efeito no leitor iniciante |
+|---|---|---|
+| **Falta a base de computação** | Nenhum capítulo explica bit, byte, processo, memória, arquivo, sistema operacional, usuário ou permissão | Windows e Linux começam em cadeia de boot, registro e SUID sem que o leitor saiba o que é um processo |
+| **Falta um capítulo de logs e telemetria** | Logs aparecem pela primeira vez como tabelas de Event IDs (Windows) e caminhos de arquivo (Linux) | SIEM, consultas e detecção pressupõem que o leitor sabe o que é campo, parsing, normalização e correlação |
+| **Redes começam pelo fim** | O capítulo abre com tabela de portas e "o que observar" de ataque, depois filtros de Wireshark, TLS e BGP | Nunca se explica o que é rede, endereço, porta, protocolo, pacote ou camada |
+| **Identidade e criptografia sem fundação** | Viram tópicos dentro de Redes (TLS, PKI, MFA, downgrade) e são exigidas em AD | Kerberos, hashes, tickets e certificados aparecem sem que o leitor saiba o que é autenticação, hash ou chave |
+| **Programação pressuposta** | Automação abre com Python com type hints, `requests` e `pandas` | Quem nunca programou não entende variável, função, laço, pipe ou código de saída |
+| **Comandos sem explicação** | `find -perm -4000`, `journalctl`, `last`, `ss -tulpn`, `ps --forest`, `tshark -T fields`, regras auditd, pipeline `grep/awk/sort/uniq`, `Get-WinEvent` com XML | O leitor copia e cola sem conseguir adaptar nem interpretar a saída |
+| **Raciocínio investigativo chega tarde** | Fato x hipótese x conclusão só aparece na Parte V (Investigação) | Os capítulos anteriores ensinam a reconhecer, não a investigar |
+| **Siglas sem contexto** | SMB, UDP, BPF, SNI, JA3/JA4, UEFI, NTFS, ADS, MFT, UAC, ASLR, DEP, PE, ELF, KDC, GPO, RCE, SSRF, PoC, WAF, IDS/IPS, entre outras | O glossário cobria parte; faltava a explicação do conceito por trás da sigla |
+| **Enquadramento profissional cedo demais** | A matriz N1 x N2 era o capítulo 2 do livro | Assume que o leitor já trabalha num SOC |
+| **Ambiente fictício isolado** | A Hanabi Pay só existia nos laboratórios | Cada exemplo usava um cenário diferente; o leitor não acumulava familiaridade |
+| **Poucos exercícios** | Só a autoavaliação tinha perguntas | Nenhum capítulo permitia verificar a compreensão |
+
+### Problemas por capítulo (versão anterior)
+
+| Capítulo | Conceitos usados antes de explicados | Saltos e lacunas |
+|---|---|---|
+| Redes e protocolos | camada, encapsulamento, porta, UDP/TCP, BPF, SNI, handshake, CBC, BGP | Sem modelo mental de comunicação; sem explicação de pacote, PCAP, cabeçalho e payload; filtros antes da ferramenta |
+| Windows | processo, serviço, kernel, boot, sistema de arquivos, hive, LSASS, logon | Tabela de 16 Event IDs sem explicar o que é um evento ou um canal de log |
+| Linux | shell, caminho, permissão, PID, syscall, journal, systemd | Comandos sem explicação de argumentos e saída |
+| Active Directory | domínio, diretório, controlador de domínio, autenticação, ticket, hash, GPO | Kerberos explicado por mensagens (AS-REQ...) sem a ideia de ticket |
+| Vulnerabilidades | bug, exploit, RCE, SSRF, XSS, injeção, PoC, WAF | Começa no ecossistema de siglas, sem explicar o que é uma vulnerabilidade |
+| Threat intel e hunting | (já reescrito como modelo) | Depende de logs, consultas e ATT&CK |
+| Casos reais | cadeia de suprimentos, webshell, C2, SAML, token | Bom material; precisa de contexto e ligação com os capítulos de base |
+| Panorama de ferramentas | detecção, assinatura, comportamento, falso positivo, normalização | Tabela de categorias sem explicar o que é detectar |
+| Linguagens de consulta | campo, índice, agregação, pipe | Consultas sem anatomia (filtrar → agrupar → contar → ordenar) |
+| Engenharia de detecção | falso positivo, tuning, cobertura, CI | Pressupõe as linguagens |
+| Metodologia | evento x alerta x incidente (explicado só aqui) | Deveria vir depois de logs e antes de DFIR |
+| Malware e DFIR | PE/ELF, seção, import, entropia, memória, imagem forense | Lista de ferramentas sem explicar o que cada artefato representa |
+| Automação | variável, função, API, JSON, pipe, regex | Pressupõe programação |
+| Nuvem | IaaS/PaaS/SaaS, plano de controle, responsabilidade compartilhada, IAM | Pressupõe o que é nuvem |
+
+### Afirmações conferidas
+
+As afirmações técnicas existentes foram revisadas contra fontes primárias. Nenhuma incorreta foi encontrada nesta passada; as ressalvas de versão (OWASP Top 10 2021 x 2025, NIST SP 800-61 Rev. 2 x Rev. 3, os dois "KQL") foram mantidas.
+
+---
+
+## 2. Mapa de dependências conceituais
+
+```text
+Computação (bits, processos, memória, arquivos)
+   └─► Sistema operacional (kernel, usuários, permissões, serviços)
+         ├─► Dados e codificação (texto, hex, Base64, hash)
+         │      └─► Criptografia (hash, chaves, certificados, TLS)
+         └─► Redes do zero (endereço, porta, protocolo, camada)
+                └─► Modelos e protocolos (TCP, UDP, DNS, HTTP, SMB...)
+                       ├─► Jornada de uma requisição
+                       │      └─► Pacotes e análise de tráfego
+                       └─► Segurança de rede (firewall, proxy, IDS, NDR)
+Sistema operacional + Redes
+   ├─► Windows ──┐
+   ├─► Linux ────┤
+   └─► Identidade e autenticação ──► Active Directory
+                 │
+                 └─► Logs, eventos e telemetria ──► Do log ao alerta
+                                                       ├─► Como ataques acontecem ──► Vulnerabilidades
+                                                       │        └─► Threat intel e hunting ──► Casos reais
+                                                       ├─► Ferramentas (SIEM/EDR/XDR/NDR) ──► Linguagens de consulta ──► Engenharia de detecção
+                                                       └─► Metodologia de investigação ──► Raciocínio ──► DFIR ──► Relatórios
+Programação para analistas ──► Automação
+Nuvem (depende de identidade, logs e redes)
+```
+
+O mapa vira dado: cada capítulo declara `nivel` e `prerequisitos` no frontmatter. A página **Trilha de estudo** é gerada a partir disso, e o script `scripts/validar-conteudo.mjs` reprova um capítulo cujo pré-requisito venha depois dele na ordem do livro.
+
+---
+
+## 3. Nova estrutura do livro
+
+| Parte | Diretório | Capítulos |
+|---|---|---|
+| I. Comece aqui | `comece-aqui` | Como usar · Trilha de estudo · Hanabi Pay, o ambiente do livro · Pensar como investigador |
+| II. Computação | `computacao` | Como um computador funciona · Sistemas operacionais · Dados, codificação e hashes |
+| III. Redes | `redes` | Redes do zero · Modelos de camadas e protocolos · A jornada de uma requisição · Pacotes e análise de tráfego · Segurança de rede e infraestrutura da internet |
+| IV. Sistemas e identidade | `fundamentos` | Identidade e autenticação · Criptografia aplicada · Windows · Linux · Active Directory |
+| V. Logs e telemetria | `logs` | Logs, eventos e telemetria · Do log ao alerta |
+| VI. Ameaças e vulnerabilidades | `ameacas` | Como ataques acontecem · Vulnerabilidades · Threat intel e hunting · Casos reais |
+| VII. Ferramentas e detecção | `deteccao` | Panorama · Plataformas · Linguagens de consulta · Engenharia de detecção |
+| VIII. Investigação e resposta | `investigacao` | Metodologia · Raciocínio e vieses · Malware e DFIR · Relatórios |
+| IX. Programação, nuvem e automação | `nuvem-automacao` | Programação para analistas · Automação · Nuvem |
+| X. Carreira e prática | `carreira` | Roadmap · N1 x N2 · Autoavaliação · Laboratórios · Estudo contínuo |
+| XI. Referência | `referencia` | Glossário · Referências · Atualização contínua · Notas de revisão |
+
+Páginas que mudaram de endereço ganham redirecionamento em `astro.config.mjs`.
+
+---
+
+## 4. Padrão de capítulo
+
+Cada capítulo segue, sem transformar em subtítulos fixos:
+
+1. conceito fundamental → 2. problema que resolve → 3. contexto histórico/tecnológico → 4. funcionamento → 5. analogia → 6. exemplo simples → 7. exemplos técnicos progressivos → 8. relação com a segurança → 9. aplicação prática → 10. aprofundamento.
+
+Elementos obrigatórios:
+
+- frontmatter `nivel` (fundamental, basico, intermediario, avancado, especializado) e `prerequisitos` (caminhos de outros capítulos);
+- abertura **"Em poucas palavras"**;
+- siglas na primeira ocorrência relevante: nome completo, tradução, o que é, para que serve, onde aparece;
+- todo comando com: problema, ambiente, argumentos, exemplo de saída, interpretação, cuidados;
+- exemplos fictícios marcados como tal e consistentes com a Hanabi Pay;
+- seções de **aprofundamento** marcadas para leitores experientes;
+- **Exercícios** no fim (fixação e investigação, com resposta em `<details>`);
+- **Fontes** primárias no fim.
+
+---
+
+## 5. Ambiente fictício: Hanabi Pay
+
+Todos os exemplos usam este ambiente. Endereços e domínios são reservados para documentação (RFC 1918, RFC 5737, RFC 2606) e não pertencem a ninguém.
+
+| Item | Valor |
+|---|---|
+| Empresa | Hanabi Pay, fintech fictícia de pagamentos, São Paulo, cerca de 400 pessoas |
+| Domínio público | `hanabipay.example` (site `www`, API `api`) |
+| Domínio do AD | `corp.hanabipay.example` (NetBIOS `HANABI`) |
+| Rede interna | `10.20.0.0/16` |
+| Estações | `10.20.10.0/24` (VLAN 10) — ex.: `HNB-WS-042` = `10.20.10.42` (Marina Costa) |
+| Servidores | `10.20.20.0/24` (VLAN 20) — `DC01` `.10`, `DC02` `.11`, `FS01` `.30` (arquivos), `SQL01` `.40`, `SRV-API01` `.60` (Ubuntu), `PROXY01` `.5` |
+| TI e segurança | `10.20.30.0/24` (VLAN 30) — `HNB-IT-07` `.7` (Rafael Lima), `SIEM01` `.50` (Elastic) |
+| Wi-Fi visitantes | `10.20.99.0/24` (isolada) |
+| DMZ | `172.16.50.0/24` — `WEB01` `.20` (site público) |
+| Saída para a internet | NAT pelo firewall `FW01` com IP público `198.51.100.10`; site público em `198.51.100.20` |
+| Endereços externos nos exemplos | `203.0.113.0/24` e `192.0.2.0/24` (atacantes, servidores externos) |
+| DNS interno | `DC01` e `DC02` (resolvedores); externo via `1.1.1.1` só pelo DC |
+| Ferramentas | SIEM Elastic Security (`SIEM01`), EDR Microsoft Defender for Endpoint, sensor Zeek na saída, proxy `PROXY01`, firewall `FW01` |
+| Nuvem | Microsoft 365 e Entra ID (e-mail, identidade); AWS (aplicação de pagamentos, bucket `hanabi-relatorios-prod`) |
+| Pessoas | Marina Costa (analista financeira, `marina.costa`), Rafael Lima (administrador de sistemas, `rafael.lima` e a conta administrativa `adm.rafael`), Júlia Andrade (analista SOC N1), Bruno Tanaka (analista SOC N2), Carla Mendes (CISO) |
+| Contas de serviço | `svc_backup` (backup, com SPN), `svc_sql` (SQL01) |
+| Casos | HP-01 Fatura urgente (BEC/AitM) · HP-02 Serviço barulhento (Kerberoasting) · HP-03 Bucket esquecido (nuvem) |
+
+---
+
+## 6. Andamento
+
+- [x] Auditoria e mapa de dependências
+- [x] Esquema `nivel`/`prerequisitos`, capa com nível e pré-requisitos, trilha gerada, validação de ordem
+- [ ] Parte I — Comece aqui: como-usar e trilha feitos; faltam hanabi-pay e pensar-como-investigador
+- [x] nivel/prerequisitos/order aplicados aos capítulos existentes (scratchpad fm.py); redes-e-protocolos ainda em fundamentos (order 0) até ser dividido
+- [ ] Parte II — Computação
+- [ ] Parte III — Redes
+- [ ] Parte IV — Sistemas e identidade
+- [ ] Parte V — Logs e telemetria
+- [ ] Parte VI — Ameaças e vulnerabilidades
+- [ ] Parte VII — Ferramentas e detecção
+- [ ] Parte VIII — Investigação e resposta
+- [ ] Parte IX — Programação, nuvem e automação
+- [ ] Parte X — Carreira e prática
+- [ ] Parte XI — Referência (glossário ampliado)
+- [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste

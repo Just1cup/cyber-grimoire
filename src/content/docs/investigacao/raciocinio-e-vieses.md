@@ -1,8 +1,11 @@
 ---
 title: Raciocínio analítico e vieses
 description: "Investigar é pensar bem. Técnicas para testar várias explicações ao mesmo tempo, modelos que descrevem as etapas de uma invasão e os vieses que fazem bons analistas chegarem a conclusões erradas."
+nivel: intermediario
+prerequisitos:
+  - investigacao/metodologia
 sidebar:
-  order: 3
+  order: 2
 ---
 
 Ferramenta boa não compensa raciocínio ruim. A maior parte dos erros em investigação vem de conclusões precipitadas, não de falta de dados.

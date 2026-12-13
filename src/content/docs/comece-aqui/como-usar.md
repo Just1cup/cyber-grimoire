@@ -1,59 +1,77 @@
 ---
 title: Como usar o Cyber Grimoire
-description: "O que é este grimório, como ele está organizado em partes, capítulos e seções, e como aproveitá-lo para estudar, consultar no dia a dia e contribuir."
+description: "O que é este grimório, para quem ele foi escrito, como está organizado em partes, capítulos e níveis, e como aproveitá-lo para estudar, consultar no dia a dia e contribuir."
+nivel: fundamental
 sidebar:
   order: 1
   label: Como usar o Cyber Grimoire
 ---
 
-O **Cyber Grimoire** é uma biblioteca aberta de conhecimento sobre cibersegurança. É um lugar para **estudar**, **consultar** e **compartilhar** o que se aprende na prática: conceitos, técnicas, consultas, casos reais, ferramentas e boas referências.
+**Em poucas palavras:** o Cyber Grimoire é um livro aberto de cibersegurança em português. Ele começa no primeiro contato com a computação e vai, degrau por degrau, até investigações complexas, engenharia de detecção e temas especializados. Você pode lê-lo do início ao fim, como um curso, ou abrir direto no capítulo de que precisa, como uma referência.
 
-Cada página funciona como um capítulo vivo. Ela pode ser corrigida, ampliada e atualizada por qualquer pessoa da comunidade, e o grimório cresce com quem lê.
-
-**Última revisão:** 12/12/2026.
+**Última revisão:** 13/12/2026.
 
 ## Para quem é
 
-Para qualquer pessoa interessada em cibersegurança:
+Para qualquer pessoa interessada em cibersegurança, **inclusive quem nunca estudou computação**. Não presumimos que você saiba o que é um endereço IP, um processo ou um log: tudo isso é explicado antes de ser usado.
 
-- quem está começando e quer um mapa confiável do território;
-- quem trabalha em SOC, resposta a incidentes, threat intel, engenharia de detecção, nuvem ou infraestrutura e quer uma referência rápida;
-- quem ensina, mentora ou prepara treinamentos;
-- quem já sabe muito e quer deixar esse conhecimento registrado para os próximos.
+- **Quem está começando** encontra um caminho em ordem, com os conceitos de base antes dos avançados.
+- **Quem já trabalha na área** (num SOC, em resposta a incidentes, infraestrutura, nuvem) encontra uma referência rápida e capítulos de aprofundamento.
+- **Quem ensina ou mentora** encontra material com exemplos, exercícios e um ambiente fictício para montar aulas.
 
-Não há ordem obrigatória de leitura nem "nível" a alcançar: entre pelo assunto que você precisa hoje.
+O objetivo não é decorar comandos e siglas. É aprender a **compreender, interpretar, investigar e aplicar**: entender o que acontece por trás de cada tecnologia, ler uma evidência e tirar dela só a conclusão que ela sustenta.
 
 ## Como o grimório está organizado
 
 O grimório é organizado como um livro:
 
-- **Partes** (I a VIII): os grandes temas, como Fundamentos ou Investigação e resposta. Cada parte abre com um **sumário**.
+- **Partes** (I a XI): os grandes temas. A ordem das partes respeita os pré-requisitos: Computação vem antes de Redes, Redes antes de Logs, Logs antes de Detecção. Cada parte abre com um **sumário**.
 - **Capítulos**: cada página é um capítulo sobre um assunto, numerado dentro da parte.
 - **Seções** (Seção 1, Seção 2...): as divisões de cada capítulo, que aparecem também em "Nesta página".
 
-Siglas destacadas no texto, como SIEM ou CVE, mostram o significado ao passar o mouse e levam ao [glossário](/referencia/glossario/) quando clicadas.
+A [Trilha de estudo](/comece-aqui/trilha/) mostra o livro inteiro num mapa, com o nível de cada capítulo e o que convém ler antes dele.
 
 | Parte | O que você encontra |
 |---|---|
-| I. Comece aqui | Este guia e um panorama das competências da área |
-| II. Fundamentos | Redes, Windows, Linux e identidade (AD, Kerberos, NTLM, Entra ID) |
-| III. Ameaças e vulnerabilidades | CVE/CVSS/EPSS/KEV, threat intel, hunting e casos reais |
-| IV. Ferramentas e detecção | SIEM/EDR/XDR/NDR/SOAR/UEBA, plataformas, linguagens de consulta e engenharia de detecção |
-| V. Investigação e resposta | Resposta a incidentes, malware e DFIR, raciocínio analítico e relatórios |
-| VI. Nuvem e automação | Logs de nuvem, Kubernetes, CI/CD, SaaS e scripts |
-| VII. Carreira e prática | Laboratórios, autoavaliação, certificações e fontes de estudo |
-| VIII. Referência | Glossário, referências, método de atualização e notas de revisão |
+| I. Comece aqui | Este guia, a trilha de estudo, a empresa fictícia que acompanha o livro e o jeito de pensar de quem investiga |
+| II. Computação | Bits e bytes, processos, memória, arquivos, sistemas operacionais e representação de dados |
+| III. Redes | Endereços, portas, protocolos e camadas, o caminho de uma requisição, pacotes e segurança de rede |
+| IV. Sistemas e identidade | Autenticação, criptografia, Windows, Linux e Active Directory |
+| V. Logs e telemetria | O que é um log, como interpretá-lo e como eventos viram alertas |
+| VI. Ameaças e vulnerabilidades | Como ataques acontecem, vulnerabilidades, inteligência de ameaças, caça a ameaças e casos reais |
+| VII. Ferramentas e detecção | SIEM, EDR, XDR, NDR, linguagens de consulta e engenharia de detecção |
+| VIII. Investigação e resposta | Método de investigação, raciocínio crítico, malware, forense e relatórios |
+| IX. Programação, nuvem e automação | Programação do zero, scripts de automação e segurança em nuvem |
+| X. Carreira e prática | Plano de estudo, níveis de um SOC, autoavaliação, laboratórios e estudo contínuo |
+| XI. Referência | Glossário, fontes oficiais e histórico de correções |
+
+## Como ler um capítulo
+
+Todo capítulo segue o mesmo desenho, para você saber onde encontrar cada coisa:
+
+- **A capa** mostra o **nível** do capítulo (de Fundamental a Especializado) e, em "Antes, leia", os capítulos que ele pressupõe. Se algum deles for novidade para você, comece por lá.
+- **"Em poucas palavras"** resume a ideia central em um ou dois parágrafos. Se você só tem um minuto, leia isso.
+- **O corpo** vai do conceito ao detalhe: primeiro o que é e que problema resolve, depois como funciona, com analogias e exemplos simples, e só então os exemplos técnicos e a relação com a segurança.
+- **Siglas destacadas** no texto, como SIEM, mostram o significado ao passar o mouse e levam ao [glossário](/referencia/glossario/) quando clicadas. Na primeira vez em que uma sigla importante aparece, o próprio texto a explica.
+- **Blocos de comando** vêm sempre acompanhados do que o comando resolve, o que cada parte significa, um exemplo de saída e como interpretá-la. Nada de copiar e colar sem entender.
+- **Seções de aprofundamento** trazem o detalhe técnico para quem já domina a base. Na primeira leitura, pode pulá-las sem perder o fio.
+- **Exercícios** no fim do capítulo verificam a compreensão. As respostas ficam escondidas: tente antes de abrir.
+- **Fontes** no fim apontam para a documentação oficial, RFCs e normas usadas.
+
+## A Hanabi Pay: um ambiente para o livro inteiro
+
+Os exemplos do grimório acontecem quase sempre dentro da mesma empresa fictícia, a **[Hanabi Pay](/comece-aqui/hanabi-pay/)**. Ela tem uma rede, servidores, pessoas, um SIEM, um EDR e conta na nuvem. Assim, o computador da Marina que aparece no capítulo de redes é o mesmo que gera os logs do capítulo de logs e que é investigado no capítulo de resposta a incidentes. Com o tempo, você passa a conhecer o ambiente como conheceria o da empresa onde trabalha.
 
 ## Como estudar e consultar
 
-- **Busque direto.** Use a busca (atalho `Ctrl` + `K`) para ir ao termo, protocolo, evento ou ferramenta que você precisa.
-- **Siga os links.** Os capítulos se conectam: de um evento do Windows você chega à técnica do ATT&CK e à consulta que a detecta.
-- **Vá às fontes.** Cada página aponta para a documentação oficial (NIST, MITRE, CISA, FIRST, OWASP, fornecedores). Use o Cyber Grimoire como mapa e as fontes como território.
-- **Pratique.** Consultas, regras e comandos foram escritos para serem executados num [laboratório](/carreira/laboratorios/). Os nomes de campo podem variar conforme o ambiente.
-- **Releia com outra pergunta.** Primeiro, "o que é isso?". Depois, "como eu detectaria isso?". Por fim, "como isso pode me enganar?" (falsos positivos e evasão).
+- **Siga a ordem na primeira vez.** Se você está começando, leia as partes na sequência. Cada uma usa o que a anterior ensinou.
+- **Busque direto quando precisar.** A busca (atalho `Ctrl` + `K`) leva ao termo, protocolo, evento ou ferramenta.
+- **Pratique.** Monte um [laboratório](/carreira/laboratorios/) e reproduza os exemplos. Ver a evidência acontecer fixa mais do que ler sobre ela.
+- **Vá às fontes.** Cada capítulo aponta para a documentação oficial. Use o grimório como mapa e as fontes como território.
+- **Releia com outra pergunta.** Primeiro, "o que é isso?". Depois, "como eu perceberia isso nos registros?". Por fim, "como isso pode me enganar?".
 
 :::caution[Uso ético]
-Todo o conteúdo tem foco defensivo. Técnicas de ataque aparecem para que possam ser reconhecidas e combatidas. Execute simulações apenas em laboratórios próprios ou em ambientes com autorização formal por escrito.
+Todo o conteúdo tem foco defensivo. Técnicas de ataque aparecem para que possam ser reconhecidas e combatidas. Execute testes apenas em laboratórios próprios ou em ambientes com autorização formal por escrito. Acessar sistemas sem autorização é crime no Brasil ([Lei nº 12.737/2012](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm)).
 :::
 
 ## Feito pela comunidade, para a comunidade
@@ -63,7 +81,7 @@ O Cyber Grimoire só existe porque pessoas compartilham o que sabem. **Contribui
 - **Correções:** um ID de evento errado, uma consulta que não roda, um link quebrado, um nome de produto desatualizado.
 - **Conteúdo novo:** técnicas, detecções, consultas comentadas, casos reais, laboratórios, ferramentas.
 - **Experiência prática:** falsos positivos que você já enfrentou, armadilhas de investigação, dicas de triagem.
-- **Didática:** explicações mais claras, exemplos melhores, novas perguntas de estudo.
+- **Didática:** explicações mais claras, exemplos melhores, novos exercícios. Se um trecho foi difícil de entender, isso também é uma contribuição valiosa: conte onde travou.
 
 **Como contribuir:**
 
@@ -93,4 +111,4 @@ Os combinados (citar fonte, testar o que publica, foco defensivo, nada de dados 
 
 ## Sobre a revisão do conteúdo
 
-O grimório nasceu de um rascunho que passou por revisão técnica antes da publicação. As correções feitas (IDs de evento, sintaxe de consultas, atribuição de casos, frameworks e certificações) estão listadas em [Notas de revisão](/referencia/notas-de-revisao/). Encontrou um erro? Ele deve ser corrigido: segurança se aprende melhor com fonte confiável.
+O grimório nasceu de um rascunho que passou por revisão técnica antes da publicação e, em dezembro de 2026, por uma revisão pedagógica que reorganizou o livro para quem está começando. As correções técnicas estão listadas em [Notas de revisão](/referencia/notas-de-revisao/). Encontrou um erro? Ele deve ser corrigido: segurança se aprende melhor com fonte confiável.

@@ -1,6 +1,7 @@
 ---
 title: Glossário
 description: As siglas e termos usados no Cyber Grimoire, explicados em linguagem simples. No texto dos capítulos, cada sigla destacada mostra o significado ao passar o mouse e leva até aqui.
+nivel: fundamental
 sidebar:
   order: 1
 ---

@@ -1,7 +1,7 @@
 ---
 // Capa de capítulo: cada página abre como o primeiro quadro de um episódio de webtoon.
 // Nos capítulos, a etiqueta leva de volta ao sumário da parte e mostra a posição.
-import { grimorio, qtdCapitulos } from '../grimorio';
+import { grimorio, qtdCapitulos, capitulosEmOrdem, NOME_NIVEL } from '../grimorio';
 import Hanja from './Hanja.astro';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -9,6 +9,11 @@ const secoes = await grimorio();
 const secao = secoes.find((s) => entry.id === s.dir || entry.id.startsWith(`${s.dir}/`));
 const ehIndice = secao && entry.id === secao.dir;
 const posicao = secao && !ehIndice ? secao.capitulos.findIndex((v) => v.id === entry.id) : -1;
+
+// Ficha do capítulo: nível e o que ler antes.
+const nivel = entry.data.nivel;
+const todos = await capitulosEmOrdem();
+const prerequisitos = (entry.data.prerequisitos ?? []).map((id) => todos.find((c) => c.id === id)).filter(Boolean);
 ---
 
 <header class="capa" style={secao ? `--c: ${secao.cor}` : undefined}>
@@ -34,9 +39,86 @@ const posicao = secao && !ehIndice ? secao.capitulos.findIndex((v) => v.id === e
 	}
 	<h1 id="_top">{entry.data.title}</h1>
 	{entry.data.description && <p class="sinopse">{entry.data.description}</p>}
+	{
+		(nivel || prerequisitos.length > 0) && (
+			<dl class="ficha">
+				{nivel && (
+					<div>
+						<dt>Nível</dt>
+						<dd>
+							<a class={`nivel nivel-${nivel}`} href="/comece-aqui/trilha/#niveis">
+								{NOME_NIVEL[nivel]}
+							</a>
+						</dd>
+					</div>
+				)}
+				{prerequisitos.length > 0 && (
+					<div>
+						<dt>Antes, leia</dt>
+						<dd class="prereqs">
+							{prerequisitos.map((p) => (
+								<a href={p!.href}>{p!.titulo}</a>
+							))}
+						</dd>
+					</div>
+				)}
+			</dl>
+		)
+	}
 </header>
 
 <style>
+	.ficha {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 1.6rem;
+		margin: 1.1rem 0 0;
+		max-width: 75%;
+	}
+	.ficha div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+	.ficha dt {
+		font: 700 0.7rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--texto);
+	}
+	.ficha dd {
+		margin: 0;
+	}
+	.ficha a {
+		font: 700 0.78rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+	.nivel {
+		padding: 0.12rem 0.55rem;
+		color: var(--noite);
+		background: var(--nv, var(--sys));
+	}
+	.nivel-fundamental { --nv: var(--menta); }
+	.nivel-basico { --nv: var(--sys); }
+	.nivel-intermediario { --nv: var(--ouro); }
+	.nivel-avancado { --nv: var(--rubi); }
+	.nivel-especializado { --nv: var(--violeta); }
+	.prereqs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.9rem;
+	}
+	.prereqs a {
+		color: var(--papel);
+		border-bottom: 1px solid color-mix(in srgb, var(--c, var(--sys)) 60%, transparent);
+	}
+	.prereqs a:hover {
+		color: #fff;
+		border-bottom-color: var(--c, var(--sys));
+	}
 	.capa {
 		--c: var(--sys);
 		position: relative;
@@ -124,7 +206,8 @@ const posicao = secao && !ehIndice ? secao.capitulos.findIndex((v) => v.id === e
 			padding: 1.6rem 1.1rem 1.3rem;
 		}
 		h1,
-		.sinopse {
+		.sinopse,
+		.ficha {
 			max-width: 100%;
 		}
 		.capa :global(.hanja) {

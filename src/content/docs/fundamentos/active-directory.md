@@ -1,8 +1,12 @@
 ---
 title: Active Directory e identidade
 description: "O Active Directory controla usuários, senhas e permissões na maioria das empresas que usam Windows, por isso é o alvo preferido dos atacantes. Veja como ele funciona (com Kerberos, NTLM, certificados e a versão em nuvem, o Entra ID), os abusos mais comuns e como detectá-los."
+nivel: avancado
+prerequisitos:
+  - fundamentos/windows
+  - fundamentos/criptografia
 sidebar:
-  order: 4
+  order: 5
 ---
 
 ## Active Directory

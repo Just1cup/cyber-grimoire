@@ -1,8 +1,12 @@
 ---
 title: Casos reais documentados
 description: "Quatro ataques reais contados passo a passo (o ataque à cadeia de software da SolarWinds, as falhas Log4Shell e ProxyLogon e o uso criminoso da ferramenta Sliver), para entender como invasões acontecem na prática e o que a defesa poderia ter visto, separando o que foi comprovado do que é suposição."
+nivel: avancado
+prerequisitos:
+  - ameacas/vulnerabilidades
+  - ameacas/threat-intel-e-hunting
 sidebar:
-  order: 3
+  order: 4
 ---
 
 Casos públicos ensinam padrões que se repetem. Ao estudar cada um, separe sempre **o que foi observado** (fato) do **que foi concluído a partir disso** (inferência). Fontes primárias recomendadas: avisos da CISA, relatórios dos fornecedores que investigaram e o [The DFIR Report](https://thedfirreport.com/).

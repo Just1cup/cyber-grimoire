@@ -1,6 +1,9 @@
 ---
 title: Automação no SOC
 description: "Pequenos scripts poupam horas de trabalho repetitivo. Exemplos prontos e explicados em Python, PowerShell e Bash, com expressões regulares, chamadas de API e Git, para automatizar tarefas comuns do analista."
+nivel: intermediario
+prerequisitos:
+  - nuvem-automacao/programacao
 sidebar:
   order: 2
 ---

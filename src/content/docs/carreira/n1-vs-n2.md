@@ -1,6 +1,9 @@
 ---
 title: Matriz de competências N1 vs N2
 description: "Num SOC, o analista N1 faz a primeira triagem dos alertas e o N2 aprofunda a investigação. Esta página compara, competência por competência, o que se espera de cada nível."
+nivel: basico
+prerequisitos:
+  - carreira/roadmap
 sidebar:
   order: 2
 ---

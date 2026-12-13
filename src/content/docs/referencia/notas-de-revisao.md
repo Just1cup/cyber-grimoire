@@ -1,6 +1,7 @@
 ---
 title: Notas de revisão
 description: "A lista de correções técnicas feitas no texto original antes da publicação, para mostrar com transparência o que mudou e por quê."
+nivel: basico
 sidebar:
   order: 4
 ---

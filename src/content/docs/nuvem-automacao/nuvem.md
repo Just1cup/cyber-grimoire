@@ -1,8 +1,12 @@
 ---
 title: Segurança em nuvem e ambientes modernos
 description: "Na nuvem, quase tudo é feito por API e fica registrado em logs de auditoria. Veja onde ficam esses registros na AWS, no Azure, no Google Cloud, no Microsoft 365 e no Kubernetes, e quais ataques são mais comuns em cada ambiente, incluindo pipelines de CI/CD e aplicações SaaS."
+nivel: avancado
+prerequisitos:
+  - fundamentos/identidade-e-autenticacao
+  - logs/logs-e-telemetria
 sidebar:
-  order: 1
+  order: 3
 ---
 
 Na nuvem, **identidade é o novo perímetro**: a maioria dos incidentes começa com credencial ou token roubado e com permissões excessivas, não com exploração de servidor.

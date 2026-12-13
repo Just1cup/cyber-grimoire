@@ -1,6 +1,10 @@
 ---
 title: Laboratórios práticos
 description: "Como montar um ambiente seguro para praticar detecção e investigação sem risco, com roteiros prontos e o cenário de uma empresa fictícia (Hanabi Pay) para treinar como num caso real."
+nivel: intermediario
+prerequisitos:
+  - deteccao/panorama
+  - investigacao/metodologia
 sidebar:
   order: 4
 ---

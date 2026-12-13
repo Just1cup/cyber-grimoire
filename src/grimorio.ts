@@ -3,11 +3,31 @@
 import { getCollection } from 'astro:content';
 import { secoes } from './site.mjs';
 
+export type Nivel = 'fundamental' | 'basico' | 'intermediario' | 'avancado' | 'especializado';
+
+export const NOME_NIVEL: Record<Nivel, string> = {
+	fundamental: 'Fundamental',
+	basico: 'Básico',
+	intermediario: 'Intermediário',
+	avancado: 'Avançado',
+	especializado: 'Especializado',
+};
+
+export const OBJETIVO_NIVEL: Record<Nivel, string> = {
+	fundamental: 'Compreender conceitos, termos e princípios básicos.',
+	basico: 'Entender como as tecnologias funcionam e fazer operações simples.',
+	intermediario: 'Relacionar conhecimentos, interpretar evidências e investigar comportamentos.',
+	avancado: 'Investigar cenários complexos, criar detecções e entender particularidades técnicas.',
+	especializado: 'Explorar implementações internas, limitações e técnicas especializadas.',
+};
+
 export interface Capitulo {
 	id: string;
 	href: string;
 	titulo: string;
 	descricao?: string;
+	nivel?: Nivel;
+	prerequisitos: string[];
 }
 
 export type Parte = (typeof secoes)[number] & {
@@ -35,6 +55,8 @@ export async function grimorio(): Promise<Parte[]> {
 				href: `/${d.id}/`,
 				titulo: d.data.sidebar?.label ?? d.data.title,
 				descricao: d.data.description,
+				nivel: d.data.nivel,
+				prerequisitos: d.data.prerequisitos ?? [],
 			})),
 	}));
 }
@@ -50,3 +72,9 @@ export function romano(n: number): string {
 }
 
 export const qtdCapitulos = (n: number) => `${n} ${n === 1 ? 'capítulo' : 'capítulos'}`;
+
+/** Todos os capítulos do livro, na ordem de leitura, com a parte de cada um. */
+export async function capitulosEmOrdem() {
+	const partes = await grimorio();
+	return partes.flatMap((parte) => parte.capitulos.map((cap, i) => ({ ...cap, parte, numero: i + 1 })));
+}

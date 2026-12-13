@@ -1,8 +1,11 @@
 ---
 title: Autoavaliação de prontidão
 description: "Um teste para medir o que você já sabe: dê uma nota de 0 a 5 para cada competência e responda perguntas práticas, com respostas comentadas, para descobrir onde focar o estudo."
+nivel: basico
+prerequisitos:
+  - carreira/n1-vs-n2
 sidebar:
-  order: 2
+  order: 3
 ---
 
 ## Escala

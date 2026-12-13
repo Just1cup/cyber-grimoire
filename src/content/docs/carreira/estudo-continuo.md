@@ -1,8 +1,9 @@
 ---
 title: Estudo contínuo e certificações
 description: "Onde continuar aprendendo depois daqui: boletins oficiais de segurança, blogs de pesquisa, comunidades, plataformas de treino com laboratórios e as certificações que mais pesam para quem trabalha num SOC."
+nivel: basico
 sidebar:
-  order: 3
+  order: 5
 ---
 
 ## Boletins e fontes oficiais

@@ -1,6 +1,10 @@
 ---
 title: Engenharia de detecção e tuning
 description: "Uma detecção é a regra que faz o SIEM ou o EDR gerar um alerta quando algo suspeito acontece. Aqui você vê o ciclo completo: ter a ideia, escrever, testar, reduzir alarmes falsos, medir a qualidade e versionar as regras como código."
+nivel: avancado
+prerequisitos:
+  - deteccao/linguagens-de-consulta
+  - ameacas/threat-intel-e-hunting
 sidebar:
   order: 4
 ---

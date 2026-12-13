@@ -1,6 +1,10 @@
 ---
 title: Metodologia de investigação de incidentes
 description: "O passo a passo para investigar um incidente de segurança, com base no guia oficial do NIST (SP 800-61r3): da triagem do alerta às hipóteses, ao tamanho do estrago, à coleta de evidências e à causa raiz."
+nivel: intermediario
+prerequisitos:
+  - comece-aqui/pensar-como-investigador
+  - logs/do-log-ao-alerta
 sidebar:
   order: 1
 ---
