@@ -191,12 +191,12 @@ O **WHOIS** é o serviço tradicional para consultar quem é responsável por um
 **Problema:** descobrir a quem pertence um IP.
 
 ```bash
-curl -s https://rdap.org/ip/8.8.8.8 | jq '{handle, name, startAddress, endAddress, type}'
+curl -sL https://rdap.org/ip/8.8.8.8 | jq '{handle, name, startAddress, endAddress, type}'
 ```
 
 | Parte | Significado |
 |---|---|
-| `curl -s URL` | Faz o pedido HTTP; `-s` (_silent_) esconde a barra de progresso |
+| `curl -sL URL` | Faz o pedido HTTP; `-s` (_silent_) esconde a barra de progresso; `-L` segue redirecionamentos. Sem o `-L`, o `curl` para na resposta de redirecionamento (código 302) e o `jq` não recebe nada |
 | `https://rdap.org/ip/8.8.8.8` | Serviço que redireciona a consulta ao registro regional responsável pelo IP |
 | `\| jq '{...}'` | O `jq` processa JSON; aqui, monta um objeto só com os campos escolhidos |
 

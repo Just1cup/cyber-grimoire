@@ -145,6 +145,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 | Contas de serviço | `svc_backup` (backup, com SPN), `svc_sql` (SQL01) |
 | Linha do tempo HP-01 | 18/11/2026 (UTC): 15:41 e-mail com link `login-microsoftonline.example`; 15:46 Marina digita credenciais (AitM); 15:47 login do atacante com cookie de `203.0.113.45` (Amsterdã, NL), MFA cumprido; 17:50 regra de caixa de correio encaminhando "pagamento" para fora |
 | Linha do tempo HP-02 | 07/12/2026 23:58 UTC: `rafael.lima` em `HNB-IT-07` (`10.20.30.7`) pede tickets RC4 (0x17) para 37 SPNs em 2 min (4769 no DC01); 08/12 madrugada: quebra offline da senha da `svc_backup` (inferida); 08/12 03:10–03:40: `svc_backup` faz logon tipo 3 em 12 servidores a partir de `10.20.30.7`. Acesso inicial: 03/12 14:15 UTC, `.zip` de link em e-mail; 14:22 primeiro `RuntimeBroker.exe` falso em `AppData\Local\Temp` (C2 `192.0.2.200`, ~60 s). 08/12 03:25 e 03:31: serviços novos em 2 servidores. Caçada 08/12 12:10 UTC (9h10 BRT); contenção 13:05 UTC (10h05 BRT). `svc_scanner` (`10.20.20.70`) é RC4 legítimo, exceção documentada |
+| Linha do tempo HP-03 | 10/12/2026 UTC, região sa-east-1, conta AWS 111122223333: chave do IAM user `deploy-relatorios` (vazada 3 dias antes no repositório público de um fornecedor; tinha `s3:*`) usada de `203.0.113.90` com aws-cli: 18:19 ListBuckets, 18:20 GetBucketPolicy, 18:21 DeletePublicAccessBlock, 18:22:41 PutBucketPolicy `Principal:*`; 18:23 GuardDuty; 18:26–18:41 312 GetObject anônimos de `192.0.2.150` (data events ligados); 18:44 contenção |
 | Casos | HP-01 Fatura urgente (BEC/AitM) · HP-02 Serviço barulhento (Kerberoasting) · HP-03 Bucket esquecido (nuvem) |
 
 ---
@@ -162,7 +163,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Parte VI — Ameaças e vulnerabilidades (como-ataques-acontecem novo; vulnerabilidades, threat intel e casos reais reescritos; Colonial Pipeline adicionado)
 - [x] Parte VII — Ferramentas e detecção (panorama com o SOC e o HP-02 visto por cada ferramenta; plataformas; consultas linha a linha com HP-02 em SPL, KQL e ES|QL e regex do zero; engenharia de detecção com a regra de encaminhamento do HP-01)
 - [x] Parte VIII — Investigação e resposta (metodologia com HP-02 do alerta ao encerramento e obrigações ANPD/BCB; ACH completa e Diamond Model; DFIR do falso RuntimeBroker; relatório do HP-02)
-- [ ] Parte IX — Nuvem e automação
+- [x] Parte IX — Nuvem e automação (automação com API do zero, scripts testados, playbook de phishing e segurança da automação; nuvem com responsabilidade compartilhada, plano de controle/dados, CloudTrail dissecado e HP-03 investigado)
 - [ ] Parte X — Carreira e prática
 - [ ] Parte XI — Referência (glossário ampliado)
 - [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste
