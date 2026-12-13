@@ -1,0 +1,21 @@
+# Gatilho da verificação de requisitos dos PRs.
+#
+# Roda no contexto do PR (inclusive de forks), sem permissão nenhuma e sem tocar no
+# código. Só existe para disparar o workflow "Requisitos" (workflow_run), que roda a
+# partir do branch main com permissão para rotular, comentar e publicar o status.
+# Se um PR alterar ou apagar este arquivo, o status exigido nunca é publicado e o
+# merge continua bloqueado.
+name: Requisitos (gatilho)
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  gatilho:
+    name: Disparar verificação de requisitos
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Verificação de requisitos disparada para o PR #${{ github.event.pull_request.number }}."
