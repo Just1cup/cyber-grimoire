@@ -1,0 +1,44 @@
+---
+title: Autoavaliação de prontidão
+description: "Um teste interativo para medir o que você já sabe: dê uma nota de 0 a 5 para cada competência e responda perguntas práticas; o resultado, com onde focar o estudo, aparece na hora e fica salvo no seu navegador."
+nivel: basico
+prerequisitos:
+  - carreira/n1-vs-n2
+sidebar:
+  order: 3
+---
+
+import Autoavaliacao from '../../../components/Autoavaliacao.astro';
+
+**Em poucas palavras:** estudar sem medir é andar sem mapa. Esta autoavaliação tem duas partes: uma **nota de 0 a 5** para cada competência da [matriz N1 vs N2](/carreira/n1-vs-n2/) e **perguntas de verificação** de múltipla escolha, em dois blocos: um para quem está terminando a base deste livro e outro para quem já trabalha num SOC. Você responde aqui mesmo: a correção aparece na hora, com a resposta comentada e o capítulo para revisar, e o resultado (média, prioridades, acertos e histórico) é calculado e guardado automaticamente neste navegador. Faça agora e repita ao fim de cada fase do [roadmap](/carreira/roadmap/).
+
+## Escala
+
+| Nota | Significado | Exemplo (CVSS/EPSS) |
+|---|---|---|
+| 0 | Nunca vi | "Não sei o que é CVSS." |
+| 1 | Conheço o termo | "Sei que CVSS é uma nota de severidade." |
+| 2 | Entendo o conceito | "Sei ler o vetor CVSS de uma CVE." |
+| 3 | Aplico com apoio | "Priorizo vulnerabilidades com CVSS e consulto o KEV." |
+| 4 | Aplico com autonomia | "Priorizo combinando KEV, EPSS, CVSS e contexto do ativo." |
+| 5 | Ensino e melhoro o processo | "Defini o critério de priorização que o time usa." |
+
+Notas até 2 viram prioridade; a meta de um N2 é 3 ou mais em todas e 4 ou mais nas competências centrais do seu SOC.
+
+<Autoavaliacao />
+
+## Exercício prático
+
+Pegue um alerta real já encerrado no seu SOC (ou um caso do [The DFIR Report](https://thedfirreport.com/)) e escreva, em uma página: hipóteses consideradas, evidências usadas, conclusão com nível de confiança e uma melhoria proposta (regra, tuning ou log que faltou). Peça para um analista sênior avaliar com esta rubrica:
+
+| Critério | 0 | 1 | 2 |
+|---|---|---|---|
+| Hipóteses | Uma só | Duas, sem diferenciação | Concorrentes, com evidências que as diferenciam |
+| Evidências | Afirmações sem fonte | Fontes citadas | Fontes citadas, com limitações reconhecidas |
+| Conclusão | Vaga | Clara | Clara e com nível de confiança |
+| Melhoria | Nenhuma | Genérica | Acionável e específica |
+
+## Fontes
+
+- NIST. [NICE Framework (SP 800-181 Rev. 1)](https://csrc.nist.gov/pubs/sp/800/181/r1/final), 2020.
+- As fontes de cada resposta estão nos capítulos indicados.

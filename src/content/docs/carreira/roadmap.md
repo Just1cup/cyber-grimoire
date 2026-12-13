@@ -100,7 +100,7 @@ Ajuste a ordem conforme o risco e as ferramentas da sua organização. Revise o 
 ## Para fazer
 
 1. Escolha a fase em que você está e escreva, em uma frase, a entrega que vai produzir no próximo mês.
-2. Faça a [autoavaliação](/carreira/autoavaliacao/) agora e repita no fim de cada fase. Guarde as notas para ver a evolução.
+2. Faça a [autoavaliação](/carreira/autoavaliacao/) agora e repita no fim de cada fase. O histórico fica salvo no seu navegador, para você ver a evolução.
 3. Se você está na Fase 0, monte hoje uma pasta (ou repositório) para o portfólio e coloque nela a primeira entrega, mesmo pequena.
 
 ## Fontes

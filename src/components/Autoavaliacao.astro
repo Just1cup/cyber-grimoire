@@ -1,0 +1,934 @@
+---
+// Autoavaliação interativa: notas de 0 a 5 por competência e perguntas de múltipla escolha
+// com correção imediata. O resultado é calculado no navegador e salvo no localStorage
+// (nada sai do aparelho). Sem JavaScript, as perguntas continuam legíveis, com a resposta
+// comentada em <details>.
+import { ESCALA, COMPETENCIAS, BLOCOS } from '../autoavaliacao';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fmt = (s: string) =>
+	esc(s)
+		.replace(/`([^`]+)`/g, '<code>$1</code>')
+		.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+const LETRAS = ['a', 'b', 'c', 'd'];
+---
+
+<div class="aa not-content" data-autoavaliacao>
+	<p class="aa-privado">
+		<span aria-hidden="true">🔒</span> Suas respostas ficam salvas <strong>só neste navegador</strong>, para você
+		acompanhar a evolução. Nada é enviado para lugar nenhum.
+		<noscript><br />O cálculo automático do resultado precisa de JavaScript; sem ele, use a resposta comentada de cada pergunta.</noscript>
+	</p>
+
+	<!-- ====================================================== Parte 1: notas -->
+	<section class="aa-parte" aria-labelledby="aa-notas">
+		<h2 id="aa-notas">1. Dê uma nota a cada competência</h2>
+		<p class="aa-intro">
+			Use a escala acima. Toque em <strong>ver o esperado</strong> para comparar com a matriz, e marque como
+			<strong>central</strong> o que mais pesa no seu SOC (a meta de um N2 é 4 ou mais nessas).
+		</p>
+		<ol class="aa-comp">
+			{
+				COMPETENCIAS.map((c) => (
+					<li data-comp={c.id}>
+						<fieldset>
+							<legend>{c.nome}</legend>
+							<div class="aa-notas" role="radiogroup" aria-label={`Nota para ${c.nome}`}>
+								{ESCALA.map((e) => (
+									<label title={e.nome}>
+										<input type="radio" name={`nota-${c.id}`} value={e.nota} />
+										<span>{e.nota}</span>
+									</label>
+								))}
+							</div>
+							<span class="aa-nome-nota" aria-live="polite" />
+							<label class="aa-central">
+								<input type="checkbox" name={`central-${c.id}`} /> central
+							</label>
+						</fieldset>
+						<details class="aa-esperado">
+							<summary>ver o esperado</summary>
+							<dl>
+								<dt>Iniciante</dt>
+								<dd>{c.iniciante}</dd>
+								<dt>N1</dt>
+								<dd>{c.n1}</dd>
+								<dt>N2</dt>
+								<dd>{c.n2}</dd>
+							</dl>
+						</details>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<!-- ====================================================== Parte 2: perguntas -->
+	{
+		BLOCOS.map((b, ib) => (
+			<section class="aa-parte" aria-labelledby={`aa-${b.id}`} data-bloco={b.id}>
+				<h2 id={`aa-${b.id}`}>
+					{ib + 2}. {b.titulo.replace('Perguntas de verificação: ', 'Perguntas: ')}
+				</h2>
+				<p class="aa-intro">
+					{b.para} Escolha uma alternativa: a correção e a resposta comentada aparecem na hora.
+				</p>
+				<p class="aa-placar" aria-live="polite" data-placar={b.id} />
+				<ol class="aa-perguntas">
+					{b.perguntas.map((p) => (
+						<li data-pergunta={p.id} data-correta={p.correta}>
+							<fieldset>
+								<legend>
+									<span class="aa-rot">{p.rotulo}</span> <span set:html={fmt(p.enunciado)} />
+								</legend>
+								<div class="aa-opcoes">
+									{p.opcoes.map((o, i) => (
+										<label>
+											<input type="radio" name={p.id} value={i} />
+											<span class="aa-letra">{LETRAS[i]}</span>
+											<span set:html={fmt(o)} />
+										</label>
+									))}
+								</div>
+							</fieldset>
+							<p class="aa-veredito" aria-live="polite" />
+							<details class="aa-comentario">
+								<summary>Resposta comentada</summary>
+								<p set:html={fmt(p.comentario)} />
+								<p>
+									Revise: <a href={p.revisar.href}>{p.revisar.titulo}</a>.
+								</p>
+							</details>
+						</li>
+					))}
+				</ol>
+				<button type="button" class="aa-botao" data-refazer={b.id}>
+					Refazer este bloco
+				</button>
+			</section>
+		))
+	}
+
+	<!-- ====================================================== Resultado -->
+	<section class="aa-parte aa-resultado" aria-labelledby="aa-resultado" data-resultado>
+		<h2 id="aa-resultado">Seu resultado</h2>
+		<p class="aa-vazio" data-vazio>Dê notas ou responda às perguntas: o resultado aparece aqui na hora.</p>
+		<div class="aa-blocos-res" data-cheio hidden>
+			<div class="aa-placas">
+				<div class="aa-placa">
+					<span class="aa-placa-rot">Média das notas</span>
+					<span class="aa-placa-num" data-media>—</span>
+					<span class="aa-placa-sub" data-media-sub></span>
+				</div>
+				<div class="aa-placa">
+					<span class="aa-placa-rot">Perguntas: base</span>
+					<span class="aa-placa-num" data-res="base">—</span>
+					<span class="aa-placa-sub" data-res-sub="base"></span>
+				</div>
+				<div class="aa-placa">
+					<span class="aa-placa-rot">Perguntas: SOC</span>
+					<span class="aa-placa-num" data-res="soc">—</span>
+					<span class="aa-placa-sub" data-res-sub="soc"></span>
+				</div>
+			</div>
+
+			<p class="aa-meta" data-meta></p>
+
+			<h3>Notas por competência</h3>
+			<ul class="aa-barras" data-barras>
+				{
+					COMPETENCIAS.map((c) => (
+						<li data-barra={c.id}>
+							<span class="aa-barra-nome">{c.nome}</span>
+							<span class="aa-barra-trilho" aria-hidden="true">
+								<span class="aa-barra-valor" />
+							</span>
+							<span class="aa-barra-num">—</span>
+						</li>
+					))
+				}
+			</ul>
+
+			<h3>Onde focar agora</h3>
+			<ul class="aa-foco" data-foco></ul>
+
+			<h3>Seu histórico</h3>
+			<p class="aa-intro">
+				Cada tentativa fica registrada aqui. Repita ao fim de cada fase do <a href="/carreira/roadmap/">roadmap</a> e
+				compare.
+			</p>
+			<div class="aa-tabela">
+				<table>
+					<thead>
+						<tr><th scope="col">Data</th><th scope="col">Média</th><th scope="col">Base</th><th scope="col">SOC</th><th scope="col">Prioridades</th></tr>
+					</thead>
+					<tbody data-historico></tbody>
+				</table>
+			</div>
+		</div>
+		<div class="aa-acoes">
+			<button type="button" class="aa-botao" data-nova>Começar uma nova tentativa</button>
+			<button type="button" class="aa-botao aa-perigo" data-apagar>Apagar meus dados</button>
+		</div>
+	</section>
+</div>
+
+<script>
+	import { ESCALA, COMPETENCIAS, BLOCOS } from '../autoavaliacao';
+
+	type Tentativa = { id: number; notas: Record<string, number>; centrais: string[]; respostas: Record<string, number> };
+	type Registro = { id: number; data: string; media: number | null; avaliadas: number; base: [number, number]; soc: [number, number]; prioridades: number };
+	type Estado = { v: 1; atual: Tentativa; historico: Registro[] };
+
+	const CHAVE = 'grimorio:autoavaliacao:v1';
+	const nova = (): Tentativa => ({ id: Date.now(), notas: {}, centrais: [], respostas: {} });
+
+	function ler(): Estado {
+		try {
+			const e = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+			if (e && e.v === 1 && e.atual) return e;
+		} catch {}
+		return { v: 1, atual: nova(), historico: [] };
+	}
+	function gravar(e: Estado) {
+		try {
+			localStorage.setItem(CHAVE, JSON.stringify(e));
+		} catch {}
+	}
+
+	const raiz = document.querySelector<HTMLElement>('[data-autoavaliacao]');
+	if (raiz) {
+		let estado = ler();
+		const $ = <T extends Element = HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
+		const $$ = <T extends Element = HTMLElement>(s: string) => [...raiz.querySelectorAll<T>(s)];
+		const perguntas = BLOCOS.flatMap((b) => b.perguntas.map((p) => ({ ...p, bloco: b.id })));
+		const virgula = (v: number) => v.toFixed(1).replace('.', ',');
+
+		// ---------------------------------------------------------------- cálculo
+		function calcular(t: Tentativa) {
+			const avaliadas = COMPETENCIAS.filter((c) => t.notas[c.id] !== undefined);
+			const media = avaliadas.length ? avaliadas.reduce((s, c) => s + t.notas[c.id], 0) / avaliadas.length : null;
+			const prioridades = avaliadas.filter((c) => t.notas[c.id] <= 2);
+			const abaixo3 = avaliadas.filter((c) => t.notas[c.id] < 3).length + (COMPETENCIAS.length - avaliadas.length);
+			const centraisAbaixo4 = t.centrais.filter((id) => (t.notas[id] ?? -1) < 4).length;
+			const placar = (bloco: string): [number, number, number] => {
+				const ps = perguntas.filter((p) => p.bloco === bloco);
+				const resp = ps.filter((p) => t.respostas[p.id] !== undefined);
+				return [resp.filter((p) => t.respostas[p.id] === p.correta).length, resp.length, ps.length];
+			};
+			const erradas = perguntas.filter((p) => t.respostas[p.id] !== undefined && t.respostas[p.id] !== p.correta);
+			return { avaliadas, media, prioridades, abaixo3, centraisAbaixo4, base: placar('base'), soc: placar('soc'), erradas };
+		}
+
+		// ---------------------------------------------------------------- registro automático
+		function registrar() {
+			const t = estado.atual;
+			const r = calcular(t);
+			const temAlgo = r.avaliadas.length || r.base[1] || r.soc[1];
+			estado.historico = estado.historico.filter((h) => h.id !== t.id);
+			if (temAlgo) {
+				const d = new Date(t.id);
+				estado.historico.push({
+					id: t.id,
+					data: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`,
+					media: r.media,
+					avaliadas: r.avaliadas.length,
+					base: [r.base[0], r.base[1]],
+					soc: [r.soc[0], r.soc[1]],
+					prioridades: r.prioridades.length,
+				});
+				estado.historico.sort((a, b) => a.id - b.id);
+			}
+			gravar(estado);
+		}
+
+		// ---------------------------------------------------------------- interface
+		function marcarPergunta(li: HTMLElement, escolha: number | undefined) {
+			const correta = Number(li.dataset.correta);
+			const inputs = [...li.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+			const veredito = li.querySelector<HTMLElement>('.aa-veredito')!;
+			const comentario = li.querySelector<HTMLDetailsElement>('.aa-comentario')!;
+			li.classList.remove('aa-certa', 'aa-errada');
+			inputs.forEach((inp) => {
+				const lab = inp.closest('label')!;
+				lab.classList.remove('aa-op-certa', 'aa-op-errada');
+				inp.disabled = escolha !== undefined;
+				inp.checked = Number(inp.value) === escolha;
+				if (escolha !== undefined && Number(inp.value) === correta) lab.classList.add('aa-op-certa');
+				if (escolha !== undefined && Number(inp.value) === escolha && escolha !== correta) lab.classList.add('aa-op-errada');
+			});
+			if (escolha === undefined) {
+				veredito.textContent = '';
+				comentario.open = false;
+				return;
+			}
+			const certo = escolha === correta;
+			li.classList.add(certo ? 'aa-certa' : 'aa-errada');
+			veredito.textContent = certo ? '✓ Acertou.' : `✗ Não é essa. A certa é a alternativa ${'abcd'[correta]}.`;
+			comentario.open = true;
+		}
+
+		function pintar() {
+			const t = estado.atual;
+			// notas
+			for (const c of COMPETENCIAS) {
+				const li = $(`[data-comp="${c.id}"]`);
+				const n = t.notas[c.id];
+				li.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((i) => (i.checked = Number(i.value) === n));
+				li.querySelector<HTMLInputElement>('input[type=checkbox]')!.checked = t.centrais.includes(c.id);
+				li.querySelector('.aa-nome-nota')!.textContent = n === undefined ? '' : ESCALA[n].nome;
+			}
+			// perguntas
+			for (const p of perguntas) marcarPergunta($(`[data-pergunta="${p.id}"]`), t.respostas[p.id]);
+			resultado();
+		}
+
+		function resultado() {
+			const t = estado.atual;
+			const r = calcular(t);
+			const temAlgo = r.avaliadas.length || r.base[1] || r.soc[1];
+			$('[data-vazio]').hidden = !!temAlgo;
+			$('[data-cheio]').hidden = !temAlgo;
+
+			for (const b of ['base', 'soc'] as const) {
+				const [ac, resp, tot] = r[b];
+				$(`[data-placar="${b}"]`).textContent = resp ? `${ac} de ${resp} respondidas certas · faltam ${tot - resp}` : `${tot} perguntas`;
+				$(`[data-res="${b}"]`).textContent = resp ? `${ac}/${resp}` : '—';
+				$(`[data-res-sub="${b}"]`).textContent = resp ? `${Math.round((ac / resp) * 100)}% de acerto · ${resp} de ${tot} respondidas` : 'nenhuma respondida';
+			}
+
+			const anterior = estado.historico.filter((h) => h.id < t.id && h.media !== null).at(-1);
+			$('[data-media]').textContent = r.media === null ? '—' : virgula(r.media);
+			let sub = `${r.avaliadas.length} de ${COMPETENCIAS.length} avaliadas`;
+			if (r.media !== null && anterior?.media != null) {
+				const d = r.media - anterior.media;
+				sub += ` · ${d >= 0 ? '+' : '−'}${virgula(Math.abs(d))} desde ${anterior.data}`;
+			}
+			$('[data-media-sub]').textContent = sub;
+
+			// meta N2
+			const meta = $('[data-meta]');
+			if (!r.avaliadas.length) meta.textContent = '';
+			else if (!r.abaixo3 && !r.centraisAbaixo4) meta.textContent = '★ Meta de N2 atingida: 3 ou mais em todas as competências e 4 ou mais nas centrais.';
+			else {
+				const partes = [];
+				if (r.abaixo3) partes.push(`${r.abaixo3} ${r.abaixo3 === 1 ? 'competência' : 'competências'} abaixo de 3${r.avaliadas.length < COMPETENCIAS.length ? ' (contando as sem nota)' : ''}`);
+				if (r.centraisAbaixo4) partes.push(`${r.centraisAbaixo4} ${r.centraisAbaixo4 === 1 ? 'central' : 'centrais'} abaixo de 4`);
+				meta.textContent = `Para a meta de N2 faltam: ${partes.join(' e ')}.`;
+			}
+
+			// barras
+			for (const c of COMPETENCIAS) {
+				const li = $(`[data-barra="${c.id}"]`);
+				const n = t.notas[c.id];
+				li.querySelector<HTMLElement>('.aa-barra-valor')!.style.width = n === undefined ? '0' : `${(n / 5) * 100}%`;
+				li.querySelector('.aa-barra-num')!.textContent = n === undefined ? '—' : `${n}`;
+				li.classList.toggle('aa-prioridade', n !== undefined && n <= 2);
+				li.classList.toggle('aa-sem', n === undefined);
+				li.title = n === undefined ? 'sem nota' : `${n} · ${ESCALA[n].nome}${n <= 2 ? ' · prioridade' : ''}`;
+			}
+
+			// foco: competências com nota até 2 e capítulos das perguntas erradas, sem repetir capítulo
+			const foco = new Map<string, { titulo: string; motivos: string[] }>();
+			const add = (href: string, titulo: string, motivo: string) => {
+				const chave = href.split('#')[0];
+				if (!foco.has(chave)) foco.set(chave, { titulo, motivos: [] });
+				foco.get(chave)!.motivos.push(motivo);
+			};
+			for (const c of r.prioridades) add(c.revisar.href, c.revisar.titulo, `nota ${t.notas[c.id]} em ${c.nome}`);
+			for (const p of r.erradas) add(p.revisar.href, p.revisar.titulo, `errou a pergunta ${p.rotulo}`);
+			const ul = $('[data-foco]');
+			ul.replaceChildren();
+			if (!foco.size) {
+				const li = document.createElement('li');
+				li.className = 'aa-foco-ok';
+				li.textContent = r.avaliadas.length || r.base[1] || r.soc[1] ? 'Nenhuma prioridade por enquanto: nenhuma nota até 2 e nenhuma pergunta errada.' : '';
+				ul.append(li);
+			}
+			for (const [href, { titulo, motivos }] of foco) {
+				const li = document.createElement('li');
+				const a = document.createElement('a');
+				a.href = href;
+				a.textContent = titulo;
+				const m = document.createElement('span');
+				m.textContent = motivos.join(' · ');
+				li.append(a, m);
+				ul.append(li);
+			}
+
+			// histórico
+			const tb = $('[data-historico]');
+			tb.replaceChildren();
+			for (const h of [...estado.historico].reverse()) {
+				const tr = document.createElement('tr');
+				if (h.id === t.id) tr.className = 'aa-atual';
+				const celulas = [
+					h.data + (h.id === t.id ? ' (atual)' : ''),
+					h.media === null ? '—' : `${virgula(h.media)} (${h.avaliadas}/${COMPETENCIAS.length})`,
+					h.base[1] ? `${h.base[0]}/${h.base[1]}` : '—',
+					h.soc[1] ? `${h.soc[0]}/${h.soc[1]}` : '—',
+					h.avaliadas ? String(h.prioridades) : '—',
+				];
+				for (const c of celulas) {
+					const td = document.createElement('td');
+					td.textContent = c;
+					tr.append(td);
+				}
+				tb.append(tr);
+			}
+		}
+
+		const mudou = () => {
+			registrar();
+			resultado();
+		};
+
+		// ---------------------------------------------------------------- eventos
+		raiz.addEventListener('change', (ev) => {
+			const inp = ev.target as HTMLInputElement;
+			const t = estado.atual;
+			if (inp.name.startsWith('nota-')) {
+				const id = inp.name.slice(5);
+				t.notas[id] = Number(inp.value);
+				$(`[data-comp="${id}"] .aa-nome-nota`).textContent = ESCALA[Number(inp.value)].nome;
+			} else if (inp.name.startsWith('central-')) {
+				const id = inp.name.slice(8);
+				t.centrais = inp.checked ? [...new Set([...t.centrais, id])] : t.centrais.filter((c) => c !== id);
+			} else {
+				const p = perguntas.find((q) => q.id === inp.name);
+				if (!p || t.respostas[p.id] !== undefined) return;
+				t.respostas[p.id] = Number(inp.value);
+				marcarPergunta($(`[data-pergunta="${p.id}"]`), t.respostas[p.id]);
+			}
+			mudou();
+		});
+
+		$$('[data-refazer]').forEach((b) =>
+			b.addEventListener('click', () => {
+				for (const p of perguntas.filter((q) => q.bloco === b.dataset.refazer)) {
+					delete estado.atual.respostas[p.id];
+					marcarPergunta($(`[data-pergunta="${p.id}"]`), undefined);
+				}
+				mudou();
+				$(`[data-pergunta="${perguntas.find((q) => q.bloco === b.dataset.refazer)!.id}"]`).scrollIntoView({ block: 'center' });
+			}),
+		);
+
+		$('[data-nova]').addEventListener('click', () => {
+			if (!confirm('Começar uma nova tentativa? A atual continua guardada no histórico.')) return;
+			estado.atual = nova();
+			gravar(estado);
+			pintar();
+			$('#aa-notas').scrollIntoView();
+		});
+
+		$('[data-apagar]').addEventListener('click', () => {
+			if (!confirm('Apagar todas as suas notas, respostas e o histórico deste navegador?')) return;
+			try {
+				localStorage.removeItem(CHAVE);
+			} catch {}
+			estado = { v: 1, atual: nova(), historico: [] };
+			pintar();
+		});
+
+		pintar();
+	}
+</script>
+
+<style is:global>
+	.aa {
+		--linha: #4cc9ff26;
+	}
+	.aa-privado {
+		margin: 1.5rem 0 0;
+		padding: 0.7rem 0.9rem;
+		font-size: 0.92rem;
+		color: var(--texto);
+		background: #0b1024;
+		border-inline-start: 3px solid var(--menta);
+	}
+	.aa-parte {
+		margin-top: 2.6rem;
+	}
+	.aa h2 {
+		margin: 0 0 0.4rem;
+		font: 700 1.45rem 'Chakra Petch', sans-serif;
+		color: #fff;
+	}
+	.aa h3 {
+		margin: 1.8rem 0 0.6rem;
+		font: 700 1.05rem 'Chakra Petch', sans-serif;
+		color: #fff;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.aa-intro {
+		margin: 0 0 1rem;
+		color: var(--texto);
+	}
+	.aa fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	.aa ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.aa code {
+		font-size: 0.85em;
+		padding: 0.05em 0.3em;
+		background: #ffffff12;
+		border-radius: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	/* ---------- notas ---------- */
+	.aa-comp {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.aa-comp > li {
+		padding: 0.7rem 0.85rem;
+		background: #0b1024;
+		border: 1px solid var(--linha);
+	}
+	.aa-comp fieldset {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		grid-template-areas: 'nome nome' 'notas central' 'rotulo rotulo';
+		gap: 0.45rem 0.8rem;
+		align-items: center;
+	}
+	.aa-comp legend {
+		grid-area: nome;
+		float: left;
+		padding: 0;
+		font: 700 1rem 'Chakra Petch', sans-serif;
+		color: var(--papel);
+	}
+	.aa-notas {
+		grid-area: notas;
+		display: flex;
+		gap: 0.3rem;
+		flex-wrap: wrap;
+	}
+	.aa-notas label {
+		position: relative;
+		cursor: pointer;
+	}
+	.aa-notas input,
+	.aa-opcoes input,
+	.aa-central input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+	}
+	.aa-notas span {
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		font: 700 1rem 'Chakra Petch', sans-serif;
+		color: var(--texto);
+		border: 1.5px solid #4cc9ff55;
+		background: var(--noite);
+		transition: background 0.12s, color 0.12s;
+	}
+	.aa-notas label:hover span {
+		border-color: var(--sys);
+		color: #fff;
+	}
+	.aa-notas input:checked + span {
+		background: var(--sys);
+		border-color: var(--sys);
+		color: var(--noite);
+	}
+	.aa-notas input:focus-visible + span,
+	.aa-central input:focus-visible + *,
+	.aa-opcoes input:focus-visible ~ .aa-letra {
+		outline: 2px solid var(--ouro);
+		outline-offset: 2px;
+	}
+	.aa-nome-nota {
+		grid-area: rotulo;
+		min-height: 1.2em;
+		font-size: 0.85rem;
+		color: var(--sys);
+	}
+	.aa-central {
+		grid-area: central;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.3rem 0.6rem;
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--texto);
+		border: 1.5px dashed #ffcf5a66;
+		cursor: pointer;
+	}
+	.aa-central::before {
+		content: '☆';
+		font-size: 1rem;
+	}
+	.aa-central:has(input:checked) {
+		color: var(--noite);
+		background: var(--ouro);
+		border-style: solid;
+	}
+	.aa-central:has(input:checked)::before {
+		content: '★';
+	}
+	.aa-esperado {
+		margin-top: 0.3rem;
+		font-size: 0.88rem;
+	}
+	.aa-esperado summary {
+		cursor: pointer;
+		color: var(--sys);
+	}
+	.aa-esperado dl {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.25rem 0.7rem;
+		margin: 0.5rem 0 0;
+	}
+	.aa-esperado dt {
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		text-transform: uppercase;
+		color: var(--ouro);
+		padding-top: 0.15rem;
+	}
+	.aa-esperado dd {
+		margin: 0;
+		color: var(--texto);
+	}
+
+	/* ---------- perguntas ---------- */
+	.aa-placar {
+		margin: -0.4rem 0 1rem;
+		font: 700 0.85rem 'Chakra Petch', sans-serif;
+		color: var(--ouro);
+		letter-spacing: 0.03em;
+	}
+	.aa-perguntas {
+		display: grid;
+		gap: 1rem;
+	}
+	.aa-perguntas > li {
+		padding: 1rem;
+		background: #0b1024;
+		border: 1px solid var(--linha);
+		border-inline-start: 3px solid #4cc9ff55;
+	}
+	.aa-perguntas > li.aa-certa {
+		border-inline-start-color: var(--menta);
+	}
+	.aa-perguntas > li.aa-errada {
+		border-inline-start-color: var(--rubi);
+	}
+	.aa-perguntas legend {
+		float: left;
+		width: 100%;
+		margin-bottom: 0.7rem;
+		padding: 0;
+		color: var(--papel);
+		font-weight: 600;
+		line-height: 1.5;
+	}
+	.aa-rot {
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.7rem;
+		height: 1.7rem;
+		margin-inline-end: 0.35rem;
+		font: 700 0.9rem 'Chakra Petch', sans-serif;
+		color: var(--noite);
+		background: var(--ouro);
+	}
+	.aa-opcoes {
+		clear: both;
+		display: grid;
+		gap: 0.4rem;
+	}
+	.aa-opcoes label {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.65rem;
+		align-items: start;
+		padding: 0.55rem 0.7rem;
+		color: var(--texto);
+		background: var(--noite);
+		border: 1.5px solid #4cc9ff33;
+		cursor: pointer;
+		line-height: 1.45;
+	}
+	.aa-opcoes label:hover:not(:has(input:disabled)) {
+		border-color: var(--sys);
+		color: #fff;
+	}
+	.aa-opcoes label:has(input:checked) {
+		border-color: var(--sys);
+		color: #fff;
+	}
+	.aa-opcoes label:has(input:disabled) {
+		cursor: default;
+	}
+	.aa-letra {
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		font: 700 0.85rem 'Chakra Petch', sans-serif;
+		color: var(--sys);
+		border: 1.5px solid currentColor;
+		text-transform: uppercase;
+	}
+	.aa-opcoes .aa-op-certa {
+		border-color: var(--menta);
+		color: var(--papel);
+		background: #3dffb514;
+	}
+	.aa-opcoes .aa-op-certa .aa-letra {
+		color: var(--noite);
+		background: var(--menta);
+		border-color: var(--menta);
+	}
+	.aa-opcoes .aa-op-errada {
+		border-color: var(--rubi);
+		background: #ff3b5c14;
+	}
+	.aa-opcoes .aa-op-errada .aa-letra {
+		color: var(--noite);
+		background: var(--rubi);
+		border-color: var(--rubi);
+	}
+	.aa-veredito {
+		margin: 0.6rem 0 0;
+		min-height: 0;
+		font: 700 0.95rem 'Chakra Petch', sans-serif;
+	}
+	.aa-veredito:empty {
+		margin: 0;
+	}
+	.aa-certa .aa-veredito {
+		color: var(--menta);
+	}
+	.aa-errada .aa-veredito {
+		color: var(--rubi);
+	}
+	.aa-comentario {
+		margin-top: 0.6rem;
+		font-size: 0.92rem;
+	}
+	.aa-comentario summary {
+		cursor: pointer;
+		color: var(--sys);
+	}
+	.aa-comentario p {
+		margin: 0.5rem 0 0;
+		color: var(--texto);
+	}
+
+	/* ---------- botões ---------- */
+	.aa-botao {
+		margin-top: 1rem;
+		padding: 0.5rem 0.95rem;
+		font: 700 0.85rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.04em;
+		color: var(--sys);
+		background: transparent;
+		border: 1.5px solid var(--sys);
+		cursor: pointer;
+	}
+	.aa-botao:hover {
+		background: #4cc9ff1a;
+	}
+	.aa-botao:focus-visible {
+		outline: 2px solid var(--ouro);
+		outline-offset: 2px;
+	}
+	.aa-perigo {
+		color: var(--rubi);
+		border-color: #ff3b5c99;
+	}
+	.aa-perigo:hover {
+		background: #ff3b5c1a;
+	}
+	.aa-acoes {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.7rem;
+		margin-top: 0.6rem;
+	}
+
+	/* ---------- resultado ---------- */
+	.aa-resultado {
+		padding: 1.2rem;
+		background: linear-gradient(180deg, #0f1733, #0b1024);
+		border: 1px solid #4cc9ff44;
+	}
+	.aa-vazio {
+		color: var(--texto);
+	}
+	.aa-placas {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+		gap: 0.6rem;
+		margin-top: 0.6rem;
+	}
+	.aa-placa {
+		display: grid;
+		gap: 0.1rem;
+		padding: 0.8rem 0.9rem;
+		background: var(--noite);
+		border: 1px solid var(--linha);
+	}
+	.aa-placa-rot {
+		font: 700 0.72rem 'Chakra Petch', sans-serif;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--texto);
+	}
+	.aa-placa-num {
+		font: 700 2rem/1.15 'Chakra Petch', sans-serif;
+		color: #fff;
+	}
+	.aa-placa-sub {
+		font-size: 0.8rem;
+		color: var(--texto);
+	}
+	.aa-meta {
+		margin: 1rem 0 0;
+		color: var(--papel);
+	}
+	.aa-meta:empty {
+		display: none;
+	}
+	.aa-barras {
+		display: grid;
+		gap: 0.3rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.aa-barras li {
+		display: grid;
+		grid-template-columns: minmax(8rem, 13rem) 1fr 3.6rem;
+		gap: 0.7rem;
+		align-items: center;
+		font-size: 0.88rem;
+		color: var(--texto);
+	}
+	.aa-barra-trilho {
+		height: 0.65rem;
+		background: #ffffff0d;
+		border-radius: 0 4px 4px 0;
+		overflow: hidden;
+	}
+	.aa-barra-valor {
+		display: block;
+		height: 100%;
+		width: 0;
+		background: var(--sys);
+		border-radius: 0 4px 4px 0;
+		transition: width 0.25s;
+	}
+	.aa-barra-num {
+		font: 700 0.85rem 'Chakra Petch', sans-serif;
+		color: var(--papel);
+		white-space: nowrap;
+	}
+	.aa-prioridade .aa-barra-num::after {
+		content: ' ▲ foco';
+		font-size: 0.7rem;
+		color: var(--ouro);
+	}
+	.aa-sem {
+		opacity: 0.55;
+	}
+	.aa-foco {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.aa-foco li {
+		display: grid;
+		gap: 0.1rem;
+		padding: 0.5rem 0.75rem;
+		background: var(--noite);
+		border-inline-start: 3px solid var(--ouro);
+	}
+	.aa-foco li a {
+		font-weight: 700;
+		color: var(--papel);
+	}
+	.aa-foco li span {
+		font-size: 0.82rem;
+		color: var(--texto);
+	}
+	.aa-foco li.aa-foco-ok {
+		border-color: var(--menta);
+		color: var(--texto);
+	}
+	.aa-foco li:empty {
+		display: none;
+	}
+	.aa-tabela {
+		overflow-x: auto;
+	}
+	.aa-tabela table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+	}
+	.aa-tabela th,
+	.aa-tabela td {
+		padding: 0.45rem 0.6rem;
+		text-align: start;
+		border-bottom: 1px solid var(--linha);
+		white-space: nowrap;
+	}
+	.aa-tabela th {
+		font: 700 0.72rem 'Chakra Petch', sans-serif;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--texto);
+	}
+	.aa-tabela td {
+		color: var(--papel);
+	}
+	.aa-tabela tr.aa-atual td {
+		color: var(--sys);
+	}
+
+	@media (max-width: 40rem) {
+		.aa-comp fieldset {
+			grid-template-columns: 1fr;
+			grid-template-areas: 'nome' 'notas' 'rotulo' 'central';
+		}
+		.aa-central {
+			justify-self: start;
+		}
+		.aa-notas span {
+			width: 2.6rem;
+			height: 2.6rem;
+		}
+		.aa-barras li {
+			grid-template-columns: 1fr 3.6rem;
+		}
+		.aa-barra-trilho {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+	}
+</style>

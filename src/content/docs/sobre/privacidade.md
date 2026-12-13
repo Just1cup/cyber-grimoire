@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-_Última atualização: 12 de dezembro de 2026._
+_Última atualização: 13 de dezembro de 2026._
 
 Esta política explica como o Cyber Grimoire trata dados pessoais, em conformidade com a **Lei Geral de Proteção de Dados (LGPD, [Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm))**. Em resumo: **o site não usa cookies, não tem analytics, não exibe anúncios e não pede cadastro.**
 
@@ -28,7 +28,8 @@ O que o site **não** faz:
 
 - **não usa cookies** nem rastreadores de terceiros;
 - **não carrega recursos externos:** fontes, imagens e a busca são servidas pelo próprio site, e a busca roda no seu navegador, sem enviar o que você digita;
-- usa apenas o **armazenamento de sessão do navegador** (`sessionStorage`) para lembrar o estado da barra lateral. Essa informação não sai do seu navegador e é apagada quando você fecha a aba.
+- usa o **armazenamento de sessão do navegador** (`sessionStorage`) para lembrar o estado da barra lateral. Essa informação não sai do seu navegador e é apagada quando você fecha a aba;
+- usa o **armazenamento local do navegador** (`localStorage`) só na [autoavaliação](/carreira/autoavaliacao/), para guardar as suas notas, respostas e o histórico de tentativas. Esses dados também **não saem do seu navegador**: o site não os recebe nem tem como lê-los. Eles ficam até você usar o botão **Apagar meus dados** da própria página ou limpar os dados do site no navegador.
 
 ## Ao contribuir pelo GitHub
 

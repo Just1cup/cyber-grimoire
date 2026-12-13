@@ -42,7 +42,7 @@ Repare na diferença: a Júlia decide **se** algo merece investigação, rapidam
 | **Comunicação** | Escreve um resumo claro, separando fato de inferência. | Registra o caso seguindo o template. | Escreve relatórios técnicos e executivos e comunica risco à gestão. |
 
 :::tip[Como usar a matriz]
-Marque cada linha com a nota da [autoavaliação](/carreira/autoavaliacao/) (0 a 5). As linhas com nota até 2 viram prioridade no seu [roadmap](/carreira/roadmap/).
+Dê uma nota de 0 a 5 a cada linha na [autoavaliação](/carreira/autoavaliacao/): ela calcula o resultado na hora e guarda o histórico no seu navegador. As linhas com nota até 2 viram prioridade no seu [roadmap](/carreira/roadmap/).
 :::
 
 ## Fontes
