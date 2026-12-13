@@ -143,6 +143,8 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 | Nuvem | Microsoft 365 e Entra ID (e-mail, identidade); AWS (aplicação de pagamentos, bucket `hanabi-relatorios-prod`) |
 | Pessoas | Marina Costa (analista financeira, `marina.costa`), Rafael Lima (administrador de sistemas, `rafael.lima` e a conta administrativa `adm.rafael`), Júlia Andrade (analista SOC N1), Bruno Tanaka (analista SOC N2), Carla Mendes (CISO) |
 | Contas de serviço | `svc_backup` (backup, com SPN), `svc_sql` (SQL01) |
+| Linha do tempo HP-01 | 18/11/2026 (UTC): 15:41 e-mail com link `login-microsoftonline.example`; 15:46 Marina digita credenciais (AitM); 15:47 login do atacante com cookie de `203.0.113.45` (Amsterdã, NL), MFA cumprido; 17:50 regra de caixa de correio encaminhando "pagamento" para fora |
+| Linha do tempo HP-02 | 07/12/2026 23:58 UTC: `rafael.lima` em `HNB-IT-07` (`10.20.30.7`) pede tickets RC4 (0x17) para 37 SPNs em 2 min (4769 no DC01); 08/12 madrugada: quebra offline da senha da `svc_backup` (inferida); 08/12 03:10–03:40: `svc_backup` faz logon tipo 3 em 12 servidores a partir de `10.20.30.7`. Origem provável: phishing dias antes na estação do Rafael |
 | Casos | HP-01 Fatura urgente (BEC/AitM) · HP-02 Serviço barulhento (Kerberoasting) · HP-03 Bucket esquecido (nuvem) |
 
 ---
@@ -155,7 +157,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] nivel/prerequisitos/order aplicados aos capítulos existentes (scratchpad fm.py); redes-e-protocolos ainda em fundamentos (order 0) até ser dividido
 - [x] Parte II — Computação (computador, sistemas operacionais, dados/codificação/hashes)
 - [x] Parte III — Redes (redes do zero, modelos e protocolos, jornada, pacotes e tráfego, segurança de rede); redes-e-protocolos removido com redirect
-- [ ] Parte IV — Sistemas e identidade
+- [x] Parte IV — Sistemas e identidade (identidade e autenticação, criptografia, Windows, Linux, AD reescritos; conteúdo de TLS/PKI/MFA do capítulo antigo de redes realocado)
 - [ ] Parte V — Logs e telemetria
 - [ ] Parte VI — Ameaças e vulnerabilidades
 - [ ] Parte VII — Ferramentas e detecção
@@ -165,16 +167,3 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [ ] Parte XI — Referência (glossário ampliado)
 - [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste
 
-
-## 7. Conteúdo antigo ainda a realocar
-
-Trecho de `fundamentos/redes-e-protocolos.md` (removido) que precisa entrar em **Criptografia aplicada** (TLS, PKI, downgrade) e **Identidade e autenticação** (MFA e seus contornos):
-
-```markdown
-## Criptografia e autenticação
-
-- **TLS:** handshake, certificados, cadeia de confiança, SNI e, no TLS 1.3, a menor quantidade de metadados visíveis.
-- **PKI:** autoridades certificadoras; no Windows, o AD CS fornece a CA interna (e é alvo frequente de abuso, veja [Active Directory](/fundamentos/active-directory/)).
-- **MFA:** reduz muito o risco de credencial roubada, mas é contornado por roubo de sessão/token, fadiga de MFA (push bombing) e phishing com proxy reverso (AitM).
-- **Ataques clássicos:** MitM; **downgrade** de protocolo (POODLE, FREAK, Logjam); ataques a versões antigas como BEAST (CBC no TLS 1.0). A defesa é desabilitar SSL 3.0, TLS 1.0 e 1.1 e cifras fracas.
-```
