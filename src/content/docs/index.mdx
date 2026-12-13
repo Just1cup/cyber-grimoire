@@ -6,39 +6,17 @@ hero:
   tagline: Um acervo vivo para estudar, consultar e compartilhar conhecimento de segurança. Fundamentos, detecção, threat hunting, DFIR, nuvem e automação, com exemplos revisados e referências oficiais.
 ---
 
-import { Card, CardGrid, LinkCard, Icon } from '@astrojs/starlight/components';
+import { Icon } from '@astrojs/starlight/components';
+import Acervo from '../../components/Acervo.astro';
+import ConsultaRapida from '../../components/ConsultaRapida.astro';
+
+## Consulta rápida
+
+<ConsultaRapida />
 
 ## O que tem no acervo
 
-<CardGrid>
-	<Card title="Fundamentos" icon="laptop">
-		Redes e protocolos, Windows e Linux para quem defende, Active Directory, Kerberos, NTLM e Entra ID.
-	</Card>
-	<Card title="Detecção" icon="magnifier">
-		SIEM, EDR, XDR, NDR e SOAR. SPL, KQL (Kusto e Kibana), ES|QL, AQL, Sigma e YARA, com exemplos que rodam.
-	</Card>
-	<Card title="Ameaças" icon="warning">
-		CVE, CWE, CVSS, EPSS e KEV. MITRE ATT&CK e D3FEND, threat intel, hunting e casos reais documentados.
-	</Card>
-	<Card title="Investigação" icon="document">
-		Resposta a incidentes (NIST SP 800-61r3), DFIR, análise de malware, vieses cognitivos e relatórios.
-	</Card>
-	<Card title="Nuvem e automação" icon="rocket">
-		Logs de auditoria em AWS, Azure, GCP, M365 e Kubernetes. Python, PowerShell, Bash e regex no dia a dia.
-	</Card>
-	<Card title="Carreira e prática" icon="star">
-		Laboratórios, autoavaliação com perguntas e respostas, certificações e fontes para estudo contínuo.
-	</Card>
-</CardGrid>
-
-## Por onde começar
-
-<CardGrid>
-	<LinkCard title="Como usar o Cyber Grimoire" href="/comece-aqui/como-usar/" />
-	<LinkCard title="Linguagens de consulta" href="/deteccao/linguagens-de-consulta/" />
-	<LinkCard title="Active Directory e identidade" href="/fundamentos/active-directory/" />
-	<LinkCard title="Casos reais documentados" href="/ameacas/casos-reais/" />
-</CardGrid>
+<Acervo />
 
 ## Feito pela comunidade
 

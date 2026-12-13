@@ -51,9 +51,10 @@ export default defineConfig({
 				},
 			},
 			lastUpdated: false,
+			// Cada grupo abre com o índice da seção (src/pages/[secao]) e segue com os verbetes.
 			sidebar: secoes.map(({ label, dir }) => ({
 				label,
-				items: [{ autogenerate: { directory: dir } }],
+				items: [{ label: 'Índice da seção', link: `/${dir}/` }, { autogenerate: { directory: dir } }],
 			})),
 		}),
 	],

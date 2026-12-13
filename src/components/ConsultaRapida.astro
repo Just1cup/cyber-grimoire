@@ -1,0 +1,79 @@
+---
+// Atalhos para o que mais se consulta no dia a dia, direto na seção certa da página.
+import { Icon } from '@astrojs/starlight/components';
+import { consultaRapida } from '../site.mjs';
+---
+
+<nav class="consulta not-content" aria-label="Consulta rápida">
+	<p class="dica">
+		<Icon name="magnifier" size="1rem" />
+		Vá direto ao ponto<span class="atalho">, ou use a busca com <kbd>Ctrl</kbd> + <kbd>K</kbd></span>.
+	</p>
+	<ul>
+		{
+			consultaRapida.map((c) => (
+				<li>
+					<a href={c.href}>{c.rotulo}</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	.consulta {
+		margin-top: 1rem;
+	}
+	.dica {
+		margin: 0 0 0.9rem;
+		color: var(--texto);
+		font-size: 0.92rem;
+	}
+	.dica :global(svg) {
+		vertical-align: -0.15em;
+		margin-inline-end: 0.3rem;
+	}
+	.atalho {
+		white-space: nowrap;
+	}
+	@media (max-width: 50rem) {
+		.atalho {
+			display: none;
+		}
+	}
+	kbd {
+		padding: 0.05rem 0.4rem;
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		color: var(--sys-forte);
+		background: #4cc9ff22;
+		border: 1px solid #4cc9ff44;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: inline-block;
+		padding: 0.45rem 0.9rem;
+		font: 700 0.82rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.04em;
+		color: var(--papel);
+		text-decoration: none;
+		background: #0b1024;
+		border: 1px solid #4cc9ff55;
+		box-shadow: inset 0 0 14px #4cc9ff14;
+		clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+	a:hover,
+	a:focus-visible {
+		color: var(--noite);
+		background: var(--sys);
+	}
+</style>

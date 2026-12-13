@@ -1,15 +1,36 @@
 ---
 // Capa de capítulo: cada página abre como o primeiro quadro de um episódio de webtoon.
-import { secoes } from '../site.mjs';
+// Nos verbetes, a etiqueta leva de volta ao índice da seção e mostra a posição.
+import { acervo, ep } from '../acervo';
 
 const { entry } = Astro.locals.starlightRoute;
-const secao = secoes.find((s) => entry.id.startsWith(`${s.dir}/`));
+const secoes = await acervo();
+const secao = secoes.find((s) => entry.id === s.dir || entry.id.startsWith(`${s.dir}/`));
+const ehIndice = secao && entry.id === secao.dir;
+const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === entry.id) : -1;
 ---
 
 <header class="capa" style={secao ? `--c: ${secao.cor}` : undefined}>
 	<div class="linhas" aria-hidden="true"></div>
 	{secao && <span class="hanja" aria-hidden="true">{secao.kanji}</span>}
-	{secao && <span class="tag">◆ {secao.label}</span>}
+	{
+		secao && (
+			<div class="meta">
+				{ehIndice ? (
+					<span class="tag">◆ Seção · {secao.verbetes.length} verbetes</span>
+				) : (
+					<a class="tag" href={secao.href} title={`Ver todos os verbetes de ${secao.label}`}>
+						← {secao.label}
+					</a>
+				)}
+				{posicao >= 0 && (
+					<span class="pos">
+						{ep(posicao + 1)} · {posicao + 1} de {secao.verbetes.length}
+					</span>
+				)}
+			</div>
+		)
+	}
 	<h1 id="_top">{entry.data.title}</h1>
 	{entry.data.description && <p class="sinopse">{entry.data.description}</p>}
 </header>
@@ -46,6 +67,26 @@ const secao = secoes.find((s) => entry.id.startsWith(`${s.dir}/`));
 		-webkit-text-stroke: 1.5px color-mix(in srgb, var(--c) 55%, transparent);
 		pointer-events: none;
 		user-select: none;
+	}
+	.meta {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.9rem;
+	}
+	.pos {
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.12em;
+		color: var(--c);
+	}
+	a.tag {
+		text-decoration: none;
+		transition: background 0.15s;
+	}
+	a.tag:hover,
+	a.tag:focus-visible {
+		background: var(--ouro);
 	}
 	.tag {
 		position: relative;

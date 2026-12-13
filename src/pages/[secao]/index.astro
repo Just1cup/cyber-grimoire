@@ -1,0 +1,128 @@
+---
+// Índice de cada seção (/fundamentos/, /deteccao/...): os verbetes como episódios.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { acervo, ep, type Secao } from '../../acervo';
+
+export async function getStaticPaths() {
+	const secoes = await acervo();
+	return secoes.map((secao) => ({ params: { secao: secao.dir }, props: { secao } }));
+}
+
+const { secao } = Astro.props as { secao: Secao };
+const [primeiro] = secao.verbetes;
+---
+
+<StarlightPage frontmatter={{ title: secao.label, description: secao.descricao }}>
+	<div class="indice not-content" style={`--c: ${secao.cor}`}>
+		{
+			primeiro && (
+				<a class="comecar" href={primeiro.href}>
+					Começar pelo {ep(1)}: {primeiro.titulo} →
+				</a>
+			)
+		}
+		<ol class="episodios">
+			{
+				secao.verbetes.map((v, i) => (
+					<li>
+						<a href={v.href}>
+							<span class="ep">{ep(i + 1)}</span>
+							<span class="texto">
+								<span class="titulo">{v.titulo}</span>
+								{v.descricao && <span class="desc">{v.descricao}</span>}
+							</span>
+							<span class="seta" aria-hidden="true">
+								→
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</StarlightPage>
+
+<style>
+	.indice {
+		--c: var(--sys);
+		margin-top: 2rem;
+	}
+	.comecar {
+		display: inline-block;
+		padding: 0.65rem 1.2rem;
+		font: 700 0.9rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--noite);
+		background: var(--c);
+		clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+	}
+	.comecar:hover,
+	.comecar:focus-visible {
+		background: var(--ouro);
+	}
+	.episodios {
+		display: grid;
+		gap: 0.9rem;
+		margin: 1.6rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.episodios a {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 1.1rem;
+		align-items: center;
+		padding: 1.1rem 1.3rem;
+		text-decoration: none;
+		background: linear-gradient(170deg, #121b42, #0a1029);
+		border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+		border-inline-start: 3px solid var(--c);
+		box-shadow:
+			0 0 0 1px #000,
+			0 10px 22px #000a;
+		transition:
+			transform 0.15s,
+			box-shadow 0.15s;
+	}
+	.episodios a:hover,
+	.episodios a:focus-visible {
+		transform: translateX(4px);
+		box-shadow:
+			0 0 0 1px #000,
+			0 0 24px color-mix(in srgb, var(--c) 35%, transparent);
+	}
+	.ep {
+		padding: 0.15rem 0.55rem;
+		font: 700 0.75rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.1em;
+		color: var(--noite);
+		background: var(--c);
+	}
+	.texto {
+		display: grid;
+		gap: 0.25rem;
+	}
+	.titulo {
+		font: 700 1.1rem 'Chakra Petch', sans-serif;
+		color: #fff;
+	}
+	.desc {
+		font-size: 0.92rem;
+		color: var(--texto);
+	}
+	.seta {
+		font-size: 1.3rem;
+		color: var(--c);
+	}
+	@media (max-width: 40rem) {
+		.episodios a {
+			grid-template-columns: 1fr auto;
+		}
+		.ep {
+			grid-column: 1 / -1;
+			justify-self: start;
+		}
+	}
+</style>

@@ -1,0 +1,183 @@
+---
+// "O que tem no acervo": um card por seção. O card inteiro leva ao índice da seção;
+// cada verbete listado leva direto à página dele.
+import { acervo, ep } from '../acervo';
+
+const secoes = await acervo();
+---
+
+<div class="acervo not-content">
+	{
+		secoes.map((s, i) => (
+			<article class="secao" style={`--c: ${s.cor}`}>
+				<span class="hanja" aria-hidden="true">{s.kanji}</span>
+				<header>
+					<span class="num">{String(i + 1).padStart(2, '0')}</span>
+					<h3>
+						<a class="principal" href={s.href}>{s.label}</a>
+					</h3>
+					<span class="qtd">
+						{s.verbetes.length} {s.verbetes.length === 1 ? 'verbete' : 'verbetes'}
+					</span>
+				</header>
+				<p class="desc">{s.descricao}</p>
+				<ol class="lista">
+					{s.verbetes.map((v, j) => (
+						<li>
+							<a href={v.href}>
+								<span class="ep">{ep(j + 1)}</span>
+								<span>{v.titulo}</span>
+							</a>
+						</li>
+					))}
+				</ol>
+				<span class="abrir" aria-hidden="true">Abrir seção →</span>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.acervo {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+		gap: 1.25rem;
+		margin-top: 1.25rem;
+	}
+	.secao {
+		--c: var(--sys);
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		overflow: hidden;
+		padding: 1.3rem 1.3rem 1.1rem;
+		background: linear-gradient(165deg, color-mix(in srgb, var(--c) 9%, #121b42), #0a1029 70%);
+		border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+		box-shadow:
+			0 0 0 1px #000,
+			0 12px 26px #000a;
+		transition:
+			transform 0.15s,
+			box-shadow 0.15s,
+			border-color 0.15s;
+	}
+	.secao:hover,
+	.secao:focus-within {
+		transform: translateY(-3px);
+		border-color: var(--c);
+		box-shadow:
+			0 0 0 1px #000,
+			0 0 28px color-mix(in srgb, var(--c) 35%, transparent);
+	}
+	.hanja {
+		position: absolute;
+		top: -0.6rem;
+		right: 0.4rem;
+		font: 900 6.5rem / 1 'Noto Serif KR', serif;
+		color: color-mix(in srgb, var(--c) 8%, transparent);
+		-webkit-text-stroke: 1px color-mix(in srgb, var(--c) 45%, transparent);
+		pointer-events: none;
+		user-select: none;
+		/* Atrás do texto: com isolation no card, fica acima do fundo e abaixo do conteúdo */
+		z-index: -1;
+		transition: color 0.15s;
+	}
+	.secao:hover .hanja {
+		color: color-mix(in srgb, var(--c) 18%, transparent);
+	}
+	header {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 0.7rem;
+		align-items: center;
+		max-width: 80%;
+	}
+	.num {
+		grid-row: span 2;
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		font: 700 0.95rem 'Chakra Petch', sans-serif;
+		color: var(--noite);
+		background: var(--c);
+		box-shadow: 0 0 16px color-mix(in srgb, var(--c) 60%, transparent);
+	}
+	h3 {
+		margin: 0;
+		font: 700 1.1rem / 1.2 'Chakra Petch', sans-serif;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+	.principal {
+		color: #fff;
+		text-decoration: none;
+	}
+	/* O link principal cobre o card inteiro */
+	.principal::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+	.principal:focus-visible {
+		outline: none;
+	}
+	.principal:focus-visible::after {
+		outline: 2px solid var(--ouro);
+		outline-offset: -2px;
+	}
+	.qtd {
+		font: 700 0.72rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--c);
+	}
+	.desc {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.6;
+		color: var(--texto);
+	}
+	.lista {
+		display: grid;
+		gap: 0.15rem;
+		margin: 0.2rem 0 0;
+		padding: 0.6rem 0 0;
+		list-style: none;
+		border-top: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
+	}
+	.lista a {
+		/* Acima do link principal, para levar direto ao verbete */
+		position: relative;
+		z-index: 1;
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		padding: 0.3rem 0.4rem;
+		font-size: 0.92rem;
+		color: var(--papel);
+		text-decoration: none;
+	}
+	.lista a:hover,
+	.lista a:focus-visible {
+		color: #fff;
+		background: color-mix(in srgb, var(--c) 16%, transparent);
+	}
+	.ep {
+		flex: none;
+		font: 700 0.68rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.08em;
+		color: var(--c);
+	}
+	.abrir {
+		margin-top: auto;
+		align-self: flex-end;
+		font: 700 0.78rem 'Chakra Petch', sans-serif;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c);
+	}
+</style>

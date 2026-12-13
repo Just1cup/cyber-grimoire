@@ -153,12 +153,13 @@ starlight-toc a[aria-current='true'] {
 .sl-markdown-content strong {
 	color: #fff;
 }
-.sl-markdown-content a:not(.sl-link-card, .card a) {
+/* Links do texto corrido; componentes com .not-content têm estilo próprio */
+.sl-markdown-content a:not(.sl-link-card, .card a, .not-content a) {
 	color: var(--sys);
 	text-decoration-color: #4cc9ff66;
 	text-underline-offset: 3px;
 }
-.sl-markdown-content a:not(.sl-link-card):hover {
+.sl-markdown-content a:not(.sl-link-card, .not-content a):hover {
 	color: var(--ouro);
 }
 .sl-markdown-content :not(pre) > code {
