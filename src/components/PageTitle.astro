@@ -2,6 +2,7 @@
 // Capa de capítulo: cada página abre como o primeiro quadro de um episódio de webtoon.
 // Nos verbetes, a etiqueta leva de volta ao índice da seção e mostra a posição.
 import { acervo, ep } from '../acervo';
+import Hanja from './Hanja.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const secoes = await acervo();
@@ -12,7 +13,7 @@ const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === en
 
 <header class="capa" style={secao ? `--c: ${secao.cor}` : undefined}>
 	<div class="linhas" aria-hidden="true"></div>
-	{secao && <span class="hanja" aria-hidden="true">{secao.kanji}</span>}
+	{secao && <Hanja char={secao.kanji} class="hanja" />}
 	{
 		secao && (
 			<div class="meta">
@@ -57,14 +58,15 @@ const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === en
 		mask: radial-gradient(circle at 88% 30%, transparent 8%, #000 30%, transparent 75%);
 		pointer-events: none;
 	}
-	.hanja {
+	.capa :global(.hanja) {
 		position: absolute;
-		right: 1.2rem;
+		right: 1.6rem;
 		top: 50%;
 		translate: 0 -50%;
-		font: 900 clamp(6rem, 14vw, 10rem) / 1 'Noto Serif KR', serif;
-		color: color-mix(in srgb, var(--c) 10%, transparent);
-		-webkit-text-stroke: 1.5px color-mix(in srgb, var(--c) 55%, transparent);
+		width: clamp(5.5rem, 12vw, 8.5rem);
+		height: clamp(5.5rem, 12vw, 8.5rem);
+		color: color-mix(in srgb, var(--c) 32%, transparent);
+		filter: drop-shadow(0 0 22px color-mix(in srgb, var(--c) 35%, transparent));
 		pointer-events: none;
 		user-select: none;
 	}
@@ -125,8 +127,9 @@ const posicao = secao && !ehIndice ? secao.verbetes.findIndex((v) => v.id === en
 		.sinopse {
 			max-width: 100%;
 		}
-		.hanja {
-			font-size: 6rem;
+		.capa :global(.hanja) {
+			width: 5rem;
+			height: 5rem;
 			top: 35%;
 			opacity: 0.7;
 		}

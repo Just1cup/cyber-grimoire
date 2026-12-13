@@ -23,7 +23,6 @@ export default defineConfig({
 				'@fontsource/chakra-petch/600.css',
 				'@fontsource/chakra-petch/700.css',
 				'@fontsource/black-han-sans/400.css',
-				'@fontsource/noto-serif-kr/900.css',
 				'./src/styles/grimorio.css',
 			],
 			components: {

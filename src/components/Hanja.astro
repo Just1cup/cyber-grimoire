@@ -1,0 +1,17 @@
+---
+// Hanja de pincel em SVG (gerado por `npm run hanja`). A cor vem do CSS (currentColor).
+import { hanja } from '../hanja.mjs';
+
+interface Props {
+	char: string;
+	class?: string;
+}
+
+const { char, class: classe } = Astro.props;
+const desenho = hanja[char as keyof typeof hanja];
+if (!desenho) throw new Error(`Falta o SVG do hanja "${char}". Rode \`npm run hanja\`.`);
+---
+
+<svg class={classe} viewBox={desenho.viewBox} fill="currentColor" aria-hidden="true" focusable="false">
+	<path d={desenho.d}></path>
+</svg>
