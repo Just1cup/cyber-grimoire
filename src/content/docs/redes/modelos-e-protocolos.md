@@ -36,24 +36,14 @@ Cada camada da embalagem resolve um problema e **não precisa saber o que tem de
 
 Na rede é igual. Cada camada pega os dados da camada de cima, acrescenta na frente um **cabeçalho** (_header_) com as informações de que precisa e entrega para a camada de baixo. O conteúdo transportado, sem o cabeçalho, se chama **carga útil** (_payload_).
 
-```text
-                                          ┌──────────────────────┐
- Aplicação                                │ GET /index.html ...  │  dados
-                                          └──────────────────────┘
-                          ┌───────────────┬──────────────────────┐
- Transporte               │ Cab. TCP      │        dados         │  segmento
-                          │ portas        │                      │
-                          └───────────────┴──────────────────────┘
-               ┌──────────┬───────────────┬──────────────────────┐
- Rede          │ Cab. IP  │ Cab. TCP      │        dados         │  pacote
-               │ IPs      │               │                      │
-               └──────────┴───────────────┴──────────────────────┘
- ┌─────────────┬──────────┬───────────────┬──────────────────────┬─────┐
- │ Cab. Ethern.│ Cab. IP  │ Cab. TCP      │        dados         │ FCS │ quadro
- │ MACs        │          │               │                      │     │
- └─────────────┴──────────┴───────────────┴──────────────────────┴─────┘
- Enlace
-```
+<figure class="figura">
+<a href="/figuras/encapsulamento.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/encapsulamento-vertical.svg">
+<img src="/figuras/encapsulamento.svg" width="1010" height="812" loading="lazy" alt="Figura 1, encapsulamento, em quatro faixas. Aplicação, como a carta: os dados, o pedido GET /index.html. Transporte, como o envelope: põe na frente o cabeçalho TCP, com as portas, e forma o segmento. Rede, como a caixa: põe na frente o cabeçalho IP, com os endereços IP, e forma o pacote. Enlace, como o caminhão: põe o cabeçalho Ethernet, com os MACs, e o FCS no fim, e forma o quadro. Nota: no destino, o caminho se inverte (desencapsulamento); cada camada lê e remove o seu cabeçalho e entrega o resto para a camada de cima.">
+</picture>
+</a>
+</figure>
 
 O **FCS** (_Frame Check Sequence_) no fim do quadro é um código que permite ao receptor detectar se algum bit foi corrompido no caminho.
 
@@ -98,23 +88,14 @@ O **modelo OSI** (_Open Systems Interconnection_, "interconexão de sistemas abe
 
 O **modelo TCP/IP**, descrito na [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122), é o que a internet realmente usa. Ele junta algumas camadas do OSI:
 
-```text
-     OSI                         TCP/IP
- ┌──────────────┐
- │ 7 Aplicação  │
- ├──────────────┤          ┌─────────────────┐
- │6 Apresentação│  ──────► │   Aplicação     │  HTTP, DNS, SMB, TLS
- ├──────────────┤          │                 │
- │ 5 Sessão     │          └─────────────────┘
- ├──────────────┤          ┌─────────────────┐
- │4 Transporte  │  ──────► │   Transporte    │  TCP, UDP
- ├──────────────┤          ├─────────────────┤
- │ 3 Rede       │  ──────► │   Internet      │  IP, ICMP
- ├──────────────┤          ├─────────────────┤
- │ 2 Enlace     │  ──────► │ Acesso à rede   │  Ethernet, Wi-Fi
- │ 1 Física     │          │ (enlace)        │
- └──────────────┘          └─────────────────┘
-```
+<figure class="figura">
+<a href="/figuras/osi-tcpip.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/osi-tcpip-vertical.svg">
+<img src="/figuras/osi-tcpip.svg" width="1010" height="676" loading="lazy" alt="Figura 2, o modelo OSI ao lado do modelo TCP/IP. As camadas 7 Aplicação, 6 Apresentação e 5 Sessão do OSI correspondem à camada Aplicação do TCP/IP (HTTP, DNS, SMB, TLS). A 4 Transporte corresponde à Transporte (TCP, UDP). A 3 Rede corresponde à Internet (IP, ICMP). A 2 Enlace e a 1 Física correspondem à Acesso à rede, ou enlace (Ethernet, Wi-Fi).">
+</picture>
+</a>
+</figure>
 
 Mais importante do que decorar os modelos é saber **o que cada camada resolve** e **o que você consegue ver em cada uma**. A partir daqui, vamos subir as camadas, protocolo por protocolo.
 
@@ -210,21 +191,14 @@ O **TCP** (_Transmission Control Protocol_, "protocolo de controle de transmiss�
 
 **Como funciona: o aperto de mão em três etapas** (_three-way handshake_). Antes de enviar dados, cliente e servidor combinam a conexão:
 
-```text
-  Estação 10.20.10.42:52143                       Servidor 203.0.113.10:443
-        │                                                  │
-        │ ── SYN  (quero conversar; meu número inicial é x) ─►│
-        │                                                  │
-        │ ◄─ SYN-ACK (aceito; o meu é y; recebi até x) ───── │
-        │                                                  │
-        │ ── ACK  (recebi o seu y; vamos lá) ──────────────► │
-        │                                                  │
-        │ ══════════ dados nos dois sentidos ══════════════ │
-        │                                                  │
-        │ ── FIN  (terminei) ──────────────────────────────► │
-        │ ◄─ ACK, FIN ───────────────────────────────────── │
-        │ ── ACK ──────────────────────────────────────────► │
-```
+<figure class="figura">
+<a href="/figuras/tcp-conexao.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/tcp-conexao-vertical.svg">
+<img src="/figuras/tcp-conexao.svg" width="1010" height="806" loading="lazy" alt="Figura 3, uma conexão TCP do começo ao fim, entre a estação (10.20.10.42, porta 52143) e o servidor (203.0.113.10, porta 443). 1: a estação envia SYN (quero conversar; meu número inicial é x). 2: o servidor responde SYN-ACK (aceito; o meu é y; recebi até x). 3: a estação envia ACK (recebi o seu y; vamos lá). Depois, dados nos dois sentidos. 4: a estação envia FIN (terminei); o servidor responde ACK e FIN; a estação envia o ACK final, e a conexão está encerrada.">
+</picture>
+</a>
+</figure>
 
 Cada lado numera os bytes que envia com um **número de sequência** (_sequence number_) e confirma o que recebeu com um **número de confirmação** (_acknowledgment number_). Se uma confirmação não chega a tempo, o remetente reenvia. As mensagens de controle são marcadas por **flags** (bandeiras) no cabeçalho TCP:
 
@@ -326,13 +300,14 @@ Na camada de aplicação estão os protocolos que os programas usam para pedir e
 
 **Como funciona:** os nomes formam uma hierarquia, lida da direita para a esquerda:
 
-```text
-www.hanabipay.example.
-                     └─ raiz (o ponto final, quase sempre omitido)
-            └────── domínio de topo (TLD): .example, .com, .br
-    └────────────── domínio: hanabipay.example
-└────────────────── nome de um host dentro do domínio: www
-```
+<figure class="figura">
+<a href="/figuras/nome-dns.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/nome-dns-vertical.svg">
+<img src="/figuras/nome-dns.svg" width="1010" height="513" loading="lazy" alt="Figura 4, as partes do nome DNS www.hanabipay.example., com o ponto final. 1, host, www: o nome de um host dentro do domínio. 2, domínio, hanabipay: junto com o TLD, forma o domínio hanabipay.example. 3, domínio de topo (TLD), example: como .example, .com e .br. 4, raiz, o ponto final, quase sempre omitido. Nota: a leitura é da direita para a esquerda, a mesma ordem da busca recursiva.">
+</picture>
+</a>
+</figure>
 
 Quando a estação precisa de um IP, ela pergunta ao seu **resolvedor** (na Hanabi Pay, `DC01` ou `DC02`). Se o resolvedor não souber a resposta, ele faz a busca **recursiva**: pergunta aos servidores raiz quem cuida de `.example`, pergunta a esses quem cuida de `hanabipay.example` e pergunta ao servidor **autoritativo** desse domínio, que tem a resposta oficial. O resultado é guardado em **cache** pelo tempo indicado no campo **TTL** da resposta (não confunda com o TTL do IP).
 

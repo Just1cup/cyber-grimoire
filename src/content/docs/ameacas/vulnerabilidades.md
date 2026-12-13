@@ -31,13 +31,14 @@ Nem toda vulnerabilidade é um defeito de código. **Configurações erradas** t
 
 ## A vida de uma vulnerabilidade
 
-```text
- introdução       descoberta         divulgação        correção          exploração em massa
- no código   ──►  (pesquisador,  ──► coordenada   ──►  disponível   ──►  (quem não corrigiu)
-                   fabricante ou      e CVE                                 │
-                   atacante)                                                 └─ "n-day": falha conhecida,
-                                                                                ainda explorada
-```
+<figure class="figura">
+<a href="/figuras/vida-vulnerabilidade.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/vida-vulnerabilidade-vertical.svg">
+<img src="/figuras/vida-vulnerabilidade.svg" width="1010" height="881" loading="lazy" alt="Figura 1, a vida de uma vulnerabilidade, em cinco etapas. 1, introdução no código: alguém escreve um código com um erro, às vezes anos antes de ele ser notado. 2, descoberta, por um pesquisador, pelo fabricante ou por um atacante; se for o atacante e ele usar a falha em segredo, é um dia zero. 3, divulgação coordenada, com CVE: o fabricante prepara a correção antes do aviso público. 4, correção disponível: sai a atualização, com um aviso de segurança. 5, exploração em massa em quem não corrigiu: atacantes estudam a correção e criam exploits. Nota: n-day é a falha conhecida e corrigida, mas ainda explorada em quem não atualizou.">
+</picture>
+</a>
+</figure>
 
 1. **Introdução:** alguém escreve um código com um erro, às vezes anos antes de ele ser notado.
 2. **Descoberta:** por um pesquisador, pelo próprio fabricante ou por um atacante. Se for o atacante e ele usar a falha em segredo, é um dia zero.

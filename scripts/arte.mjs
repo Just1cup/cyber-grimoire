@@ -32,6 +32,8 @@ export const fontes = {
 	tituloItalico: carregar('@fontsource/chakra-petch/files/chakra-petch-latin-700-italic.woff'),
 	corpo: carregar('pretendard/dist/public/static/Pretendard-SemiBold.otf'),
 	negrito: carregar('pretendard/dist/public/static/Pretendard-Bold.otf'),
+	mono: carregar('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff'),
+	monoNegrito: carregar('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff'),
 };
 
 export function largura(fonte, texto, tam, espaco = 0) {

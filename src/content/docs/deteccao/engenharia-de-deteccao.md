@@ -125,17 +125,14 @@ Trate regras como software:
 
 Uma organização possível do repositório:
 
-```text
-deteccoes/
-├── regras/
-│   └── m365/
-│       └── encaminhamento-externo.yml      ← a regra (Sigma ou formato nativo)
-├── testes/
-│   └── m365/
-│       ├── encaminhamento-externo.positivo.json   ← evento que DEVE disparar
-│       └── encaminhamento-externo.negativo.json   ← encaminhamento interno: NÃO deve disparar
-└── .github/workflows/validar.yml          ← roda os testes a cada mudança
-```
+<figure class="figura">
+<a href="/figuras/repositorio-deteccoes.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/repositorio-deteccoes-vertical.svg">
+<img src="/figuras/repositorio-deteccoes.svg" width="1010" height="690" loading="lazy" alt="Figura 1, um repositório de detecções em árvore de pastas. Na raiz, deteccoes/, com três itens. A pasta regras/m365/ contém encaminhamento-externo.yml, a regra (Sigma ou formato nativo). A pasta testes/m365/ contém encaminhamento-externo.positivo.json, o evento que deve disparar, e encaminhamento-externo.negativo.json, um encaminhamento interno que não deve disparar. Por fim, .github/workflows/validar.yml roda os testes a cada mudança.">
+</picture>
+</a>
+</figure>
 
 O teste negativo é tão importante quanto o positivo: ele impede que alguém "conserte" a regra de um jeito que a faça disparar para tudo. Ferramentas como a CLI do repositório `detection-rules` da Elastic e o `sigma-cli` permitem validar e converter regras no pipeline.
 

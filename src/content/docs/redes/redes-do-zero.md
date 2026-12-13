@@ -179,11 +179,14 @@ Redes locais podem ser divididas logicamente no mesmo switch, criando **VLANs** 
 
 Se os endereços privados não são alcançáveis pela internet, como a Marina abre um site? O firewall faz **NAT** (_Network Address Translation_, "tradução de endereços de rede"): quando um pacote sai, ele troca o IP privado de origem (`10.20.10.42`) pelo seu IP público (`198.51.100.10`) e anota a troca numa tabela. Quando a resposta chega, ele consulta a tabela e devolve o pacote ao computador certo.
 
-```text
- Estação da Marina          FW01 (NAT)                      Site na internet
- 10.20.10.42:52143   ──►   198.51.100.10:40211   ──────►    203.0.113.10:443
-                     ◄──                         ◄──────
-```
+<figure class="figura">
+<a href="/figuras/nat.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/nat-vertical.svg">
+<img src="/figuras/nat.svg" width="1010" height="632" loading="lazy" alt="Figura 1, NAT, entre a estação da Marina (10.20.10.42, porta 52143), o FW01 com NAT (198.51.100.10) e um site na internet (203.0.113.10, porta 443). 1: o pacote sai da estação com origem 10.20.10.42:52143. 2: o firewall troca a origem por 198.51.100.10:40211 e anota a troca. 3: a resposta do site volta para 198.51.100.10:40211. 4: o firewall consulta a tabela e devolve o pacote para 10.20.10.42:52143. Nota: para a internet, a empresa inteira tem um IP só; quem estava por trás de uma conexão, naquele minuto, só os registros de NAT do firewall dizem.">
+</picture>
+</a>
+</figure>
 
 **Consequência para a investigação:** para um servidor na internet, **toda a Hanabi Pay aparece com o mesmo IP**, `198.51.100.10`. Se um parceiro reclamar de um ataque vindo desse endereço, só os **registros de NAT do firewall** dizem qual computador interno estava por trás daquela conexão, naquele minuto. Sem esses registros, não há como saber.
 

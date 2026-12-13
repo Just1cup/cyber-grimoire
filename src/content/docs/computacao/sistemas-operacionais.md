@@ -33,16 +33,14 @@ Saber que Linux e macOS são "parentes" do Unix, e que o Windows tem outra orige
 
 O sistema operacional tem uma parte central, o **núcleo** ou **kernel**, que tem acesso total ao hardware. Os programas comuns, como navegador, Excel e até as ferramentas de linha de comando, rodam no **espaço do usuário** (_user mode_), com acesso limitado.
 
-```text
-  ┌───────────────────────────────────────────────────┐
-  │  Espaço do usuário: navegador, Excel, PowerShell   │   acesso limitado
-  ├──────────────── chamadas de sistema ──────────────┤
-  │  Núcleo (kernel): processos, memória, arquivos,    │   acesso total
-  │  rede, drivers                                     │
-  ├───────────────────────────────────────────────────┤
-  │  Hardware: processador, memória, disco, placa      │
-  └───────────────────────────────────────────────────┘
-```
+<figure class="figura">
+<a href="/figuras/so-camadas.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/so-camadas-vertical.svg">
+<img src="/figuras/so-camadas.svg" width="1010" height="712" loading="lazy" alt="Figura 1, as camadas de um sistema operacional, em três faixas empilhadas. No alto, o espaço do usuário (navegador, Excel, PowerShell), com acesso limitado. Abaixo, separado por uma linha tracejada chamada “chamadas de sistema”, atravessada por setas nos dois sentidos, fica o núcleo (kernel), que cuida de processos, memória, arquivos, rede e drivers, com acesso total. Na base, o hardware: processador, memória, disco e placa de rede, ligado ao núcleo. Nota: um programa comum não toca no hardware; ele pede ao núcleo por uma chamada de sistema, e o núcleo decide se atende.">
+</picture>
+</a>
+</figure>
 
 Quando um programa precisa de algo que só o núcleo pode fazer, como abrir um arquivo, criar um processo ou enviar dados pela rede, ele faz um pedido formal, a **chamada de sistema** (_system call_ ou _syscall_). É como o inquilino que não tem a chave da casa de máquinas e precisa pedir ao zelador.
 
@@ -65,27 +63,27 @@ No capítulo anterior você viu que um processo é um programa em execução. O 
 
 Os processos formam uma **árvore**, porque cada um tem um pai. No Windows, uma árvore típica do computador da Marina:
 
-```text
-wininit.exe
-└─ services.exe                      (gerencia os serviços)
-   └─ svchost.exe                    (hospeda serviços do Windows)
-explorer.exe                         (área de trabalho da Marina)
-├─ EXCEL.EXE
-├─ msedge.exe
-│  └─ msedge.exe                     (abas do navegador)
-└─ OUTLOOK.EXE
-```
+<figure class="figura">
+<a href="/figuras/processos-comum.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/processos-comum-vertical.svg">
+<img src="/figuras/processos-comum.svg" width="1010" height="628" loading="lazy" alt="Figura 2, uma árvore de processos comum. O wininit.exe é pai do services.exe (gerencia os serviços), que é pai do svchost.exe (hospeda serviços do Windows). Em outro ramo, o explorer.exe (área de trabalho da Marina) é pai do EXCEL.EXE, do msedge.exe e do OUTLOOK.EXE; o msedge.exe tem um filho msedge.exe (abas do navegador).">
+</picture>
+</a>
+</figure>
 
 *(Árvore simplificada e fictícia.)*
 
 Agora compare com esta:
 
-```text
-explorer.exe
-└─ OUTLOOK.EXE
-   └─ WINWORD.EXE                    (abriu um anexo)
-      └─ powershell.exe -enc JABjAD0A...   (?)
-```
+<figure class="figura">
+<a href="/figuras/processos-suspeita.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/processos-suspeita-vertical.svg">
+<img src="/figuras/processos-suspeita.svg" width="1010" height="458" loading="lazy" alt="Figura 3, uma árvore de processos suspeita. O explorer.exe é pai do OUTLOOK.EXE, que é pai do WINWORD.EXE (abriu um anexo), que é pai de powershell.exe -enc JABjAD0A..., destacado em vermelho: o Word abrindo um PowerShell com comando codificado. Nota: a árvore não prova nada sozinha (existem macros legítimas), mas é um indicador forte.">
+</picture>
+</a>
+</figure>
 
 O Word abrindo um PowerShell, e ainda com um comando codificado, é o tipo de **cadeia de processos** que a defesa aprende a reconhecer. A árvore não prova nada sozinha (existem macros legítimas), mas é um indicador forte, e você vai encontrá-la em [Como ataques acontecem](/ameacas/como-ataques-acontecem/) e nas regras de detecção.
 
@@ -158,13 +156,14 @@ O programa que lê o que você digita e executa os comandos se chama **shell** (
 
 Quase todo comando tem a mesma anatomia:
 
-```text
-ps    -o pid,ppid,user,cmd    -u rafael
-│     │                       │
-│     │                       └─ outra opção com seu valor: só os processos do usuário rafael
-│     └─ opção com valor: quais colunas mostrar
-└─ programa a executar
-```
+<figure class="figura">
+<a href="/figuras/comando-ps.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/comando-ps-vertical.svg">
+<img src="/figuras/comando-ps.svg" width="1010" height="394" loading="lazy" alt="Figura 4, as partes do comando ps -o pid,ppid,user,cmd -u rafael. Primeira parte, ps: o programa a executar. Segunda, -o pid,ppid,user,cmd: uma opção com valor, que diz quais colunas mostrar. Terceira, -u rafael: outra opção com seu valor, que limita aos processos do usuário rafael.">
+</picture>
+</a>
+</figure>
 
 - **Programa:** o primeiro termo é sempre o programa (`ps`, `ls`, `Get-Process`).
 - **Opções** (ou _flags_, parâmetros): mudam o comportamento. No Linux, normalmente começam com `-` ou `--` (`-l`, `--help`). No PowerShell, com `-` e um nome (`-Name`). No `cmd.exe`, às vezes com `/` (`/v`).
@@ -291,11 +290,14 @@ Os capítulos [Windows](/fundamentos/windows/) e [Linux](/fundamentos/linux/) ap
 
 1. Por que um programa comum não acessa o disco diretamente e precisa pedir ao núcleo?
 2. Na árvore de processos abaixo, o que chama a atenção?
-   ```text
-   services.exe
-   └─ sqlservr.exe
-      └─ cmd.exe /c whoami
-   ```
+<figure class="figura">
+<a href="/figuras/processos-exercicio.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/processos-exercicio-vertical.svg">
+<img src="/figuras/processos-exercicio.svg" width="1010" height="318" loading="lazy" alt="Figura 5, exercício. Árvore de processos: o services.exe é pai do sqlservr.exe, que é pai de cmd.exe /c whoami.">
+</picture>
+</a>
+</figure>
 3. Leia a permissão `-rwxrwxrwx` e diga quem pode fazer o quê. Por que isso seria um problema num script executado pelo root todo dia?
 4. Explique o que faz `ps -ef | grep api-server`.
 

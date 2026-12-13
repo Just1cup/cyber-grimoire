@@ -96,12 +96,14 @@ Outras siglas que aparecem no dia a dia: **IDS/IPS** (detecção e prevenção d
 
 ## Como elas se encaixam
 
-```text
- Endpoints (EDR/Sysmon) ─┐
- Rede (Zeek/Suricata) ───┼──► SIEM / XDR ──► Alertas ──► Analista ──► SOAR (resposta automatizada)
- Identidade (AD/Entra) ──┤        ▲
- Nuvem e SaaS ───────────┘        └── UEBA e threat intel enriquecem
-```
+<figure class="figura">
+<a href="/figuras/panorama-ferramentas.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/panorama-ferramentas-vertical.svg">
+<img src="/figuras/panorama-ferramentas.svg" width="1010" height="648" loading="lazy" alt="Figura 1, como as ferramentas se encaixam. Quatro fontes, Endpoints (EDR/Sysmon), Rede (Zeek/Suricata), Identidade (AD/Entra) e Nuvem e SaaS, convergem para o SIEM/XDR, que junta e correlaciona os dados. Por baixo, UEBA e threat intel enriquecem esses dados com contexto. Do SIEM, o fluxo segue para Alertas, depois para o Analista e por fim para o SOAR (resposta automatizada). Nota: visibilidade vem antes de detecção; se o log não chega ao SIEM, nenhuma regra resolve.">
+</picture>
+</a>
+</figure>
 
 - **Visibilidade vem antes de detecção.** Se o log não chega ao SIEM, nenhuma regra resolve. Mantenha um inventário de fontes e verifique a ingestão continuamente: uma fonte que para de enviar dados em silêncio é um ponto cego.
 - **Normalização** (Elastic Common Schema, Splunk CIM, ASIM no Sentinel) permite escrever uma regra que funcione para várias fontes.

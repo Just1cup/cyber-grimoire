@@ -30,16 +30,14 @@ Uma **API** (_Application Programming Interface_, "interface de programação de
 
 A forma mais comum é a **API REST** sobre HTTP, a mesma base da web que você viu em [Modelos de camadas e protocolos](/redes/modelos-e-protocolos/):
 
-```text
- Seu script                                             Serviço
-    │  GET /api/v3/files/<hash>                            │
-    │  Cabeçalho: x-apikey: <sua chave>                    │
-    ├──────────────────────────────────────────────────────►
-    │                                                      │
-    │  200 OK                                              │
-    │  {"data": {"attributes": {...}}}   ← JSON            │
-    ◄──────────────────────────────────────────────────────┤
-```
+<figure class="figura">
+<a href="/figuras/api-rest.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/api-rest-vertical.svg">
+<img src="/figuras/api-rest.svg" width="1010" height="460" loading="lazy" alt="Figura 1, uma chamada de API REST entre o seu script e o serviço. Passo 1: o script envia GET /api/v3/files/&lt;hash&gt;, com o cabeçalho x-apikey: &lt;sua chave&gt;. Passo 2: o serviço responde 200 OK, com a resposta em JSON: {&quot;data&quot;: {&quot;attributes&quot;: {...}}}.">
+</picture>
+</a>
+</figure>
 
 | Conceito | O que é |
 |---|---|
@@ -276,21 +274,14 @@ Quase toda ferramenta de segurança tem API REST: Splunk (`/services/search/jobs
 
 O playbook abaixo automatiza a parte mecânica da análise de um e-mail denunciado por um funcionário da Hanabi Pay. Os passos com ✋ exigem aprovação humana.
 
-```text
- E-mail denunciado pelo botão "Reportar phishing"
-   │
-   ├─ 1. Extrair remetente, assunto, links, anexos (hashes)
-   ├─ 2. Enriquecer: reputação dos domínios e hashes, idade dos domínios (RDAP)
-   ├─ 3. Buscar no Microsoft 365: quem mais recebeu o mesmo e-mail?
-   ├─ 4. Buscar no proxy: alguém acessou os links?
-   ├─ 5. Montar o resumo e abrir o caso para o N1
-   │
-   ├─ ✋ 6. Analista confirma: é phishing?
-   │       ├─ Não → fechar o caso, agradecer ao funcionário
-   │       └─ Sim ↓
-   ├─ ✋ 7. Remover o e-mail de todas as caixas e bloquear o remetente e os domínios
-   └─ 8. Se alguém acessou os links (passo 4): abrir caso de possível conta comprometida
-```
+<figure class="figura">
+<a href="/figuras/playbook-phishing.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/playbook-phishing-vertical.svg">
+<img src="/figuras/playbook-phishing.svg" width="1010" height="953" loading="lazy" alt="Figura 2, um playbook de SOAR para phishing. Começa quando alguém usa o botão “Reportar phishing”. Passos automáticos: 1, extrair remetente, assunto, links e anexos (hashes); 2, enriquecer com a reputação dos domínios e hashes e a idade dos domínios (RDAP); 3, buscar no Microsoft 365 quem mais recebeu o mesmo e-mail; 4, buscar no proxy se alguém acessou os links; 5, montar o resumo e abrir o caso para o N1. Passos humanos: 6, o analista confirma se é phishing (se não, fecha o caso e agradece ao funcionário; se sim, segue); 7, remover o e-mail de todas as caixas e bloquear o remetente e os domínios. Passo 8: se alguém acessou os links (passo 4), abrir o caso de possível conta comprometida. Nota: os passos 1 a 5 levam segundos para a automação e de 15 a 30 minutos para uma pessoa; o 6 e o 7 continuam humanos porque um erro de classificação apagaria e-mails legítimos de toda a empresa.">
+</picture>
+</a>
+</figure>
 
 Os passos 1 a 5 levam segundos para a automação e de 15 a 30 minutos para uma pessoa. Os passos 6 e 7 continuam humanos porque um erro de classificação apagaria e-mails legítimos de toda a empresa. O passo 8 liga este playbook ao de conta comprometida, que teria pegado o caso **HP-01** logo depois do clique.
 

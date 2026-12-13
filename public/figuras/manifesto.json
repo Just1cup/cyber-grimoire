@@ -1,0 +1,272 @@
+{
+	"hanabi-rede": {
+		"horizontal": [
+			1010,
+			809
+		],
+		"vertical": [
+			336,
+			1166
+		]
+	},
+	"computador": {
+		"horizontal": [
+			1010,
+			840
+		],
+		"vertical": [
+			336,
+			2506
+		]
+	},
+	"so-camadas": {
+		"horizontal": [
+			1010,
+			712
+		],
+		"vertical": [
+			336,
+			926
+		]
+	},
+	"processos-comum": {
+		"horizontal": [
+			1010,
+			628
+		],
+		"vertical": [
+			336,
+			792
+		]
+	},
+	"processos-suspeita": {
+		"horizontal": [
+			1010,
+			458
+		],
+		"vertical": [
+			336,
+			667
+		]
+	},
+	"comando-ps": {
+		"horizontal": [
+			1010,
+			394
+		],
+		"vertical": [
+			336,
+			677
+		]
+	},
+	"processos-exercicio": {
+		"horizontal": [
+			1010,
+			318
+		],
+		"vertical": [
+			336,
+			374
+		]
+	},
+	"url-partes": {
+		"horizontal": [
+			1010,
+			409
+		],
+		"vertical": [
+			336,
+			827
+		]
+	},
+	"dns-recursivo": {
+		"horizontal": [
+			1010,
+			892
+		],
+		"vertical": [
+			336,
+			2337
+		]
+	},
+	"tcp-aperto-de-mao": {
+		"horizontal": [
+			1010,
+			476
+		],
+		"vertical": [
+			336,
+			990
+		]
+	},
+	"jornada-proxy": {
+		"horizontal": [
+			1010,
+			876
+		],
+		"vertical": [
+			336,
+			2115
+		]
+	},
+	"nat": {
+		"horizontal": [
+			1010,
+			632
+		],
+		"vertical": [
+			336,
+			1496
+		]
+	},
+	"encapsulamento": {
+		"horizontal": [
+			1010,
+			812
+		],
+		"vertical": [
+			336,
+			1165
+		]
+	},
+	"osi-tcpip": {
+		"horizontal": [
+			1010,
+			676
+		],
+		"vertical": [
+			336,
+			756
+		]
+	},
+	"tcp-conexao": {
+		"horizontal": [
+			1010,
+			806
+		],
+		"vertical": [
+			336,
+			1799
+		]
+	},
+	"nome-dns": {
+		"horizontal": [
+			1010,
+			513
+		],
+		"vertical": [
+			336,
+			960
+		]
+	},
+	"pacote-dissecado": {
+		"horizontal": [
+			1010,
+			804
+		],
+		"vertical": [
+			336,
+			1109
+		]
+	},
+	"kerberos": {
+		"horizontal": [
+			1010,
+			730
+		],
+		"vertical": [
+			336,
+			1942
+		]
+	},
+	"cripto-simetrica": {
+		"horizontal": [
+			1010,
+			412
+		],
+		"vertical": [
+			336,
+			1141
+		]
+	},
+	"cadeia-certificados": {
+		"horizontal": [
+			1010,
+			506
+		],
+		"vertical": [
+			336,
+			1263
+		]
+	},
+	"vida-vulnerabilidade": {
+		"horizontal": [
+			1010,
+			881
+		],
+		"vertical": [
+			336,
+			1981
+		]
+	},
+	"caminho-do-log": {
+		"horizontal": [
+			1010,
+			728
+		],
+		"vertical": [
+			336,
+			1706
+		]
+	},
+	"panorama-ferramentas": {
+		"horizontal": [
+			1010,
+			648
+		],
+		"vertical": [
+			336,
+			1188
+		]
+	},
+	"repositorio-deteccoes": {
+		"horizontal": [
+			1010,
+			690
+		],
+		"vertical": [
+			336,
+			971
+		]
+	},
+	"diamond-model": {
+		"horizontal": [
+			1010,
+			730
+		],
+		"vertical": [
+			336,
+			979
+		]
+	},
+	"api-rest": {
+		"horizontal": [
+			1010,
+			460
+		],
+		"vertical": [
+			336,
+			780
+		]
+	},
+	"playbook-phishing": {
+		"horizontal": [
+			1010,
+			953
+		],
+		"vertical": [
+			336,
+			2819
+		]
+	}
+}

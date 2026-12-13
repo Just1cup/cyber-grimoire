@@ -38,10 +38,14 @@ A era moderna começa nos anos 1970: o **DES** vira padrão nos EUA em 1977 e, n
 
 Na criptografia **simétrica**, a **mesma chave** cifra e decifra. A mensagem original (o **texto claro**) passa pelo algoritmo com a chave e vira o **texto cifrado**, que parece lixo aleatório. Com a mesma chave, o processo se inverte.
 
-```text
- "fatura 1234"  ──[ AES + chave K ]──►  9f 3a c1 07 ...  ──[ AES + chave K ]──►  "fatura 1234"
-  texto claro                             texto cifrado                            texto claro
-```
+<figure class="figura">
+<a href="/figuras/cripto-simetrica.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/cripto-simetrica-vertical.svg">
+<img src="/figuras/cripto-simetrica.svg" width="1010" height="412" loading="lazy" alt="Figura 1, criptografia simétrica. O texto claro “fatura 1234” passa pelo AES com a chave K e vira o texto cifrado 9f 3a c1 07..., ilegível, que parece lixo aleatório. Passando de novo pelo AES com a mesma chave K, volta a ser “fatura 1234”.">
+</picture>
+</a>
+</figure>
 
 **Analogia:** um cofre com uma chave. Quem tem cópia da chave abre e fecha.
 
@@ -126,13 +130,14 @@ Um **certificado digital** (padrão **X.509**, [RFC 5280](https://www.rfc-editor
 
 Os navegadores e sistemas operacionais vêm com uma lista de **autoridades raiz** em que confiam, o **repositório de confiança** (_trust store_). As raízes assinam autoridades **intermediárias**, que assinam os certificados dos sites:
 
-```text
- [AC Raiz]                  ← já vem instalada no sistema; guardada offline
-     │ assina
- [AC Intermediária]         ← emite os certificados do dia a dia
-     │ assina
- [www.hanabipay.example]    ← apresentado pelo servidor
-```
+<figure class="figura">
+<a href="/figuras/cadeia-certificados.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/cadeia-certificados-vertical.svg">
+<img src="/figuras/cadeia-certificados.svg" width="1010" height="506" loading="lazy" alt="Figura 2, a cadeia de confiança dos certificados, em três etapas ligadas por setas “assina”. A AC Raiz já vem instalada no sistema e fica guardada offline; ela assina a AC Intermediária, que trabalha no dia a dia emitindo os certificados dos sites; a intermediária assina o certificado de www.hanabipay.example, apresentado pelo servidor. Nota: o navegador confere de trás para a frente, do certificado do site até uma raiz do repositório de confiança.">
+</picture>
+</a>
+</figure>
 
 O navegador sobe a cadeia conferindo cada assinatura até chegar a uma raiz em que confia. Esse sistema de autoridades, certificados, regras e repositórios se chama **PKI** (_Public Key Infrastructure_, "infraestrutura de chaves públicas").
 

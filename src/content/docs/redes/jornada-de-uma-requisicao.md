@@ -29,14 +29,14 @@ Vamos acompanhar esse pedido duas vezes:
 
 Um endereço web, ou **URL** (_Uniform Resource Locator_, "localizador uniforme de recursos"), tem partes com funções diferentes:
 
-```text
-https :// www.fornecedor.example /faturas ?mes=11
-  │              │                  │        │
-  │              │                  │        └─ consulta (query): parâmetros extras
-  │              │                  └─ caminho: qual recurso dentro do site
-  │              └─ host: o nome do servidor, que precisa virar um IP
-  └─ esquema: o protocolo (https → HTTP sobre TLS, porta 443 por padrão)
-```
+<figure class="figura">
+<a href="/figuras/url-partes.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/url-partes-vertical.svg">
+<img src="/figuras/url-partes.svg" width="1010" height="409" loading="lazy" alt="Figura 1, as partes da URL https://www.fornecedor.example/faturas?mes=11. 1, esquema, https: o protocolo, HTTP sobre TLS, porta 443 por padrão. 2, host, www.fornecedor.example: o nome do servidor, que precisa virar um IP. 3, caminho, /faturas: qual recurso dentro do site. 4, consulta (query), ?mes=11: parâmetros extras.">
+</picture>
+</a>
+</figure>
 
 Como a URL não diz a porta, o navegador usa a padrão do esquema: **443** para `https`. O navegador também confere se já tem uma conexão aberta com esse site que possa reaproveitar, e se a página está em cache. Vamos supor que é a primeira visita do dia.
 
@@ -50,19 +50,14 @@ O navegador sabe o **nome** (`www.fornecedor.example`), mas a rede só entrega p
 
 O resolvedor, se não tiver a resposta em cache, faz a busca recursiva que você viu no capítulo anterior:
 
-```text
- Notebook          Resolvedor            Raiz           TLD .example     Autoritativo de
- da Marina         (provedor)                                            fornecedor.example
-    │                  │                   │                 │                  │
-    │─ A www.forn...? ►│                   │                 │                  │
-    │                  │─ quem cuida de .example? ─►│        │                  │
-    │                  │◄──── pergunte a X ──────── │        │                  │
-    │                  │─ quem cuida de fornecedor.example? ─►│                 │
-    │                  │◄──── pergunte a Y ────────────────── │                 │
-    │                  │─ A www.fornecedor.example? ─────────────────────────► │
-    │                  │◄──── 203.0.113.10 (TTL 300) ──────────────────────── │
-    │◄─ 203.0.113.10 ──│                   │                 │                  │
-```
+<figure class="figura">
+<a href="/figuras/dns-recursivo.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/dns-recursivo-vertical.svg">
+<img src="/figuras/dns-recursivo.svg" width="1010" height="892" loading="lazy" alt="Figura 2, a busca recursiva do DNS entre o notebook da Marina, o resolvedor do provedor, o servidor raiz, o servidor do TLD .example e o servidor autoritativo de fornecedor.example. 1: o notebook pergunta ao resolvedor o registro A de www.fornecedor.example. 2: o resolvedor pergunta à raiz quem cuida de .example e ouve “pergunte ao servidor X”. 3: pergunta ao TLD quem cuida de fornecedor.example e ouve “pergunte ao servidor Y”. 4: pergunta ao autoritativo o registro A de www.fornecedor.example e recebe a resposta final, 203.0.113.10, com TTL 300. 5: o resolvedor guarda em cache e responde 203.0.113.10 ao notebook. Nota: o notebook faz uma pergunta só; quem corre atrás das respostas é o resolvedor.">
+</picture>
+</a>
+</figure>
 
 Cada pergunta e resposta é um datagrama **UDP** para a porta **53**. Ao fim, o notebook guarda `203.0.113.10` em cache por até 300 segundos.
 
@@ -80,11 +75,14 @@ Repare: o pacote vai ter **IP de destino** `203.0.113.10` (o site), mas **MAC de
 
 Agora o notebook inicia o aperto de mão TCP com `203.0.113.10:443`, usando uma porta temporária, digamos **52143**:
 
-```text
-192.168.0.15:52143  ── SYN ──────►  203.0.113.10:443
-192.168.0.15:52143  ◄── SYN-ACK ──  203.0.113.10:443
-192.168.0.15:52143  ── ACK ──────►  203.0.113.10:443
-```
+<figure class="figura">
+<a href="/figuras/tcp-aperto-de-mao.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/tcp-aperto-de-mao-vertical.svg">
+<img src="/figuras/tcp-aperto-de-mao.svg" width="1010" height="476" loading="lazy" alt="Figura 3, o aperto de mão TCP entre o notebook da Marina (192.168.0.15, porta 52143) e o site do fornecedor (203.0.113.10, porta 443). 1: o notebook envia SYN. 2: o site responde SYN-ACK. 3: o notebook envia ACK, e a conexão está aberta.">
+</picture>
+</a>
+</figure>
 
 Três pacotes, uma ida e volta e meia, e a conexão está aberta. Se o servidor estivesse fora do ar, o notebook receberia um RST (porta fechada) ou nenhuma resposta (filtrada), e o navegador mostraria um erro de conexão.
 
@@ -149,16 +147,14 @@ Um **proxy** web é um intermediário: as estações não falam diretamente com 
 
 Com um proxy configurado no navegador, a jornada fica assim:
 
-```text
- HNB-WS-042            PROXY01               FW01 (NAT)          www.fornecedor.example
- 10.20.10.42           10.20.20.5            198.51.100.10       203.0.113.10
-     │                     │                     │                       │
- 1   │─ DNS: proxy01? ─► DC01 (resposta: 10.20.20.5)                     │
- 2   │─ TCP + "CONNECT www.fornecedor.example:443" ►│                     │
- 3   │                     │─ DNS: www.fornecedor.example? ─► DC01      │
- 4   │                     │─ TCP 10.20.20.5:40877 ─►│─ 198.51.100.10:40211 ─►│
- 5   │◄═══════════ túnel TLS fim a fim (estação ↔ site), através do proxy ═════►│
-```
+<figure class="figura">
+<a href="/figuras/jornada-proxy.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/jornada-proxy-vertical.svg">
+<img src="/figuras/jornada-proxy.svg" width="1010" height="876" loading="lazy" alt="Figura 4, a jornada com um proxy no meio, entre a HNB-WS-042 (10.20.10.42), o DC01 (DNS interno), o PROXY01 (10.20.20.5), o FW01 com NAT (198.51.100.10) e o site (203.0.113.10). 1: a estação pergunta ao DC01 o endereço de proxy01 e recebe 10.20.20.5. 2: a estação abre TCP com o proxy e envia CONNECT www.fornecedor.example:443. 3: o proxy pergunta ao DC01 o endereço de www.fornecedor.example. 4: o proxy abre TCP a partir de 10.20.20.5:40877; ao passar pelo FW01, a conexão sai como 198.51.100.10:40211 (NAT). 5: um túnel TLS fim a fim liga a estação ao site; o proxy transporta os bytes, mas não lê o conteúdo cifrado. Nota: a estação não resolve o nome do site; no log do proxy ficam o nome do site, o horário e o volume.">
+</picture>
+</a>
+</figure>
 
 Passo a passo:
 

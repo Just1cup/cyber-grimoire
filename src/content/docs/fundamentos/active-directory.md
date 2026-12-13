@@ -63,18 +63,14 @@ Você mostrou o documento uma única vez. É assim que o Kerberos dá login úni
 
 O KDC (_Key Distribution Center_, "centro de distribuição de chaves") roda em cada controlador de domínio (DC) e usa a base do AD DS.
 
-```text
-  Estação da Marina                  DC01 (KDC)                    FS01 (serviço)
-        │                               │                               │
-   1    │── AS-REQ (sou marina) ───────►│                               │
-        │◄─ AS-REP (TGT) ───────────────│  evento 4768                  │
-        │                               │                               │
-   2    │── TGS-REQ (TGT + "quero cifs/FS01") ►│                        │
-        │◄─ TGS-REP (ticket de serviço) ─│  evento 4769                  │
-        │                               │                               │
-   3    │── AP-REQ (ticket de serviço) ────────────────────────────────►│
-        │◄─ acesso liberado ────────────────────────────────────────────│  evento 4624 no FS01
-```
+<figure class="figura">
+<a href="/figuras/kerberos.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/kerberos-vertical.svg">
+<img src="/figuras/kerberos.svg" width="1010" height="730" loading="lazy" alt="Figura 1, Kerberos, do login ao arquivo, como troca de mensagens entre a estação da Marina (HNB-WS-042), o DC01 (KDC, controlador de domínio) e o FS01 (servidor de arquivos). Passo 1: a estação envia AS-REQ (“sou a marina”) ao DC01, que responde AS-REP com o TGT, a pulseira; gera o evento 4768. Passo 2: a estação envia TGS-REQ com o TGT e o pedido de cifs/FS01; o DC01 responde TGS-REP com o ticket de serviço, o bilhete; evento 4769. Passo 3: a estação apresenta o ticket ao FS01 em AP-REQ e recebe acesso liberado; evento 4624 no FS01. Nota: o FS01 valida o ticket sozinho, sem consultar o DC; quem falsifica ou rouba um ticket entra se passando pela vítima.">
+</picture>
+</a>
+</figure>
 
 1. **AS-REQ / AS-REP:** o usuário se autentica e recebe um **TGT** (Ticket-Granting Ticket), cifrado com a chave da conta `krbtgt`. Evento **4768** no DC.
 2. **TGS-REQ / TGS-REP:** com o TGT, o cliente pede um **ticket de serviço** para um SPN. O ticket é cifrado com a chave da conta do serviço. Evento **4769**.

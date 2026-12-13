@@ -61,17 +61,14 @@ Modelos são **mapas**: não dizem o que aconteceu, mas mostram onde procurar e 
 
 Proposto em 2013 por Caltagirone, Pendergast e Betz, o **Diamond Model** descreve cada evento de intrusão por quatro vértices ligados entre si:
 
-```text
-                Adversário
-                    ▲
-                   ╱ ╲
-                  ╱   ╲
-     Infraestrutura ◄─► Capacidade
-                  ╲   ╱
-                   ╲ ╱
-                    ▼
-                  Vítima
-```
+<figure class="figura">
+<a href="/figuras/diamond-model.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/diamond-model-vertical.svg">
+<img src="/figuras/diamond-model.svg" width="1010" height="730" loading="lazy" alt="Figura 1, o Diamond Model, um losango com quatro vértices. No alto, o Adversário (quem ataca); à esquerda, a Infraestrutura (domínios, IPs, servidores); à direita, a Capacidade (malware, kits, técnicas); embaixo, a Vítima (pessoa, conta, empresa). Setas de duas pontas ligam o Adversário à Infraestrutura e à Capacidade, a Infraestrutura à Capacidade, e as duas à Vítima. Nota: cada ligação é um caminho de investigação; de um vértice conhecido, procure os vizinhos.">
+</picture>
+</a>
+</figure>
 
 O caso **HP-01** no diamante:
 

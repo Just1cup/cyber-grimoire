@@ -13,16 +13,14 @@ sidebar:
 
 ## O caminho de um log
 
-```text
- Fontes             Coleta           Processamento                  Armazenamento      Uso
-┌──────────┐    ┌───────────┐    ┌───────────────────────────┐    ┌────────────┐    ┌──────────────────┐
-│ Windows  │──► │ agentes   │──► │ parsing → normalização →  │──► │   SIEM     │──► │ busca             │
-│ Linux    │    │ syslog    │    │ enriquecimento            │    │ (índices)  │    │ correlação        │
-│ firewall │    │ APIs      │    │                           │    │            │    │ regras → alertas  │
-│ nuvem    │    └───────────┘    └───────────────────────────┘    └────────────┘    │ painéis, caçadas  │
-│ EDR      │                                                                        └──────────────────┘
-└──────────┘
-```
+<figure class="figura">
+<a href="/figuras/caminho-do-log.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/caminho-do-log-vertical.svg">
+<img src="/figuras/caminho-do-log.svg" width="1010" height="728" loading="lazy" alt="Figura 1, o caminho de um log, em cinco etapas. 1, Fontes: Windows, Linux, firewall, nuvem, EDR. 2, Coleta: agentes, syslog, APIs. 3, Processamento: parsing, normalização e enriquecimento. 4, Armazenamento: o SIEM, em índices, guardado pelo período da retenção. 5, Uso: busca, correlação, regras que geram alertas, painéis e caçadas.">
+</picture>
+</a>
+</figure>
 
 Você já conhece as primeiras etapas, de [Logs, eventos e telemetria](/logs/logs-e-telemetria/). O lugar onde tudo isso se junta é o **SIEM**, uma plataforma que recebe os logs de todas as fontes, guarda por um período definido (a **retenção**), permite buscar e cruzar os dados e executa **regras de detecção** continuamente. O [Panorama de ferramentas](/deteccao/panorama/) compara o SIEM com EDR, XDR, NDR e SOAR; aqui o foco é o que acontece com os dados.
 

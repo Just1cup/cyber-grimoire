@@ -84,25 +84,14 @@ Este é o primeiro pacote com dados dessa conversa, o pedido HTTP, dissecado cam
 
 *(Pacote fictício, mas consistente: os campos, tamanhos e valores seguem os padrões dos protocolos.)*
 
-```text
-┌────────────────────────── Quadro Ethernet (14 bytes de cabeçalho) ──────────────────────────┐
-│ MAC destino: bc:24:11:00:20:40   MAC origem: bc:24:11:00:20:60   EtherType: 0x0800 (IPv4)    │
-│ ┌──────────────────────────── Pacote IPv4 (20 bytes de cabeçalho) ───────────────────────┐  │
-│ │ Versão 4 · Tamanho total 140 · TTL 64 · Protocolo 6 (TCP)                               │  │
-│ │ Origem 10.20.20.60  →  Destino 10.20.20.40                                              │  │
-│ │ ┌──────────────────────── Segmento TCP (20 bytes de cabeçalho) ───────────────────────┐ │  │
-│ │ │ Porta origem 45210 → Porta destino 8080                                              │ │  │
-│ │ │ Seq 1001 · Ack 5001 · Flags [PSH, ACK] · Janela 502                                  │ │  │
-│ │ │ ┌──────────────────── Carga útil: HTTP (100 bytes) ──────────────────────────────┐  │ │  │
-│ │ │ │ GET /cotacao?moeda=USD HTTP/1.1                                                 │  │ │  │
-│ │ │ │ Host: 10.20.20.40:8080                                                          │  │ │  │
-│ │ │ │ User-Agent: hanabi-api/2.4                                                      │  │ │  │
-│ │ │ │ Accept: */*                                                                     │  │ │  │
-│ │ │ └─────────────────────────────────────────────────────────────────────────────────┘  │ │  │
-│ │ └──────────────────────────────────────────────────────────────────────────────────────┘ │  │
-│ └─────────────────────────────────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<figure class="figura">
+<a href="/figuras/pacote-dissecado.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/pacote-dissecado-vertical.svg">
+<img src="/figuras/pacote-dissecado.svg" width="1010" height="804" loading="lazy" alt="Figura 1, um pacote dissecado, em caixas uma dentro da outra. Quadro Ethernet (14 bytes de cabeçalho): MAC destino bc:24:11:00:20:40, MAC origem bc:24:11:00:20:60, EtherType 0x0800 (IPv4). Dentro, o pacote IPv4 (20 bytes de cabeçalho): versão 4, tamanho total 140, TTL 64, protocolo 6 (TCP), origem 10.20.20.60, destino 10.20.20.40. Dentro, o segmento TCP (20 bytes de cabeçalho): porta de origem 45210, porta de destino 8080, Seq 1001, Ack 5001, flags PSH e ACK, janela 502. Dentro, a carga útil HTTP (100 bytes): GET /cotacao?moeda=USD HTTP/1.1, Host: 10.20.20.40:8080, User-Agent: hanabi-api/2.4, Accept: */*.">
+</picture>
+</a>
+</figure>
 
 Os números de sequência foram simplificados (o Wireshark, por padrão, também mostra números **relativos**, começando em 0 ou 1, para facilitar a leitura).
 

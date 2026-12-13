@@ -57,24 +57,14 @@ Repare na separação entre `rafael.lima` e `adm.rafael`. É uma boa prática qu
 
 A rede da Hanabi Pay é dividida em **segmentos**, como os andares de um prédio com portas controladas entre eles. Cada segmento agrupa computadores com a mesma função, e o **firewall** decide o que pode passar de um para outro.
 
-```text
-                               Internet
-                                   │
-                    ┌──────────────┴──────────────┐
-                    │   FW01  (firewall)           │  IP público de saída: 198.51.100.10
-                    └──┬──────────┬────────────┬──┘
-                       │          │            │
-            DMZ 172.16.50.0/24    │      Wi-Fi visitantes 10.20.99.0/24 (isolada)
-            WEB01 .20 (site)      │
-                                  │  rede interna 10.20.0.0/16
-         ┌────────────────────────┼─────────────────────────────┐
-         │                        │                             │
-  Estações (VLAN 10)       Servidores (VLAN 20)          TI e segurança (VLAN 30)
-  10.20.10.0/24            10.20.20.0/24                 10.20.30.0/24
-  HNB-WS-042 .42 (Marina)  PROXY01 .5    DC01 .10        HNB-IT-07 .7 (Rafael)
-  ...                      DC02 .11      FS01 .30        SIEM01 .50
-                           SQL01 .40     SRV-API01 .60
-```
+<figure class="figura">
+<a href="/figuras/hanabi-rede.svg" title="Abrir a figura em tamanho cheio">
+<picture>
+<source media="(max-width: 50rem)" srcset="/figuras/hanabi-rede-vertical.svg">
+<img src="/figuras/hanabi-rede.svg" width="1010" height="809" loading="lazy" alt="Figura 1, a rede da Hanabi Pay. No topo, a internet, ligada ao firewall FW01, cujo IP público de saída é 198.51.100.10. Do firewall saem três ramos. À esquerda, a DMZ, rede 172.16.50.0/24, com o WEB01 (.20), que hospeda o site. À direita, a rede Wi-Fi de visitantes, 10.20.99.0/24, marcada como isolada. Embaixo, a rede interna 10.20.0.0/16, dividida em três VLANs: Estações (VLAN 10, 10.20.10.0/24), com a HNB-WS-042 (.42) da Marina e as demais estações; Servidores (VLAN 20, 10.20.20.0/24), com PROXY01 (.5), DC01 (.10), DC02 (.11), FS01 (.30), SQL01 (.40) e SRV-API01 (.60); e TI e segurança (VLAN 30, 10.20.30.0/24), com a HNB-IT-07 (.7) do Rafael e o SIEM01 (.50).">
+</picture>
+</a>
+</figure>
 
 *(Diagrama fictício. Os números depois do ponto, como `.42`, são a parte final do endereço: `HNB-WS-042` é `10.20.10.42`.)*
 
