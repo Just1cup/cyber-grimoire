@@ -1,0 +1,91 @@
+# Verifica se PRs e issues seguem os combinados (descrição, fontes, checklist)
+# antes de entrarem na fila de revisão.
+#
+# Segurança: roda com pull_request_target para poder comentar e rotular PRs de forks,
+# por isso NUNCA faz checkout nem executa código do PR. Só lê a descrição e a lista
+# de arquivos pela API; as regras vêm do branch main.
+name: Requisitos
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: requisitos-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  requisitos:
+    name: Requisitos da contribuição
+    runs-on: ubuntu-latest
+    if: github.event.sender.type != 'Bot'
+    steps:
+      - name: Regras do branch main
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Verificar e rotular
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { validarPR, validarIssue, comentario, MARCADOR } = require('./.github/scripts/requisitos.cjs');
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const item = pr || context.payload.issue;
+            const numero = item.number;
+            const repoUrl = context.payload.repository.html_url;
+
+            let resultado;
+            if (pr) {
+              const arquivos = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: numero, per_page: 100 });
+              resultado = validarPR({ corpo: pr.body, arquivos: arquivos.map((a) => a.filename) });
+            } else {
+              resultado = validarIssue({ corpo: item.body });
+            }
+
+            // Rótulos
+            const rotulos = {
+              'pronto-para-revisão': { color: '3dffb5', description: 'Segue os combinados; na fila de revisão' },
+              'aguardando-ajustes': { color: 'ffcf5a', description: 'Falta algo dos combinados; ainda não entra na revisão' },
+            };
+            for (const [name, dados] of Object.entries(rotulos)) {
+              try { await github.rest.issues.createLabel({ owner, repo, name, ...dados }); } catch (e) { if (e.status !== 422) throw e; }
+            }
+            const certo = resultado.ok ? 'pronto-para-revisão' : 'aguardando-ajustes';
+            const errado = resultado.ok ? 'aguardando-ajustes' : 'pronto-para-revisão';
+            try { await github.rest.issues.removeLabel({ owner, repo, issue_number: numero, name: errado }); } catch (e) { if (e.status !== 404) throw e; }
+            await github.rest.issues.addLabels({ owner, repo, issue_number: numero, labels: [certo] });
+
+            // Comentário único, atualizado a cada execução
+            const corpo = comentario(resultado, pr ? 'Este PR' : 'Esta issue', repoUrl);
+            const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: numero, per_page: 100 });
+            const anterior = comentarios.find((c) => c.user.type === 'Bot' && c.body.includes(MARCADOR));
+            if (anterior) {
+              if (anterior.body !== corpo) await github.rest.issues.updateComment({ owner, repo, comment_id: anterior.id, body: corpo });
+            } else if (!resultado.ok || pr) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: numero, body: corpo });
+            }
+
+            // Status no commit do PR (pode ser exigido antes do merge)
+            if (pr) {
+              await github.rest.repos.createCommitStatus({
+                owner, repo, sha: pr.head.sha,
+                context: 'cyber-grimoire/requisitos',
+                state: resultado.ok ? 'success' : 'failure',
+                description: resultado.ok ? 'Segue os combinados' : `${resultado.problemas.length} ajuste(s) pendente(s): veja o comentário`,
+                target_url: `${repoUrl}/pull/${numero}`,
+              });
+            }
+
+            if (!resultado.ok) core.setFailed(resultado.problemas.join('\n'));

@@ -1,0 +1,38 @@
+# Compila o site e checa o conteúdo (frontmatter, links internos, segredos vazados).
+# Roda o código do PR, então só tem permissão de leitura.
+name: Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build e conteúdo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Checar conteúdo
+        run: node scripts/validar-conteudo.mjs
+
+      - name: Build
+        run: npm run build

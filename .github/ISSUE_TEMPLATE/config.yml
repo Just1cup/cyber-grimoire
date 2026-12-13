@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guia de contribuição
+    url: https://github.com/Just1cup/cyber-grimoire/blob/main/CONTRIBUTING.md
+    about: Combinados, como funciona a revisão e o que é verificado automaticamente.

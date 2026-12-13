@@ -28,6 +28,8 @@ Este projeto só faz sentido se for vivo. Segurança muda todo dia, e ninguém s
 
 **Cada pull request é estudado e revisado antes de qualquer merge.** Conferimos as fontes, testamos consultas e comandos e verificamos se o conteúdo mantém o foco defensivo. Às vezes isso leva alguns dias, ou pedimos ajustes: é o que garante que quem estuda aqui possa confiar no que lê.
 
+Antes disso, uma **verificação automática** confere se o PR ou a issue segue os combinados: descrição preenchida, **fontes com link** para mudanças de conteúdo, checklist marcado, site compilando e nenhum link quebrado ou segredo vazado. Quem cumpre recebe o rótulo `pronto-para-revisão` e entra na fila; quem não cumpre recebe `aguardando-ajustes` e um comentário dizendo o que falta. Detalhes no [guia de contribuição](CONTRIBUTING.md#verificação-automática).
+
 ### Como contribuir
 
 1. **Achou um problema ou tem uma ideia?** Abra uma [issue](https://github.com/Just1cup/cyber-grimoire/issues) descrevendo o que mudar e, se possível, a fonte.

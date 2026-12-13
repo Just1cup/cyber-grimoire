@@ -18,6 +18,26 @@ Obrigado por querer contribuir com o Cyber Grimoire! Este acervo é feito pela c
 6. **Escreva para quem está aprendendo.** Português claro, siglas explicadas na primeira menção (ou no glossário), exemplos concretos.
 7. **Corrigiu uma informação errada?** Registre também em `src/content/docs/referencia/notas-de-revisao.md`.
 
+## Verificação automática
+
+Antes da revisão humana, cada contribuição passa por uma verificação automática. **Só entra na fila de revisão o que cumpre os combinados.**
+
+**Pull requests:**
+
+| Verificação | O que é exigido |
+|---|---|
+| **Requisitos da contribuição** | Seção "O que muda" preenchida; pelo menos um link em "Fontes" quando o PR altera conteúdo (`src/content/docs`); todos os itens do checklist marcados. |
+| **Build e conteúdo** | O site compila; todo verbete tem `title` e `description`; nenhum link interno quebrado; nenhum segredo com cara de real (chaves privadas, tokens de nuvem, GitHub ou Slack). |
+
+**Issues:** são abertas pelos formulários **Conteúdo** (que exige fontes com link) ou **Problema no site**.
+
+O resultado aparece como rótulo:
+
+- `pronto-para-revisão`: cumpre os combinados e entrou na fila;
+- `aguardando-ajustes`: falta algo. Um comentário automático lista o que corrigir, e a verificação roda de novo sempre que você edita a descrição ou envia um commit.
+
+PRs só podem receber merge com as duas verificações aprovadas.
+
 ## Como funciona a revisão
 
 **Cada pull request é estudado e revisado antes de qualquer merge.** Na revisão, conferimos:
