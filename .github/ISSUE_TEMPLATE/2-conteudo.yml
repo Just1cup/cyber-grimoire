@@ -1,0 +1,40 @@
+name: "~ Novo conteúdo"
+description: Pedir ou propor a inclusão de um tema, técnica, detecção, caso real ou laboratório.
+title: "~ "
+labels: ["conteúdo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O título começa com `~` (inclusão de conteúdo). Mantenha o símbolo e resuma o tema, por exemplo: `~ Detecção de abuso de RMM`.
+        Propostas sem fonte com link recebem `aguardando-ajustes` e não entram na fila de revisão.
+  - type: input
+    id: tema
+    attributes:
+      label: Tema
+      description: Assunto do conteúdo e, se já souber, em qual seção ele entraria.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: O que deve ser incluído e por que é útil para quem estuda ou defende.
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes
+      description: Pelo menos um link para uma fonte confiável, de preferência primária (documentação oficial, NIST, MITRE, CISA, relatório de quem investigou o caso).
+    validations:
+      required: true
+  - type: checkboxes
+    id: combinados
+    attributes:
+      label: Combinados
+      options:
+        - label: O conteúdo proposto tem foco defensivo.
+          required: true
+        - label: Não incluí dados sensíveis (IOCs internos, logs de clientes, credenciais, informação sob TLP restrito).
+          required: true

@@ -67,6 +67,20 @@ O Cyber Grimoire só existe porque pessoas compartilham o que sabem. **Contribui
 Cada pull request é estudado e revisado antes de qualquer merge: conferimos as fontes, testamos consultas e comandos e verificamos se o conteúdo mantém o foco defensivo. Isso garante que quem estuda aqui possa confiar no que lê.
 :::
 
+Todo título de issue ou pull request começa com um símbolo que identifica o tipo da contribuição:
+
+| Símbolo | Significado |
+|---|---|
+| `!` | Erro, bug ou informação incorreta (relato numa issue) |
+| `!~` | Correção do erro (no pull request) |
+| `~` | Inclusão de conteúdo novo |
+| `^` | Atualização ou melhoria de conteúdo existente |
+| `-` | Remoção de conteúdo obsoleto |
+| `*` | Melhorias no site |
+| `$` | Build, CI/CD e dependências |
+| `<` | Reversão de uma mudança |
+| `?` | Dúvida ou discussão |
+
 Os combinados (citar fonte, testar o que publica, foco defensivo, nada de dados sensíveis) estão no [guia de contribuição](https://github.com/Just1cup/cyber-grimoire/blob/main/CONTRIBUTING.md).
 
 ## Sobre a revisão do conteúdo

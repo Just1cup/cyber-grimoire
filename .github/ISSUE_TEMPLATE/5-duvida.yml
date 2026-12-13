@@ -1,0 +1,15 @@
+name: "? Dúvida ou discussão"
+description: Uma dúvida sobre o conteúdo, uma ideia ainda em aberto ou uma proposta para discutir antes de escrever.
+title: "? "
+labels: ["dúvida"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O título começa com `?` (dúvida ou discussão). Exemplo: `? Vale ter uma seção sobre OT/ICS?`
+  - type: textarea
+    id: duvida
+    attributes:
+      label: Sua dúvida ou proposta
+    validations:
+      required: true

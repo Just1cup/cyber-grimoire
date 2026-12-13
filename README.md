@@ -28,13 +28,25 @@ Este projeto só faz sentido se for vivo. Segurança muda todo dia, e ninguém s
 
 **Cada pull request é estudado e revisado antes de qualquer merge.** Conferimos as fontes, testamos consultas e comandos e verificamos se o conteúdo mantém o foco defensivo. Às vezes isso leva alguns dias, ou pedimos ajustes: é o que garante que quem estuda aqui possa confiar no que lê.
 
-Antes disso, uma **verificação automática** confere se o PR ou a issue segue os combinados: descrição preenchida, **fontes com link** para mudanças de conteúdo, checklist marcado, site compilando e nenhum link quebrado ou segredo vazado. Quem cumpre recebe o rótulo `pronto-para-revisão` e entra na fila; quem não cumpre recebe `aguardando-ajustes` e um comentário dizendo o que falta. Detalhes no [guia de contribuição](CONTRIBUTING.md#verificação-automática).
+Antes disso, uma **verificação automática** confere se o PR ou a issue segue os combinados: título com símbolo de identificação, descrição preenchida, **fontes com link** para mudanças de conteúdo, checklist marcado, site compilando e nenhum link quebrado ou segredo vazado. Quem cumpre recebe o rótulo `pronto-para-revisão` e entra na fila; quem não cumpre recebe `aguardando-ajustes` e um comentário dizendo o que falta. Detalhes no [guia de contribuição](CONTRIBUTING.md#verificação-automática).
 
 ### Como contribuir
 
 1. **Achou um problema ou tem uma ideia?** Abra uma [issue](https://github.com/Just1cup/cyber-grimoire/issues) descrevendo o que mudar e, se possível, a fonte.
 2. **Quer editar direto?** Cada página do site tem o link **"Editar página"**, que abre o arquivo aqui no GitHub para você propor a mudança.
 3. **Mudança maior?** Faça um fork, crie um branch, edite os arquivos em `src/content/docs/` e abra um pull request.
+
+### Símbolos de identificação
+
+Todo título de issue, PR e commit começa com um símbolo:
+
+| | | | |
+|---|---|---|---|
+| `!` erro (relato) | `!~` correção | `~` conteúdo novo | `^` atualização |
+| `-` remoção | `*` site | `$` build e CI/CD | `<` reversão |
+| `?` dúvida | | | |
+
+Exemplo: uma issue `! LogonType 9 descrito como RDP` é resolvida pelo PR `!~ Corrige o LogonType 9 na tabela de eventos`.
 
 Os detalhes e combinados estão no [guia de contribuição](CONTRIBUTING.md).
 

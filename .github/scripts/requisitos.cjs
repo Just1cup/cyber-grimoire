@@ -2,6 +2,8 @@
 // Usado pelo workflow .github/workflows/requisitos.yml, que roda sempre a partir do
 // branch main. Não executa código de PRs: só lê a descrição e a lista de arquivos pela API.
 
+const { SIMBOLOS, validarTitulo, tabela, doSimbolo } = require('./simbolos.cjs');
+
 const URL = /https?:\/\/[^\s)>\]]+/i;
 const CONTEUDO = /^src\/content\/docs\/.+\.mdx?$/;
 
@@ -27,10 +29,12 @@ const preenchido = (texto = '') => texto.replace(/_No response_/g, '').trim();
 const naoMarcados = (texto = '') =>
 	[...texto.matchAll(/^\s*[-*]\s+\[ \]\s+(.+)$/gm)].map((m) => m[1].trim());
 
-function validarPR({ corpo, arquivos }) {
+function validarPR({ titulo, corpo, arquivos }) {
 	const s = secoes(corpo || '');
 	const problemas = [];
 	const ehConteudo = arquivos.some((a) => CONTEUDO.test(a));
+	const t = validarTitulo(titulo, 'pr');
+	if (t.problema) problemas.push(t.problema);
 
 	if (!s.has('o que muda') || !s.has('checklist')) {
 		problemas.push(
@@ -52,38 +56,50 @@ function validarPR({ corpo, arquivos }) {
 				pendentes.map((p) => `  - ${p}`).join('\n'),
 		);
 	}
-	return { ok: problemas.length === 0, problemas, ehConteudo };
+	return { ok: problemas.length === 0, problemas, ehConteudo, simbolo: t.simbolo, tituloOk: !t.problema };
 }
 
-function validarIssue({ corpo }) {
+// Campo principal de cada formulário de issue (título da seção → nome exibido).
+const CAMPOS = {
+	'o que está errado': 'O que está errado',
+	proposta: 'Proposta',
+	'o que deve mudar': 'O que deve mudar',
+	'o que você sugere': 'O que você sugere',
+	'sua dúvida ou proposta': 'Sua dúvida ou proposta',
+};
+
+function validarIssue({ titulo, corpo }) {
 	const s = secoes(corpo || '');
 	const problemas = [];
+	const t = validarTitulo(titulo, 'issue');
+	if (t.problema) problemas.push(t.problema);
 
-	if (s.has('fontes')) {
-		// Formulário "Conteúdo"
-		if (!preenchido(s.get('o que deve mudar'))) problemas.push('Descreva **o que deve mudar**.');
-		if (!URL.test(s.get('fontes'))) {
-			problemas.push(
-				'Inclua em **Fontes** pelo menos um link para uma fonte confiável (de preferência primária: documentação oficial, NIST, MITRE, CISA, relatório do caso).',
-			);
-		}
-		if (naoMarcados(s.get('combinados')).length) {
-			problemas.push('Confirme os **Combinados** (foco defensivo e nenhum dado sensível).');
-		}
-	} else if (s.has('o que acontece')) {
-		// Formulário "Problema no site"
-		if (!preenchido(s.get('o que acontece'))) problemas.push('Descreva **o que acontece**.');
-	} else {
+	const campo = Object.keys(CAMPOS).find((c) => s.has(c));
+	if (!campo) {
 		problemas.push(
-			'Abra a issue por um dos formulários (**Conteúdo** ou **Problema no site**). Eles pedem as informações necessárias para a revisão, incluindo as fontes.',
+			'Abra a issue por um dos formulários (**! Erro**, **~ Novo conteúdo**, **^ Atualização**, **\\* Melhoria no site** ou **? Dúvida**). Eles pedem as informações necessárias para a revisão, incluindo as fontes.',
 		);
+	} else {
+		if (!preenchido(s.get(campo))) problemas.push(`Preencha **${CAMPOS[campo]}**.`);
+		if (s.has('fontes')) {
+			// Erro no site (bug, link quebrado) não precisa de fonte; erro de conteúdo precisa.
+			const ehSite = /site/i.test(s.get('onde está o erro') || '');
+			if (!ehSite && !URL.test(s.get('fontes'))) {
+				problemas.push(
+					'Inclua em **Fontes** pelo menos um link para uma fonte confiável (de preferência primária: documentação oficial, NIST, MITRE, CISA, relatório do caso).',
+				);
+			}
+			if (naoMarcados(s.get('combinados')).length) {
+				problemas.push('Confirme os **Combinados** (foco defensivo e nenhum dado sensível).');
+			}
+		}
 	}
-	return { ok: problemas.length === 0, problemas };
+	return { ok: problemas.length === 0, problemas, simbolo: t.simbolo, tituloOk: !t.problema };
 }
 
 const MARCADOR = '<!-- cyber-grimoire:requisitos -->';
 
-function comentario({ ok, problemas }, tipo, repoUrl) {
+function comentario({ ok, problemas, tituloOk }, tipo, repoUrl, onde) {
 	if (ok) {
 		return `${MARCADOR}\n✅ **Tudo certo!** ${tipo} segue os combinados e entrou na fila de revisão (\`pronto-para-revisão\`). Ele será estudado e revisado antes de qualquer merge. Obrigado por contribuir!`;
 	}
@@ -93,7 +109,8 @@ function comentario({ ok, problemas }, tipo, repoUrl) {
 		'',
 		...problemas.map((p) => `- ${p}`),
 		'',
-		`Basta editar a descrição: a verificação roda de novo sozinha. Os combinados estão no [guia de contribuição](${repoUrl}/blob/main/CONTRIBUTING.md).`,
+		...(tituloOk === false ? ['**Símbolos de identificação** (vão no início do título):', '', tabela(onde), ''] : []),
+		`Basta editar o título ou a descrição: a verificação roda de novo sozinha. Os combinados estão no [guia de contribuição](${repoUrl}/blob/main/CONTRIBUTING.md).`,
 	].join('\n');
 }
 
@@ -123,10 +140,11 @@ async function executar({ github, context, core }) {
 	let resultado;
 	if (pr) {
 		const arquivos = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: numero, per_page: 100 });
-		resultado = validarPR({ corpo: pr.body, arquivos: arquivos.map((a) => a.filename) });
+		resultado = validarPR({ titulo: pr.title, corpo: pr.body, arquivos: arquivos.map((a) => a.filename) });
 	} else {
-		resultado = validarIssue({ corpo: item.body });
+		resultado = validarIssue({ titulo: item.title, corpo: item.body });
 	}
+	const onde = pr ? 'pr' : 'issue';
 
 	// Rótulos
 	for (const [name, dados] of Object.entries(ROTULOS)) {
@@ -145,8 +163,29 @@ async function executar({ github, context, core }) {
 	}
 	await github.rest.issues.addLabels({ owner, repo, issue_number: numero, labels: [certo] });
 
+	// Rótulo de tipo, a partir do símbolo do título (troca o anterior se o título mudou)
+	const tipo = resultado.tituloOk ? doSimbolo(resultado.simbolo) : null;
+	const atuais = (item.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
+	for (const r of atuais) {
+		if (SIMBOLOS.some((s) => s.rotulo === r) && r !== tipo?.rotulo) {
+			try {
+				await github.rest.issues.removeLabel({ owner, repo, issue_number: numero, name: r });
+			} catch (e) {
+				if (e.status !== 404) throw e;
+			}
+		}
+	}
+	if (tipo && !atuais.includes(tipo.rotulo)) {
+		try {
+			await github.rest.issues.createLabel({ owner, repo, name: tipo.rotulo, color: tipo.cor, description: `${tipo.simbolo} ${tipo.descricao}` });
+		} catch (e) {
+			if (e.status !== 422) throw e;
+		}
+		await github.rest.issues.addLabels({ owner, repo, issue_number: numero, labels: [tipo.rotulo] });
+	}
+
 	// Comentário único, atualizado a cada execução
-	const corpo = comentario(resultado, pr ? 'Este PR' : 'Esta issue', repoUrl);
+	const corpo = comentario(resultado, pr ? 'Este PR' : 'Esta issue', repoUrl, onde);
 	const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: numero, per_page: 100 });
 	const anterior = comentarios.find((c) => c.user.type === 'Bot' && c.body.includes(MARCADOR));
 	if (anterior) {

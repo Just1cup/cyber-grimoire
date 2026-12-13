@@ -1,0 +1,21 @@
+name: "* Melhoria no site"
+description: Sugestão de visual, navegação, busca ou funcionalidade. Para bugs, use "! Erro".
+title: "* "
+labels: ["site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O título começa com `*` (site). Exemplo: `* Modo de leitura sem as capas de capítulo`.
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: O que você sugere
+      description: O que mudaria e qual problema isso resolve.
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Página ou área do site
+      placeholder: https://cyber-grimoire.vercel.app/...

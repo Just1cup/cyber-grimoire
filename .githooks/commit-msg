@@ -1,0 +1,3 @@
+#!/bin/sh
+# Valida o símbolo de identificação no início da mensagem de commit.
+exec node scripts/validar-commit.mjs "$1"

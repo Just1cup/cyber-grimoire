@@ -1,0 +1,53 @@
+name: "! Erro ou informação incorreta"
+description: Informação errada ou desatualizada no acervo, ou um bug no site (link quebrado, layout, busca).
+title: "! "
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O título começa com `!` (relato de erro). Mantenha o símbolo e descreva o erro em poucas palavras, por exemplo: `! LogonType 9 descrito como RDP`.
+        Erros de conteúdo precisam de fonte com link; sem ela, a issue recebe `aguardando-ajustes` e não entra na fila de revisão.
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde está o erro
+      options:
+        - Conteúdo (informação incorreta ou desatualizada)
+        - Site (bug, link quebrado, layout, busca)
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Link da página onde está o erro.
+      placeholder: https://cyber-grimoire.vercel.app/fundamentos/windows/
+    validations:
+      required: true
+  - type: textarea
+    id: errado
+    attributes:
+      label: O que está errado
+      description: O que aparece hoje. Para bugs do site, inclua navegador, dispositivo e, se possível, um print.
+    validations:
+      required: true
+  - type: textarea
+    id: correto
+    attributes:
+      label: Como deveria ser
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes
+      description: Obrigatório para erros de conteúdo. Pelo menos um link para uma fonte confiável, de preferência primária (documentação oficial, NIST, MITRE, CISA, FIRST, OWASP).
+      placeholder: https://learn.microsoft.com/...
+  - type: checkboxes
+    id: combinados
+    attributes:
+      label: Combinados
+      options:
+        - label: O conteúdo tem foco defensivo.
+          required: true
+        - label: Não incluí dados sensíveis (IOCs internos, logs de clientes, credenciais, informação sob TLP restrito).
+          required: true

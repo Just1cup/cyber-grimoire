@@ -1,0 +1,41 @@
+name: "^ Atualização ou melhoria"
+description: Algo mudou (produto renomeado, versão nova, framework revisado) ou o texto pode ficar mais claro.
+title: "^ "
+labels: ["atualização"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O título começa com `^` (atualização ou melhoria). Exemplo: `^ Sentinel agora faz parte do portal do Defender`.
+        Se a proposta for **remover** conteúdo obsoleto ou duplicado, troque o símbolo do título por `-`.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Link da página que deve ser atualizada.
+      placeholder: https://cyber-grimoire.vercel.app/deteccao/plataformas/
+    validations:
+      required: true
+  - type: textarea
+    id: mudanca
+    attributes:
+      label: O que deve mudar
+      description: O que está desatualizado ou confuso, e como deveria ficar.
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes
+      description: Pelo menos um link que mostre a mudança (anúncio oficial, changelog, documentação nova).
+    validations:
+      required: true
+  - type: checkboxes
+    id: combinados
+    attributes:
+      label: Combinados
+      options:
+        - label: O conteúdo tem foco defensivo.
+          required: true
+        - label: Não incluí dados sensíveis (IOCs internos, logs de clientes, credenciais, informação sob TLP restrito).
+          required: true

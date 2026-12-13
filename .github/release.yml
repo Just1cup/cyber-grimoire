@@ -1,0 +1,22 @@
+# Notas de versão geradas automaticamente pelo GitHub, agrupadas pelo símbolo do PR
+# (o rótulo de tipo é aplicado pela verificação de requisitos).
+changelog:
+  exclude:
+    labels: [aguardando-ajustes]
+  categories:
+    - title: "~ Conteúdo novo"
+      labels: [conteúdo]
+    - title: "!~ Correções"
+      labels: [correção]
+    - title: "^ Atualizações e melhorias"
+      labels: [atualização]
+    - title: "- Remoções"
+      labels: [remoção]
+    - title: "* Site"
+      labels: [site]
+    - title: "$ Infra e CI/CD"
+      labels: [ci-cd]
+    - title: "< Reversões"
+      labels: [reversão]
+    - title: Outras mudanças
+      labels: ["*"]

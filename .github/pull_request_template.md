@@ -1,5 +1,13 @@
 <!--
+O TÍTULO do PR começa com um símbolo de identificação:
+  !~  correção de erro, bug ou informação incorreta     ~  conteúdo novo
+  ^   atualização ou melhoria de conteúdo               -  remoção de conteúdo
+  *   site (visual, layout, funcionalidades)            $  build, CI/CD, dependências
+  <   reversão de mudança anterior
+Exemplo: "!~ Corrige o LogonType 9 na tabela de eventos". Escopo opcional: "~ [deteccao] ...".
+
 Esta descrição é verificada automaticamente. Para o PR entrar na fila de revisão:
+- use um símbolo válido no título;
 - preencha "O que muda";
 - se alterar conteúdo do acervo (src/content/docs), coloque pelo menos um link em "Fontes";
 - marque todos os itens do checklist ([x]).

@@ -18,6 +18,38 @@ Obrigado por querer contribuir com o Cyber Grimoire! Este acervo é feito pela c
 6. **Escreva para quem está aprendendo.** Português claro, siglas explicadas na primeira menção (ou no glossário), exemplos concretos.
 7. **Corrigiu uma informação errada?** Registre também em `src/content/docs/referencia/notas-de-revisao.md`.
 
+## Símbolos de identificação
+
+Todo **título de issue, PR e commit** começa com um símbolo que diz, num relance, o tipo da contribuição. É a mesma ideia do [Conventional Commits](https://www.conventionalcommits.org/pt-br/), usado em pipelines profissionais, com símbolos curtos no lugar das palavras.
+
+| Símbolo | Significado | Onde usar | Equivale a |
+|---|---|---|---|
+| `!` | Erro, bug ou informação incorreta (relato) | issue | *bug report* |
+| `!~` | Correção de um erro, bug ou informação incorreta | PR, commit | `fix` |
+| `~` | Inclusão de conteúdo novo (pedido ou proposta) | issue, PR, commit | `feat` |
+| `^` | Atualização ou melhoria de conteúdo existente | issue, PR, commit | `docs` / `refactor` |
+| `-` | Remoção de conteúdo obsoleto, duplicado ou fora do escopo | issue, PR, commit | *remove* |
+| `*` | Site: visual, layout, componentes, funcionalidades | issue, PR, commit | `style` / `feat(ui)` |
+| `$` | Build, CI/CD, dependências, configuração | issue, PR, commit | `ci` / `build` / `chore` |
+| `<` | Reversão de uma mudança anterior | PR, commit | `revert` |
+| `?` | Dúvida, discussão ou proposta em aberto | issue | *question* |
+
+**Formato:** `<símbolo> [escopo opcional] descrição curta`
+
+```text
+! LogonType 9 descrito como RDP na página de Windows        ← issue relatando o erro
+!~ Corrige o LogonType 9 na tabela de eventos               ← PR que corrige
+~ [deteccao] Adiciona exemplos de ES|QL para beaconing       ← conteúdo novo, com escopo
+$ Atualiza Astro para 7.4                                    ← infraestrutura
+```
+
+O ciclo de um erro é sempre: alguém relata com `!` numa issue, e o PR que resolve usa `!~` e escreve `Fecha #<número da issue>` na descrição.
+
+- **Issues:** cada formulário já vem com o símbolo no título.
+- **PRs:** o título é verificado. O merge é feito por *squash*, e o título do PR vira a mensagem do commit no `main`, então o histórico inteiro fica identificado.
+- **Commits locais:** depois de `npm install`, um hook recusa commits sem símbolo. Para ignorar uma vez: `git commit --no-verify`.
+- **Rótulos:** o símbolo do título vira um rótulo de tipo (`erro`, `correção`, `conteúdo`, `atualização`, `remoção`, `site`, `ci-cd`, `reversão`, `dúvida`), usado nos filtros e nas notas de versão.
+
 ## Verificação automática
 
 Antes da revisão humana, cada contribuição passa por uma verificação automática. **Só entra na fila de revisão o que cumpre os combinados.**
@@ -26,10 +58,10 @@ Antes da revisão humana, cada contribuição passa por uma verificação autom�
 
 | Verificação | O que é exigido |
 |---|---|
-| **Requisitos da contribuição** | Seção "O que muda" preenchida; pelo menos um link em "Fontes" quando o PR altera conteúdo (`src/content/docs`); todos os itens do checklist marcados. |
+| **Requisitos da contribuição** | Título com símbolo de identificação válido; seção "O que muda" preenchida; pelo menos um link em "Fontes" quando o PR altera conteúdo (`src/content/docs`); todos os itens do checklist marcados. |
 | **Build e conteúdo** | O site compila; todo verbete tem `title` e `description`; nenhum link interno quebrado; nenhum segredo com cara de real (chaves privadas, tokens de nuvem, GitHub ou Slack). |
 
-**Issues:** são abertas pelos formulários **Conteúdo** (que exige fontes com link) ou **Problema no site**.
+**Issues:** são abertas pelos formulários **! Erro**, **~ Novo conteúdo** e **^ Atualização** (que exigem fontes com link; erros do site são exceção), **\* Melhoria no site** ou **? Dúvida**. O título precisa manter o símbolo.
 
 O resultado aparece como rótulo:
 
