@@ -144,6 +144,7 @@ const LETRAS = ['a', 'b', 'c', 'd'];
 								<span class="aa-barra-valor" />
 							</span>
 							<span class="aa-barra-num">—</span>
+							<a hidden data-revisar href={c.revisar.href}>{c.revisar.titulo}</a>
 						</li>
 					))
 				}
@@ -335,8 +336,10 @@ const LETRAS = ['a', 'b', 'c', 'd'];
 				if (!foco.has(chave)) foco.set(chave, { titulo, motivos: [] });
 				foco.get(chave)!.motivos.push(motivo);
 			};
-			for (const c of r.prioridades) add(c.revisar.href, c.revisar.titulo, `nota ${t.notas[c.id]} em ${c.nome}`);
-			for (const p of r.erradas) add(p.revisar.href, p.revisar.titulo, `errou a pergunta ${p.rotulo}`);
+			// os endereços vêm dos links já renderizados na página (assim funcionam em qualquer pasta)
+			const link = (sel: string) => $<HTMLAnchorElement>(sel).getAttribute('href')!;
+			for (const c of r.prioridades) add(link(`[data-barra="${c.id}"] a[data-revisar]`), c.revisar.titulo, `nota ${t.notas[c.id]} em ${c.nome}`);
+			for (const p of r.erradas) add(link(`[data-pergunta="${p.id}"] .aa-comentario a`), p.revisar.titulo, `errou a pergunta ${p.rotulo}`);
 			const ul = $('[data-foco]');
 			ul.replaceChildren();
 			if (!foco.size) {
