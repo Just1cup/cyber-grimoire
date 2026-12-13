@@ -164,7 +164,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Parte VII — Ferramentas e detecção (panorama com o SOC e o HP-02 visto por cada ferramenta; plataformas; consultas linha a linha com HP-02 em SPL, KQL e ES|QL e regex do zero; engenharia de detecção com a regra de encaminhamento do HP-01)
 - [x] Parte VIII — Investigação e resposta (metodologia com HP-02 do alerta ao encerramento e obrigações ANPD/BCB; ACH completa e Diamond Model; DFIR do falso RuntimeBroker; relatório do HP-02)
 - [x] Parte IX — Nuvem e automação (automação com API do zero, scripts testados, playbook de phishing e segurança da automação; nuvem com responsabilidade compartilhada, plano de controle/dados, CloudTrail dissecado e HP-03 investigado)
-- [ ] Parte X — Carreira e prática
+- [x] Parte X — Carreira e prática (Fase 0 do zero ao primeiro emprego; um dia de N1 e N2 e coluna de iniciante na matriz; perguntas de base na autoavaliação; laboratório 0 e reprodução dos casos HP; método de leitura de relatórios)
 - [ ] Parte XI — Referência (glossário ampliado)
 - [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste
 

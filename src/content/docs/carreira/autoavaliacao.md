@@ -8,6 +8,8 @@ sidebar:
   order: 3
 ---
 
+**Em poucas palavras:** estudar sem medir é andar sem mapa. Esta autoavaliação tem duas partes: uma **escala de 0 a 5** para dar nota a cada competência da [matriz N1 vs N2](/carreira/n1-vs-n2/), e **perguntas de verificação** com respostas comentadas, em dois blocos: um para quem está terminando a base deste livro e outro para quem já trabalha num SOC. Cada resposta indica o capítulo para revisar. Faça agora, guarde as notas e repita ao fim de cada fase do [roadmap](/carreira/roadmap/).
+
 ## Escala
 
 | Nota | Significado | Exemplo (CVSS/EPSS) |
@@ -21,9 +23,49 @@ sidebar:
 
 Dê uma nota de 0 a 5 a cada linha da [matriz de competências](/carreira/n1-vs-n2/). Notas até 2 viram prioridade; a meta de um N2 é 3 ou mais em todas e 4 ou mais nas competências centrais do seu SOC.
 
-## Perguntas de verificação
+## Perguntas de verificação: base
 
-Responda mentalmente (ou por escrito) antes de abrir a resposta.
+Para quem está terminando as Partes II a V. Responda mentalmente (ou por escrito) antes de abrir a resposta.
+
+<details>
+<summary>A. O que este registro prova, e o que não prova? `Dec 13 10:32:45 FW01 action=deny src=10.20.10.42 dst=203.0.113.10 sport=52143 dport=443 proto=TCP`</summary>
+
+Prova que o firewall `FW01` bloqueou uma tentativa de conexão TCP de saída, do IP interno `10.20.10.42` para o IP externo `203.0.113.10`, na porta 443, às 10h32min45s no fuso do equipamento. Não prova intrusão, infecção, que o destino é malicioso, qual pessoa ou programa fez a tentativa, nem que não houve outro caminho permitido. Revise: [Logs, eventos e telemetria](/logs/logs-e-telemetria/#desmontando-um-log-de-firewall).
+</details>
+
+<details>
+<summary>B. Qual a diferença entre TCP e UDP, e por que o DNS usa principalmente UDP?</summary>
+
+O TCP estabelece uma conexão (handshake), garante a entrega e a ordem e retransmite o que se perde; o UDP envia datagramas sem conexão e sem garantia. O DNS usa UDP porque as consultas são pequenas e rápidas: abrir uma conexão para cada pergunta custaria mais do que repetir a pergunta se a resposta não chegar. Respostas grandes e transferências de zona usam TCP. Revise: [Modelos de camadas e protocolos](/redes/modelos-e-protocolos/).
+</details>
+
+<details>
+<summary>C. Base64 é criptografia?</summary>
+
+Não. É uma **codificação**: transforma bytes em texto usando 64 caracteres, e qualquer pessoa decodifica sem chave. Atacantes a usam para esconder comandos de olhares rápidos e de filtros simples, não para protegê-los. Revise: [Dados, codificação e hashes](/computacao/dados-e-codificacao/).
+</details>
+
+<details>
+<summary>D. O que significa um evento 4624 com LogonType 10?</summary>
+
+Um login bem-sucedido por Área de Trabalho Remota (RDP). O tipo 3 seria um login de rede (acesso a uma pasta compartilhada, por exemplo), e o tipo 2, um login interativo no teclado da máquina. Revise: [Windows](/fundamentos/windows/).
+</details>
+
+<details>
+<summary>E. Um alerta é o mesmo que um incidente?</summary>
+
+Não. Um alerta é uma notificação gerada por uma regra; a maioria, depois de analisada, revela atividade legítima ou erro da regra. Um incidente é uma ocorrência que de fato compromete, ou ameaça de forma iminente, a confidencialidade, a integridade ou a disponibilidade. Revise: [Logs, eventos e telemetria](/logs/logs-e-telemetria/#evento-alerta-e-incidente).
+</details>
+
+<details>
+<summary>F. Por que, antes de montar uma linha do tempo com várias fontes, é preciso converter todos os horários para UTC?</summary>
+
+Porque cada fonte pode registrar num fuso diferente, e a mesma hora escrita em fusos diferentes representa instantes diferentes. Sem conversão, eventos aparecem fora de ordem, às vezes com a consequência antes da causa. Revise: [Do log ao alerta](/logs/do-log-ao-alerta/#montar-uma-linha-do-tempo).
+</details>
+
+## Perguntas de verificação: SOC
+
+Para quem já terminou as Partes VI a IX ou trabalha como N1.
 
 <details>
 <summary>1. O que é um Golden Ticket e por que redefinir a senha da krbtgt uma vez não basta?</summary>
@@ -85,6 +127,8 @@ Crie uma exceção específica: processo pai = binário do agente, caminho e ass
 Logon suspeito (país/ASN incomum, viagem impossível, sucesso após falhas), novo método de MFA, criação de regras de caixa de correio (`New-InboxRule`/`Set-InboxRule`) que encaminham, movem ou apagam mensagens, consentimento a aplicativos OAuth e `MailItemsAccessed` para dimensionar o que foi lido.
 </details>
 
+Revise conforme a pergunta: 1, 2 e 7 em [Active Directory](/fundamentos/active-directory/); 3 em [Vulnerabilidades](/ameacas/vulnerabilidades/); 4 em [Casos reais](/ameacas/casos-reais/); 5 em [Linguagens de consulta](/deteccao/linguagens-de-consulta/); 6 em [Metodologia de investigação](/investigacao/metodologia/); 8 em [Engenharia de detecção](/deteccao/engenharia-de-deteccao/); 9 em [Raciocínio analítico e vieses](/investigacao/raciocinio-e-vieses/); 10 em [Segurança em nuvem](/nuvem-automacao/nuvem/).
+
 ## Exercício prático
 
 Pegue um alerta real já encerrado no seu SOC (ou um caso do [The DFIR Report](https://thedfirreport.com/)) e escreva, em uma página: hipóteses consideradas, evidências usadas, conclusão com nível de confiança e uma melhoria proposta (regra, tuning ou log que faltou). Peça para um analista sênior avaliar com esta rubrica:
@@ -95,3 +139,8 @@ Pegue um alerta real já encerrado no seu SOC (ou um caso do [The DFIR Report](h
 | Evidências | Afirmações sem fonte | Fontes citadas | Fontes citadas, com limitações reconhecidas |
 | Conclusão | Vaga | Clara | Clara e com nível de confiança |
 | Melhoria | Nenhuma | Genérica | Acionável e específica |
+
+## Fontes
+
+- NIST. [NICE Framework (SP 800-181 Rev. 1)](https://csrc.nist.gov/pubs/sp/800/181/r1/final), 2020.
+- As fontes de cada resposta estão nos capítulos indicados.
