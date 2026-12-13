@@ -18,4 +18,7 @@ jobs:
     name: Disparar verificação de requisitos
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Verificação de requisitos disparada para o PR #${{ github.event.pull_request.number }}."
+      - name: Disparar
+        env:
+          NUMERO: ${{ github.event.pull_request.number }}
+        run: echo "Verificação de requisitos disparada para o PR $NUMERO."
