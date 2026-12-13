@@ -159,7 +159,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Parte III — Redes (redes do zero, modelos e protocolos, jornada, pacotes e tráfego, segurança de rede); redes-e-protocolos removido com redirect
 - [x] Parte IV — Sistemas e identidade (identidade e autenticação, criptografia, Windows, Linux, AD reescritos; conteúdo de TLS/PKI/MFA do capítulo antigo de redes realocado)
 - [x] Parte V — Logs e telemetria (logs-e-telemetria com o log de firewall dissecado; do-log-ao-alerta com HP-01 em linha do tempo)
-- [ ] Parte VI — Ameaças e vulnerabilidades
+- [x] Parte VI — Ameaças e vulnerabilidades (como-ataques-acontecem novo; vulnerabilidades, threat intel e casos reais reescritos; Colonial Pipeline adicionado)
 - [ ] Parte VII — Ferramentas e detecção
 - [ ] Parte VIII — Investigação e resposta
 - [ ] Parte IX — Programação, nuvem e automação
