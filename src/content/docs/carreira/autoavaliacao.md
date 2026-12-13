@@ -19,7 +19,7 @@ sidebar:
 | 4 | Aplico com autonomia | "Priorizo combinando KEV, EPSS, CVSS e contexto do ativo." |
 | 5 | Ensino e melhoro o processo | "Defini o critério de priorização que o time usa." |
 
-Dê uma nota de 0 a 5 a cada linha da [matriz de competências](/comece-aqui/n1-vs-n2/). Notas até 2 viram prioridade; a meta de um N2 é 3 ou mais em todas e 4 ou mais nas competências centrais do seu SOC.
+Dê uma nota de 0 a 5 a cada linha da [matriz de competências](/carreira/n1-vs-n2/). Notas até 2 viram prioridade; a meta de um N2 é 3 ou mais em todas e 4 ou mais nas competências centrais do seu SOC.
 
 ## Perguntas de verificação
 

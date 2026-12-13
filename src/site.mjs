@@ -33,8 +33,8 @@ export const secoes = [
 export const consultaRapida = [
 	{ rotulo: 'Event IDs e LogonType', href: '/fundamentos/windows/#eventos-de-segurança-que-todo-analista-precisa-reconhecer' },
 	{ rotulo: 'Sysmon', href: '/fundamentos/windows/#sysmon' },
-	{ rotulo: 'Portas e protocolos', href: '/fundamentos/redes-e-protocolos/#modelos-osi-e-tcpip' },
-	{ rotulo: 'Filtros do Wireshark', href: '/fundamentos/redes-e-protocolos/#análise-de-pacotes' },
+	{ rotulo: 'Portas e protocolos', href: '/redes/modelos-e-protocolos/#resumo-protocolos-portas-e-camadas' },
+	{ rotulo: 'Filtros do Wireshark', href: '/redes/pacotes-e-trafego/#degrau-6-filtros-básicos' },
 	{ rotulo: 'Kerberos', href: '/fundamentos/active-directory/#kerberos' },
 	{ rotulo: 'Abusos do AD', href: '/fundamentos/active-directory/#abusos-comuns-e-como-detectá-los' },
 	{ rotulo: 'SPL', href: '/deteccao/linguagens-de-consulta/#spl-splunk' },

@@ -154,7 +154,7 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [x] Parte I — Comece aqui (como-usar, trilha, hanabi-pay, pensar-como-investigador)
 - [x] nivel/prerequisitos/order aplicados aos capítulos existentes (scratchpad fm.py); redes-e-protocolos ainda em fundamentos (order 0) até ser dividido
 - [x] Parte II — Computação (computador, sistemas operacionais, dados/codificação/hashes)
-- [ ] Parte III — Redes
+- [x] Parte III — Redes (redes do zero, modelos e protocolos, jornada, pacotes e tráfego, segurança de rede); redes-e-protocolos removido com redirect
 - [ ] Parte IV — Sistemas e identidade
 - [ ] Parte V — Logs e telemetria
 - [ ] Parte VI — Ameaças e vulnerabilidades
@@ -164,3 +164,17 @@ Todos os exemplos usam este ambiente. Endereços e domínios são reservados par
 - [ ] Parte X — Carreira e prática
 - [ ] Parte XI — Referência (glossário ampliado)
 - [ ] Redirecionamentos, consulta rápida, validação final e artifact de teste
+
+
+## 7. Conteúdo antigo ainda a realocar
+
+Trecho de `fundamentos/redes-e-protocolos.md` (removido) que precisa entrar em **Criptografia aplicada** (TLS, PKI, downgrade) e **Identidade e autenticação** (MFA e seus contornos):
+
+```markdown
+## Criptografia e autenticação
+
+- **TLS:** handshake, certificados, cadeia de confiança, SNI e, no TLS 1.3, a menor quantidade de metadados visíveis.
+- **PKI:** autoridades certificadoras; no Windows, o AD CS fornece a CA interna (e é alvo frequente de abuso, veja [Active Directory](/fundamentos/active-directory/)).
+- **MFA:** reduz muito o risco de credencial roubada, mas é contornado por roubo de sessão/token, fadiga de MFA (push bombing) e phishing com proxy reverso (AitM).
+- **Ataques clássicos:** MitM; **downgrade** de protocolo (POODLE, FREAK, Logjam); ataques a versões antigas como BEAST (CBC no TLS 1.0). A defesa é desabilitar SSL 3.0, TLS 1.0 e 1.1 e cifras fracas.
+```

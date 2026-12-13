@@ -8,6 +8,11 @@ import { siglas } from './src/plugins/siglas.mjs';
 
 export default defineConfig({
 	site: 'https://cyber-grimoire.vercel.app',
+	// Páginas que mudaram de endereço na revisão pedagógica (dezembro de 2026).
+	redirects: {
+		'/fundamentos/redes-e-protocolos/': '/redes/redes-do-zero/',
+		'/comece-aqui/n1-vs-n2/': '/carreira/n1-vs-n2/',
+	},
 	markdown: { processor: satteri({ hastPlugins: [siglas, paineis] }) },
 	integrations: [
 		starlight({

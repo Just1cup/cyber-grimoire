@@ -23,7 +23,7 @@ Ajuste a ordem conforme o risco e as ferramentas da sua organização. Revise o 
 
 ### Dias 1 a 30: fundação
 
-- Revisar [redes](/fundamentos/redes-e-protocolos/), [Windows](/fundamentos/windows/) e [Linux](/fundamentos/linux/) pela ótica dos logs.
+- Revisar [redes](/redes/), [Windows](/fundamentos/windows/) e [Linux](/fundamentos/linux/) pela ótica dos logs.
 - Dominar o SIEM e o EDR que você já usa: fontes disponíveis, campos, consultas salvas.
 - Ler as técnicas do ATT&CK mais relevantes para o seu ambiente e as regras que já as cobrem.
 - **Entrega:** fazer a [autoavaliação](/carreira/autoavaliacao/) e montar o seu plano P0–P3.
