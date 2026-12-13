@@ -39,7 +39,6 @@ const { tagline } = data.hero || {};
 
 	<div class="selo">
 		<Image src={selo} alt="Selo 智護: sabedoria que protege" width={180} loading="eager" />
-		<span class="legenda">智護 · a sabedoria que protege</span>
 	</div>
 
 	<img class="cidade" src={cidade.src} alt="" aria-hidden="true" />
@@ -170,19 +169,12 @@ const { tagline } = data.hero || {};
 	.selo {
 		display: grid;
 		justify-items: center;
-		gap: 0.8rem;
 	}
 	.selo img {
 		width: min(100%, 11rem);
 		height: auto;
 		transform: rotate(-4deg);
 		filter: drop-shadow(0 0 30px #ff3b5c66) drop-shadow(8px 10px 0 #000);
-	}
-	.legenda {
-		font: 700 0.8rem 'Chakra Petch', sans-serif;
-		letter-spacing: 0.1em;
-		color: var(--texto);
-		text-transform: uppercase;
 	}
 	.cidade {
 		position: absolute;
@@ -212,9 +204,6 @@ const { tagline } = data.hero || {};
 			--disco: 12rem;
 			right: 1rem;
 			top: calc(4% + 4rem);
-		}
-		.legenda {
-			text-shadow: 0 0 6px #000, 0 0 12px #000;
 		}
 	}
 </style>
